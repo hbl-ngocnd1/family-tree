@@ -64,17 +64,18 @@
               "namMat": "Chưa rõ",
               "ngayMat": "09/03/???"
             },
-            "ghiChu": "Cần đối chiếu ngày mất của ông Lạc và bà Nghĩa",
+            "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381",
             "voChong": {
               "ma": "1.1.1-V1",
               "hoTen": "Phạm Thị Nghĩa",
               "gioiTinh": "Nữ",
               "vaiVe": "Vợ của Nguyễn Văn Lạc",
               "hauSu": {
-                "ngayGio": "28/09",
-                "namMat": "1996?",
-                "ngayMat": "28/09/1996?"
-              }
+                "ngayGio": "20/09",
+                "namMat": 1996,
+                "ngayMat": "20/09/1996"
+              },
+              "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 28/09/1996? → 20/09/1996)"
             },
             "con": [
               {
@@ -84,13 +85,13 @@
                 "gioiTinh": "Nam",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Lạc",
-                "namSinh": "1933?",
+                "namSinh": 1933,
                 "hauSu": {
-                  "ngayGio": "19/09",
-                  "namMat": "2013?",
-                  "ngayMat": "19/09/2013?"
+                  "ngayGio": "14/05",
+                  "namMat": 2013,
+                  "ngayMat": "14/05/2013"
                 },
-                "ghiChu": "Đã gộp đúng vợ Nguyễn Thị Minh trong cùng 1 ô",
+                "ghiChu": "Đã gộp đúng vợ Nguyễn Thị Minh trong cùng 1 ô; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 19/09/2013? → 14/05/2013)",
                 "voChong": {
                   "ma": "1.1.1.1-V1",
                   "hoTen": "Nguyễn Thị Minh",
@@ -130,7 +131,8 @@
                       "hoTen": "Nguyễn Thị Lam",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Văn Thông",
-                      "namSinh": "1969?"
+                      "namSinh": 1970,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1969? → 1970)"
                     },
                     "con": [
                       {
@@ -148,8 +150,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thông",
-                        "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+                        "namSinh": 1994,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh; sửa năm sinh 1996 → 1994 theo phả đồ IMG_4384/IMG_4380",
                         "voChong": {
                           "ma": "1.1.1.1.3.2-V1",
                           "hoTen": "Nguyễn Thị Ngọc Hiền",
@@ -177,8 +179,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Dư",
-                    "namSinh": 1969,
-                    "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+                    "namSinh": 1968,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1969 → 1968)",
                     "voChong": {
                       "ma": "1.1.1.1.4-V1",
                       "hoTen": "Phạm Thị Lam",
@@ -246,7 +248,7 @@
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nữ) của Nguyễn Ngọc Sơn",
                         "namSinh": 2001,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Dư)"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Dư); đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                       },
                       {
                         "ma": "1.1.1.1.5.2",
@@ -272,7 +274,8 @@
                       "hoTen": "Đặng Thị Trâm",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Văn Thắng",
-                      "namSinh": "1978?"
+                      "namSinh": 1983,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1978? → 1983)"
                     },
                     "con": [
                       {
@@ -281,8 +284,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Thắng",
-                        "namSinh": "1996?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng; đối chiếu năm sinh"
+                        "namSinh": 2002,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1996? → 2002)"
                       },
                       {
                         "ma": "1.1.1.1.6.2",
@@ -313,11 +316,11 @@
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Lạc",
                 "hauSu": {
-                  "ngayGio": "06/08",
+                  "ngayGio": "03/09",
                   "namMat": "Chưa rõ",
-                  "ngayMat": "06/08/???"
+                  "ngayMat": "03/09/???"
                 },
-                "ghiChu": "Cần đối chiếu ngày mất"
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 06/08/??? → 03/09/???)"
               }
             ]
           },
@@ -333,7 +336,7 @@
               "namMat": "Chưa rõ",
               "ngayMat": "21/12/???"
             },
-            "ghiChu": "Đã nối đúng 8 con Đời 4; cần đối chiếu năm mất",
+            "ghiChu": "Đã nối đúng 8 con Đời 4; đã đối chiếu ảnh cận cảnh IMG_4380/4381",
             "voChong": {
               "ma": "1.1.2-V1",
               "hoTen": "Bạch Thị Châu",
@@ -341,10 +344,11 @@
               "vaiVe": "Vợ của Nguyễn Văn Trác",
               "namSinh": 1914,
               "hauSu": {
-                "ngayGio": "28/01",
+                "ngayGio": "20/01",
                 "namMat": "Chưa rõ",
-                "ngayMat": "28/01/???"
-              }
+                "ngayMat": "20/01/???"
+              },
+              "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 28/01/??? → 20/01/???)"
             },
             "con": [
               {
@@ -353,8 +357,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Trác",
-                "namSinh": "1937?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đối chiếu năm sinh"
+                "namSinh": 1937,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
               },
               {
                 "ma": "1.1.2.2",
@@ -362,7 +366,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; năm sinh mờ"
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1939)",
+                "namSinh": 1939
               },
               {
                 "ma": "1.1.2.3",
@@ -370,8 +375,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Trác",
-                "namSinh": "1953?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đối chiếu năm sinh"
+                "namSinh": 1953,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
               },
               {
                 "ma": "1.1.2.4",
@@ -391,11 +396,11 @@
               },
               {
                 "ma": "1.1.2.6",
-                "hoTen": "Nguyễn Thị Phượng",
+                "hoTen": "Nguyễn Thị Phương",
                 "gioiTinh": "Nữ",
                 "thuBac": 6,
                 "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác"
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; sửa tên \"Nguyễn Thị Phượng\" → \"Nguyễn Thị Phương\" theo phả đồ"
               },
               {
                 "ma": "1.1.2.7",
@@ -425,10 +430,10 @@
             "namSinh": 1918,
             "hauSu": {
               "ngayGio": "25/02",
-              "namMat": "2002?",
-              "ngayMat": "25/02/2002?"
+              "namMat": 2002,
+              "ngayMat": "25/02/2002"
             },
-            "ghiChu": "Đã nối đúng 10 con Đời 4; cần đối chiếu tháng mất",
+            "ghiChu": "Đã nối đúng 10 con Đời 4; đã đối chiếu ảnh cận cảnh IMG_4380/4381",
             "voChong": {
               "ma": "1.1.3-V1",
               "hoTen": "Hoàng Thị Kiu",
@@ -436,10 +441,11 @@
               "vaiVe": "Vợ của Nguyễn Quốc Việt",
               "namSinh": 1921,
               "hauSu": {
-                "ngayGio": "03/08",
-                "namMat": "2012?",
-                "ngayMat": "03/08/2012?"
-              }
+                "ngayGio": "02/08",
+                "namMat": 2012,
+                "ngayMat": "02/08/2012"
+              },
+              "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 03/08/2012? → 02/08/2012)"
             },
             "con": [
               {
@@ -449,11 +455,11 @@
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nữ) của Nguyễn Quốc Việt",
                 "hauSu": {
-                  "ngayGio": "18/06",
-                  "namMat": "1988?",
-                  "ngayMat": "18/06/1988?"
+                  "ngayGio": "10/05",
+                  "namMat": 1968,
+                  "ngayMat": "10/05/1968"
                 },
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm mất"
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 18/06/1988? → 10/05/1968)"
               },
               {
                 "ma": "1.1.3.2",
@@ -462,11 +468,10 @@
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 của Nguyễn Quốc Việt",
                 "hauSu": {
-                  "ngayGio": "17/05",
-                  "namMat": "1945?",
-                  "ngayMat": "17/05/1945?"
+                  "namMat": 1945,
+                  "ngayMat": "??/??/1945"
                 },
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; ngày mất mờ"
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 17/05/1945? → ??/??/1945)"
               },
               {
                 "ma": "1.1.3.3",
@@ -475,10 +480,10 @@
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 của Nguyễn Quốc Việt",
                 "hauSu": {
-                  "namMat": "1945?",
-                  "ngayMat": "??/??/1945?"
+                  "namMat": 1945,
+                  "ngayMat": "??/??/1945"
                 },
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; ngày mất mờ"
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
               },
               {
                 "ma": "1.1.3.4",
@@ -486,8 +491,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 4,
                 "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Quốc Việt",
-                "namSinh": "1940?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
+                "namSinh": 1948,
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1940? → 1948)"
               },
               {
                 "ma": "1.1.3.5",
@@ -495,13 +500,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 5,
                 "vaiVe": "Con thứ 5 (Nam) của Nguyễn Quốc Việt",
-                "namSinh": "1951?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 5 con Đời 5",
+                "namSinh": 1951,
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 5 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4380/4381",
                 "voChong": {
                   "ma": "1.1.3.5-V1",
                   "hoTen": "Phạm Thị Anh Mão",
                   "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Xuân Tư"
+                  "vaiVe": "Vợ của Nguyễn Xuân Tư",
+                  "namSinh": 1948,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1948)"
                 },
                 "con": [
                   {
@@ -517,7 +524,8 @@
                       "hoTen": "Phạm Thị Anh",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Ngọc Sơn",
-                      "namSinh": 1973
+                      "namSinh": 1978,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1973 → 1978)"
                     },
                     "con": [
                       {
@@ -593,14 +601,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 6,
                 "vaiVe": "Con thứ 6 (Nam) của Nguyễn Quốc Việt",
-                "namSinh": "1946?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 4 con Đời 5",
+                "namSinh": 1953,
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 4 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1946? → 1953)",
                 "voChong": {
                   "ma": "1.1.3.6-V1",
                   "hoTen": "Hoàng Thị Hòa",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Đức Thuận",
-                  "namSinh": "1948?/1951?"
+                  "namSinh": 1961,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1948?/1951? → 1961)"
                 },
                 "con": [
                   {
@@ -609,8 +618,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Đức Thuận",
-                    "namSinh": "1982?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
+                    "namSinh": 1982,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.3.6.2",
@@ -618,17 +627,17 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Đức Thuận",
-                    "namSinh": "1985?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
+                    "namSinh": 1983,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1985? → 1983)"
                   },
                   {
                     "ma": "1.1.3.6.3",
-                    "hoTen": "Nguyễn Thị Hương",
+                    "hoTen": "Nguyễn Thị Thu Hương",
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Đức Thuận",
-                    "namSinh": "1988?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
+                    "namSinh": 1989,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1988? → 1989); sửa tên \"Nguyễn Thị Hương\" → \"Nguyễn Thị Thu Hương\" theo phả đồ"
                   },
                   {
                     "ma": "1.1.3.6.4",
@@ -672,12 +681,14 @@
                 "gioiTinh": "Nam",
                 "thuBac": 8,
                 "vaiVe": "Con thứ 8 (Nam) của Nguyễn Quốc Việt",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 2 con Đời 5",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 2 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1958)",
                 "voChong": {
                   "ma": "1.1.3.8-V1",
                   "hoTen": "Nguyễn Thị Loan",
                   "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Hùng"
+                  "vaiVe": "Vợ của Nguyễn Văn Hùng",
+                  "namSinh": 1965,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1965)"
                 },
                 "con": [
                   {
@@ -686,8 +697,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hùng",
-                    "namSinh": "1988?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng; đối chiếu năm sinh"
+                    "namSinh": 1988,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.3.8.2",
@@ -698,7 +709,8 @@
                     "namSinh": 1991,
                     "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng"
                   }
-                ]
+                ],
+                "namSinh": 1958
               },
               {
                 "ma": "1.1.3.9",
@@ -706,8 +718,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 9,
                 "vaiVe": "Con thứ 9 (Nữ) của Nguyễn Quốc Việt",
-                "namSinh": "1951?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
+                "namSinh": 1960,
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1951? → 1960)"
               },
               {
                 "ma": "1.1.3.10",
@@ -715,35 +727,36 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 10,
                 "vaiVe": "Con thứ 10 (Nữ) của Nguyễn Quốc Việt",
-                "namSinh": "1953?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
+                "namSinh": 1963,
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1953? → 1963)"
               }
             ]
           },
           {
             "ma": "1.1.4",
             "hoTen": "Nguyễn Văn Thuyết",
-            "tenGoiKhac": "Ô. Cố Hoàn?",
+            "tenGoiKhac": "Ô. Cố Hoàn",
             "gioiTinh": "Nam",
             "thuBac": 4,
             "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Truy",
             "hauSu": {
               "ngayGio": "09/06",
-              "namMat": "1968?",
-              "ngayMat": "09/06/1968?"
+              "namMat": 1968,
+              "ngayMat": "09/06/1968"
             },
-            "ghiChu": "Đã nối đúng 4 con Đời 4; cần đối chiếu tên vợ và ngày mất",
+            "ghiChu": "Đã nối đúng 4 con Đời 4; đã đối chiếu ảnh cận cảnh IMG_4380/4381",
             "voChong": {
               "ma": "1.1.4-V1",
-              "hoTen": "Nguyễn Thị Cịu?",
+              "hoTen": "Nguyễn Thị Cịu",
               "gioiTinh": "Nữ",
               "vaiVe": "Vợ của Nguyễn Văn Thuyết",
-              "namSinh": "1916?",
+              "namSinh": 1916,
               "hauSu": {
                 "ngayGio": "17/02",
-                "namMat": "2001?",
-                "ngayMat": "17/02/2001?"
-              }
+                "namMat": 2001,
+                "ngayMat": "17/02/2001"
+              },
+              "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381"
             },
             "con": [
               {
@@ -752,7 +765,7 @@
                 "gioiTinh": "Nam",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thuyết",
-                "ghiChu": "1 ô 3 tên (chồng + 2 vợ); nối đúng cha Thuyết và 7 con Đời 5",
+                "ghiChu": "1 ô 3 tên (chồng + 2 vợ); nối đúng cha Thuyết và 7 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1949, ngày mất trống → 03/06/2002)",
                 "voChong": [
                   {
                     "ma": "1.1.4.1-V1",
@@ -760,15 +773,18 @@
                     "gioiTinh": "Nữ",
                     "vaiVe": "Vợ cả của Nguyễn Văn Hoàn",
                     "hauSu": {
-                      "namMat": "1975?",
-                      "ngayMat": "1975?"
-                    }
+                      "namMat": 1975,
+                      "ngayMat": "1975"
+                    },
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.4.1-V2",
                     "hoTen": "Hoàng Thị Mai",
                     "gioiTinh": "Nữ",
-                    "vaiVe": "Vợ thứ 2 của Nguyễn Văn Hoàn"
+                    "vaiVe": "Vợ thứ 2 của Nguyễn Văn Hoàn",
+                    "namSinh": 1952,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1952)"
                   }
                 ],
                 "con": [
@@ -814,22 +830,22 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Hoàn",
-                    "namSinh": "1971?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
+                    "namSinh": 1971,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.4.1.3",
-                    "hoTen": "Nguyễn Văn Hùng",
+                    "hoTen": "Nguyễn Văn Hưng",
                     "gioiTinh": "Nam",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Hoàn",
-                    "namSinh": "1976?",
+                    "namSinh": 1976,
                     "hauSu": {
-                      "ngayGio": "13/01",
-                      "namMat": "1995?",
-                      "ngayMat": "13/01/1995?"
+                      "ngayGio": "13/05",
+                      "namMat": 1995,
+                      "ngayMat": "13/05/1995"
                     },
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu ngày mất"
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 13/01/1995? → 13/05/1995); sửa tên \"Nguyễn Văn Hùng\" → \"Nguyễn Văn Hưng\" theo phả đồ"
                   },
                   {
                     "ma": "1.1.4.1.4",
@@ -837,8 +853,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Hoàn",
-                    "namSinh": "1981?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
+                    "namSinh": 1981,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.4.1.5",
@@ -846,8 +862,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 5,
                     "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Hoàn",
-                    "namSinh": "1986?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
+                    "namSinh": 1986,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.4.1.6",
@@ -867,7 +883,13 @@
                     "namSinh": 1992,
                     "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn"
                   }
-                ]
+                ],
+                "namSinh": 1949,
+                "hauSu": {
+                  "ngayGio": "03/06",
+                  "namMat": 2002,
+                  "ngayMat": "03/06/2002"
+                }
               },
               {
                 "ma": "1.1.4.2",
@@ -875,40 +897,42 @@
                 "gioiTinh": "Nam",
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thuyết",
-                "namSinh": "1941?",
+                "namSinh": 1951,
                 "hauSu": {
-                  "ngayGio": "26/03",
-                  "namMat": "2003?",
-                  "ngayMat": "26/03/2003?"
+                  "ngayGio": "28/12",
+                  "namMat": 2003,
+                  "ngayMat": "28/12/2003"
                 },
-                "ghiChu": "Nối đúng cha Thuyết và 4 con Đời 5; đối chiếu năm sinh",
+                "ghiChu": "Nối đúng cha Thuyết và 4 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1941? → 1951, ngày mất 26/03/2003? → 28/12/2003)",
                 "voChong": {
                   "ma": "1.1.4.2-V1",
                   "hoTen": "Nguyễn Thị Kiểm",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Toàn",
-                  "namSinh": "1954?"
+                  "namSinh": 1952,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1954? → 1952)"
                 },
                 "con": [
                   {
                     "ma": "1.1.4.2.1",
-                    "hoTen": "Nguyễn Văn Dũng",
+                    "hoTen": "Nguyễn Văn Hùng",
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Toàn",
-                    "namSinh": "1975?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đối chiếu ngày mất vợ",
+                    "namSinh": 1974,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1975? → 1974, ngày mất trống → 03/06/2007); sửa tên \"Nguyễn Văn Dũng\" → \"Nguyễn Văn Hùng\" theo phả đồ",
                     "voChong": {
                       "ma": "1.1.4.2.1-V1",
-                      "hoTen": "Phạm Thị Quyến",
+                      "hoTen": "Phạm Thị Quyên",
                       "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Dũng",
-                      "namSinh": "1977?",
+                      "vaiVe": "Vợ của Nguyễn Văn Hùng",
+                      "namSinh": 1977,
                       "hauSu": {
-                        "ngayGio": "12/01",
-                        "namMat": "2017?",
-                        "ngayMat": "12/01/2017?"
-                      }
+                        "ngayGio": "05/11",
+                        "namMat": 2002,
+                        "ngayMat": "05/11/2002"
+                      },
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 12/01/2017? → 05/11/2002); sửa tên \"Phạm Thị Quyến\" → \"Phạm Thị Quyên\" theo phả đồ"
                     },
                     "con": [
                       {
@@ -916,20 +940,25 @@
                         "hoTen": "Nguyễn Mạnh Dũng",
                         "gioiTinh": "Nam",
                         "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Dũng",
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Hùng",
                         "namSinh": 1996,
                         "ghiChu": "Đọc rõ từ ảnh cận cảnh (sửa từ Hùng thành Dũng)"
                       },
                       {
                         "ma": "1.1.4.2.1.2",
-                        "hoTen": "Nguyễn Thị Thu Huyền",
+                        "hoTen": "Nguyễn Thị Thúy Huyền",
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Dũng",
-                        "namSinh": "1998?",
-                        "ghiChu": "Cần đối chiếu năm sinh"
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Hùng",
+                        "namSinh": 1998,
+                        "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381; sửa tên \"Nguyễn Thị Thu Huyền\" → \"Nguyễn Thị Thúy Huyền\" theo phả đồ"
                       }
-                    ]
+                    ],
+                    "hauSu": {
+                      "ngayGio": "03/06",
+                      "namMat": 2007,
+                      "ngayMat": "03/06/2007"
+                    }
                   },
                   {
                     "ma": "1.1.4.2.2",
@@ -946,8 +975,13 @@
                     "gioiTinh": "Nam",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Toàn",
-                    "namSinh": "1980?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đối chiếu năm sinh"
+                    "namSinh": 1979,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1980? → 1979, ngày mất trống → 22/05/2009)",
+                    "hauSu": {
+                      "ngayGio": "22/05",
+                      "namMat": 2009,
+                      "ngayMat": "22/05/2009"
+                    }
                   },
                   {
                     "ma": "1.1.4.2.4",
@@ -966,12 +1000,14 @@
                 "gioiTinh": "Nam",
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Thuyết",
-                "ghiChu": "Nối đúng cha Thuyết và 7 con Đời 5",
+                "ghiChu": "Nối đúng cha Thuyết và 7 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1953)",
                 "voChong": {
                   "ma": "1.1.4.3-V1",
                   "hoTen": "Phạm Thị Xuân",
                   "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Tý"
+                  "vaiVe": "Vợ của Nguyễn Văn Tý",
+                  "namSinh": 1957,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1957)"
                 },
                 "con": [
                   {
@@ -980,8 +1016,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1972?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                    "namSinh": 1977,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1972? → 1977)"
                   },
                   {
                     "ma": "1.1.4.3.2",
@@ -989,8 +1025,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1975?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                    "namSinh": 1979,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1975? → 1979)"
                   },
                   {
                     "ma": "1.1.4.3.3",
@@ -998,8 +1034,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1977?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; không có đường nối con"
+                    "namSinh": 1981,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; không có đường nối con; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1977? → 1981)"
                   },
                   {
                     "ma": "1.1.4.3.4",
@@ -1007,14 +1043,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tý",
-                    "namSinh": "1984?",
-                    "ghiChu": "Đã nối đúng cha Văn Tý và 2 con Đời 6 (Cẩm Ly; Bảo Yến)",
+                    "namSinh": 1984,
+                    "ghiChu": "Đã nối đúng cha Văn Tý và 2 con Đời 6 (Cẩm Ly; Hải Yến); đã đối chiếu ảnh cận cảnh IMG_4380/4381",
                     "voChong": {
                       "ma": "1.1.4.3.4-V1",
                       "hoTen": "Nguyễn Thị Chung",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Hữu Thọ",
-                      "namSinh": "1986?"
+                      "namSinh": 1987,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 1986? → 1987)"
                     },
                     "con": [
                       {
@@ -1023,17 +1060,17 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nữ) của Nguyễn Hữu Thọ",
-                        "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Hữu Thọ; đối chiếu năm sinh"
+                        "namSinh": 2010,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Hữu Thọ; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh 2012? → 2010)"
                       },
                       {
                         "ma": "1.1.4.3.4.2",
-                        "hoTen": "Nguyễn Thị Bảo Yến",
+                        "hoTen": "Nguyễn Thị Hải Yến",
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Hữu Thọ",
-                        "namSinh": "2014?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Hữu Thọ; đối chiếu năm sinh"
+                        "namSinh": 2014,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Hữu Thọ; đã đối chiếu ảnh cận cảnh IMG_4380/4381; sửa tên \"Nguyễn Thị Bảo Yến\" → \"Nguyễn Thị Hải Yến\" theo phả đồ"
                       },
                       {
                         "ma": "1.1.4.3.4.3",
@@ -1051,8 +1088,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 5,
                     "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1987?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                    "namSinh": 1987,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.4.3.6",
@@ -1060,8 +1097,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 6,
                     "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Tý",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                    "namSinh": 1992,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   },
                   {
                     "ma": "1.1.4.3.7",
@@ -1069,10 +1106,11 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 7,
                     "vaiVe": "Con thứ 7 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1995?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                    "namSinh": 1995,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đã đối chiếu ảnh cận cảnh IMG_4380/4381"
                   }
-                ]
+                ],
+                "namSinh": 1953
               },
               {
                 "ma": "1.1.4.4",
@@ -1080,7 +1118,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 4,
                 "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Thuyết",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Thuyết"
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Thuyết; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa năm sinh trống → 1959)",
+                "namSinh": 1959
               }
             ]
           },
@@ -1091,11 +1130,11 @@
             "thuBac": 5,
             "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Truy",
             "hauSu": {
-              "ngayGio": "28/09",
+              "ngayGio": "28/01",
               "namMat": "Chưa rõ",
-              "ngayMat": "28/09/???"
+              "ngayMat": "28/01/???"
             },
-            "ghiChu": "Không có vợ/con ghi trên phả đồ"
+            "ghiChu": "Không có vợ/con ghi trên phả đồ; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 28/09/??? → 28/01/???)"
           },
           {
             "ma": "1.1.6",
@@ -1104,11 +1143,11 @@
             "thuBac": 6,
             "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Truy",
             "hauSu": {
-              "ngayGio": "23/01",
-              "namMat": "1973?",
-              "ngayMat": "23/01/1973?"
+              "ngayGio": "21/01",
+              "namMat": 1973,
+              "ngayMat": "21/01/1973"
             },
-            "ghiChu": "Không có con ghi trên phả đồ"
+            "ghiChu": "Không có con ghi trên phả đồ; đã đối chiếu ảnh cận cảnh IMG_4380/4381 (sửa ngày mất 23/01/1973? → 21/01/1973)"
           }
         ]
       },
@@ -1144,11 +1183,11 @@
             "thuBac": 1,
             "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Trai",
             "hauSu": {
-              "ngayGio": "02/03",
-              "namMat": "1996?",
-              "ngayMat": "02/03/1996?"
+              "ngayGio": "02/05",
+              "namMat": 1996,
+              "ngayMat": "02/05/1996"
             },
-            "ghiChu": "1 ô 3 tên (chồng + 2 vợ); đã nối đúng 4 con Đời 4",
+            "ghiChu": "1 ô 3 tên (chồng + 2 vợ); đã nối đúng 4 con Đời 4; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa ngày mất 02/03/1996? → 02/05/1996)",
             "voChong": [
               {
                 "ma": "1.2.1-V1",
@@ -1156,10 +1195,11 @@
                 "gioiTinh": "Nữ",
                 "vaiVe": "Vợ cả của Nguyễn Văn Đông",
                 "hauSu": {
-                  "ngayGio": "05/09",
+                  "ngayGio": "09/09",
                   "namMat": "Chưa rõ",
-                  "ngayMat": "05/09/???"
-                }
+                  "ngayMat": "09/09/???"
+                },
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa ngày mất 05/09/??? → 09/09/???)"
               },
               {
                 "ma": "1.2.1-V2",
@@ -1181,19 +1221,26 @@
                 "gioiTinh": "Nam",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Đông",
-                "namSinh": "1945?",
+                "namSinh": 1935,
                 "hauSu": {
-                  "namMat": "1995?",
-                  "ngayMat": "1995?"
+                  "ngayGio": "10/01",
+                  "namMat": 1986,
+                  "ngayMat": "10/01/1986"
                 },
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông; đối chiếu năm sinh/mất",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1945? → 1935, ngày mất 1995? → 10/01/1986)",
                 "voChong": {
                   "ma": "1.2.1.1-V1",
                   "hoTen": "Phạm Thị Tuần",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Đình Vỹ",
                   "tenGoiKhac": "Bà Tường",
-                  "namSinh": "1948?"
+                  "namSinh": 1936,
+                  "hauSu": {
+                    "ngayGio": "15/08",
+                    "namMat": 2008,
+                    "ngayMat": "15/08/2008"
+                  },
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1948? → 1936, ngày mất trống → 15/08/2008)"
                 },
                 "con": [
                   {
@@ -1202,14 +1249,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1966?",
-                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Văn Anh; Thảo; Việt; Linh)",
+                    "namSinh": 1958,
+                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Văn Anh; Thảo; Việt; Linh); đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1966? → 1958)",
                     "voChong": {
                       "ma": "1.2.1.1.1-V1",
                       "hoTen": "Nguyễn Thị Lý",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Văn Tường",
-                      "namSinh": "1968?"
+                      "namSinh": 1960,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1968? → 1960)"
                     },
                     "con": [
                       {
@@ -1218,33 +1266,34 @@
                         "gioiTinh": "Nam",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tường",
-                        "namSinh": "1986?",
-                        "ghiChu": "Đã nối đúng cha Văn Tường; đối chiếu năm sinh vợ chồng",
+                        "namSinh": 1983,
+                        "ghiChu": "Đã nối đúng cha Văn Tường; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1986? → 1983)",
                         "voChong": {
                           "ma": "1.2.1.1.1.1-V1",
                           "hoTen": "Hoàng Thị Linh",
                           "gioiTinh": "Nữ",
                           "vaiVe": "Vợ của Nguyễn Văn Anh",
-                          "namSinh": "1990?"
+                          "namSinh": 1989,
+                          "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1990? → 1989)"
                         },
                         "con": [
                           {
                             "ma": "1.2.1.1.1.1.1",
-                            "hoTen": "Nguyễn Minh Quân",
+                            "hoTen": "Nguyễn Hồng Quân",
                             "gioiTinh": "Nam",
                             "thuBac": 1,
                             "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Anh",
-                            "namSinh": "2012?",
-                            "ghiChu": "Cần đối chiếu năm sinh (2012 hay 2013)"
+                            "namSinh": 2011,
+                            "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 2012? → 2011); sửa tên \"Nguyễn Minh Quân\" → \"Nguyễn Hồng Quân\" theo phả đồ"
                           },
                           {
                             "ma": "1.2.1.1.1.1.2",
-                            "hoTen": "Nguyễn Khánh Chi",
+                            "hoTen": "Nguyễn Khánh Nhi",
                             "gioiTinh": "Nữ",
                             "thuBac": 2,
                             "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Anh",
-                            "namSinh": "2015?",
-                            "ghiChu": "Cần đối chiếu năm sinh (2015 hay 2016)"
+                            "namSinh": 2013,
+                            "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 2015? → 2013); sửa tên \"Nguyễn Khánh Chi\" → \"Nguyễn Khánh Nhi\" theo phả đồ"
                           }
                         ]
                       },
@@ -1254,13 +1303,13 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tường",
-                        "namSinh": "1987?",
+                        "namSinh": 1985,
                         "hauSu": {
                           "ngayGio": "07/04",
-                          "namMat": "2018?",
-                          "ngayMat": "07/04/2018?"
+                          "namMat": 1989,
+                          "ngayMat": "07/04/1989"
                         },
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu ngày mất"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1987? → 1985, ngày mất 07/04/2018? → 07/04/1989)"
                       },
                       {
                         "ma": "1.2.1.1.1.3",
@@ -1268,8 +1317,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 3,
                         "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Tường",
-                        "namSinh": "1987?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh",
+                        "namSinh": 1987,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đã đối chiếu ảnh cận cảnh IMG_4381",
                         "voChong": {
                           "ma": "1.2.1.1.1.3-V1",
                           "hoTen": "Nguyễn Thị Thuận",
@@ -1302,8 +1351,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 4,
                         "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tường",
-                        "namSinh": "1990?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh",
+                        "namSinh": 1990,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đã đối chiếu ảnh cận cảnh IMG_4381",
                         "voChong": {
                           "ma": "1.2.1.1.1.4-V1",
                           "hoTen": "Nguyễn Thị Như Ngân",
@@ -1338,13 +1387,13 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1962?",
+                    "namSinh": 1962,
                     "hauSu": {
-                      "ngayGio": "18/05",
-                      "namMat": "1969?",
-                      "ngayMat": "18/05/1969?"
+                      "ngayGio": "05/05",
+                      "namMat": 1968,
+                      "ngayMat": "05/05/1968"
                     },
-                    "ghiChu": "Ô 1 tên (mất sớm; không có vợ/con); cần đối chiếu ngày mất"
+                    "ghiChu": "Ô 1 tên (mất sớm; không có vợ/con); đã đối chiếu ảnh cận cảnh IMG_4381 (sửa ngày mất 18/05/1969? → 05/05/1968)"
                   },
                   {
                     "ma": "1.2.1.1.3",
@@ -1352,14 +1401,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1965?",
-                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Chung; Thủy; Hà; Đông)",
+                    "namSinh": 1966,
+                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Chung; Thủy; Hà; Đông); đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1965? → 1966)",
                     "voChong": {
                       "ma": "1.2.1.1.3-V1",
                       "hoTen": "Phạm Thị Lý",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Văn Minh",
-                      "namSinh": "1968?"
+                      "namSinh": 1965,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1968? → 1965)"
                     },
                     "con": [
                       {
@@ -1368,8 +1418,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Minh",
-                        "namSinh": "1988?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh",
+                        "namSinh": 1988,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đã đối chiếu ảnh cận cảnh IMG_4381",
                         "voChong": {
                           "ma": "1.2.1.1.3.1-V1",
                           "hoTen": "Phạm Thị Lê",
@@ -1384,8 +1434,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Minh",
-                        "namSinh": "1990?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
+                        "namSinh": 1991,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1990? → 1991)"
                       },
                       {
                         "ma": "1.2.1.1.3.3",
@@ -1393,8 +1443,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 3,
                         "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Minh",
-                        "namSinh": "1993?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
+                        "namSinh": 1993,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đã đối chiếu ảnh cận cảnh IMG_4381"
                       },
                       {
                         "ma": "1.2.1.1.3.4",
@@ -1402,8 +1452,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 4,
                         "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Minh",
-                        "namSinh": "2001?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; bỏ dòng thừa Nguyễn Thị Hoa"
+                        "namSinh": 2001,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; bỏ dòng thừa Nguyễn Thị Hoa; đã đối chiếu ảnh cận cảnh IMG_4381"
                       }
                     ]
                   },
@@ -1413,14 +1463,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1970?",
-                    "ghiChu": "Đã nối đúng 3 con Đời 6 (An; Giang; Thành)",
+                    "namSinh": 1970,
+                    "ghiChu": "Đã nối đúng 3 con Đời 6 (An; Giang; Thành); đã đối chiếu ảnh cận cảnh IMG_4381",
                     "voChong": {
                       "ma": "1.2.1.1.4-V1",
                       "hoTen": "Nguyễn Thị Nhàn",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Văn Quang",
-                      "namSinh": "1972?"
+                      "namSinh": 1971,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1972? → 1971)"
                     },
                     "con": [
                       {
@@ -1429,8 +1480,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Quang",
-                        "namSinh": "1995?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
+                        "namSinh": 1993,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1995? → 1993)"
                       },
                       {
                         "ma": "1.2.1.1.4.2",
@@ -1438,8 +1489,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Quang",
-                        "namSinh": "1999?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
+                        "namSinh": 1995,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1999? → 1995)"
                       },
                       {
                         "ma": "1.2.1.1.4.3",
@@ -1447,8 +1498,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 3,
                         "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Quang",
-                        "namSinh": "2002?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
+                        "namSinh": 2002,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đã đối chiếu ảnh cận cảnh IMG_4381"
                       }
                     ]
                   },
@@ -1458,14 +1509,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 5,
                     "vaiVe": "Con thứ 5 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1974?",
-                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Đức; Hạnh)",
+                    "namSinh": 1976,
+                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Đức; Hạnh); đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1974? → 1976)",
                     "voChong": {
                       "ma": "1.2.1.1.5-V1",
                       "hoTen": "Phạm Thị Loan",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Văn Tuyền",
-                      "namSinh": "1978?"
+                      "namSinh": 1982,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4381 (sửa năm sinh 1978? → 1982)"
                     },
                     "con": [
                       {
@@ -1474,8 +1526,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tuyền",
-                        "namSinh": "2002?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đối chiếu năm sinh"
+                        "namSinh": 2002,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đã đối chiếu ảnh cận cảnh IMG_4381"
                       },
                       {
                         "ma": "1.2.1.1.5.2",
@@ -1483,8 +1535,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tuyền",
-                        "namSinh": "2006?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đối chiếu năm sinh"
+                        "namSinh": 2006,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đã đối chiếu ảnh cận cảnh IMG_4381"
                       }
                     ]
                   }
@@ -1564,7 +1616,8 @@
               "gioiTinh": "Nữ",
               "vaiVe": "Vợ của Nguyễn Văn Kịu",
               "tenGoiKhac": "Bà Hòe",
-              "namSinh": "1926?"
+              "namSinh": 1926,
+              "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382"
             },
             "con": [
               {
@@ -1589,14 +1642,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1954?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "namSinh": 1954,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đã đối chiếu ảnh cận cảnh IMG_4382",
                 "voChong": {
                   "ma": "1.3.1.3-V1",
                   "hoTen": "Nguyễn Thị Chương",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Đức Vinh",
-                  "namSinh": "1956?"
+                  "namSinh": 1960,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1956? → 1960)"
                 },
                 "con": [
                   {
@@ -1605,14 +1659,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Đức Vinh",
-                    "namSinh": "1981?",
-                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Anh Thư)",
+                    "namSinh": 1980,
+                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Anh Thư); đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1981? → 1980)",
                     "voChong": {
                       "ma": "1.3.1.3.1-V1",
                       "hoTen": "Võ Thị Quỳnh",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Tuấn Anh",
-                      "namSinh": "1983?"
+                      "namSinh": 1987,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1983? → 1987)"
                     },
                     "con": [
                       {
@@ -1632,14 +1687,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Đức Vinh",
-                    "namSinh": "1983?",
-                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Phương Chi; Minh Quân)",
+                    "namSinh": 1982,
+                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Phương Chi; Minh Quân); đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1983? → 1982)",
                     "voChong": {
                       "ma": "1.3.1.3.2-V1",
                       "hoTen": "Lương Thị Minh Huệ",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Trung Dũng",
-                      "namSinh": "1985?"
+                      "namSinh": 1983,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1985? → 1983)"
                     },
                     "con": [
                       {
@@ -1648,8 +1704,8 @@
                         "gioiTinh": "Nữ",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nữ) của Nguyễn Trung Dũng",
-                        "namSinh": "2010?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đối chiếu năm sinh"
+                        "namSinh": 2010,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đã đối chiếu ảnh cận cảnh IMG_4382"
                       },
                       {
                         "ma": "1.3.1.3.2.2",
@@ -1657,8 +1713,8 @@
                         "gioiTinh": "Nam",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nam) của Nguyễn Trung Dũng",
-                        "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đối chiếu năm sinh"
+                        "namSinh": 2012,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đã đối chiếu ảnh cận cảnh IMG_4382"
                       }
                     ]
                   },
@@ -1668,24 +1724,25 @@
                     "gioiTinh": "Nam",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nam) của Nguyễn Đức Vinh",
-                    "namSinh": "1985?",
-                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Đức Hưng); đối chiếu tên vợ",
+                    "namSinh": 1984,
+                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Đức Hùng); đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1985? → 1984)",
                     "voChong": {
                       "ma": "1.3.1.3.3-V1",
-                      "hoTen": "Ngô Thị Nữ",
+                      "hoTen": "Ngô Thị Nhĩ",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Đức Mạnh",
-                      "namSinh": "1987?"
+                      "namSinh": 1984,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1987? → 1984); sửa tên \"Ngô Thị Nữ\" → \"Ngô Thị Nhĩ\" theo phả đồ"
                     },
                     "con": [
                       {
                         "ma": "1.3.1.3.3.1",
-                        "hoTen": "Nguyễn Đức Hưng",
+                        "hoTen": "Nguyễn Đức Hùng",
                         "gioiTinh": "Nam",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nam) của Nguyễn Đức Mạnh",
-                        "namSinh": "2013?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Đức Mạnh; đối chiếu năm sinh"
+                        "namSinh": 2013,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Đức Mạnh; đã đối chiếu ảnh cận cảnh IMG_4382; sửa tên \"Nguyễn Đức Hưng\" → \"Nguyễn Đức Hùng\" theo phả đồ"
                       }
                     ]
                   }
@@ -1697,8 +1754,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 4,
                 "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Kịu",
-                "namSinh": "1956?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh"
+                "namSinh": 1956,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đã đối chiếu ảnh cận cảnh IMG_4382"
               },
               {
                 "ma": "1.3.1.5",
@@ -1706,14 +1763,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 5,
                 "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1958?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "namSinh": 1959,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1958? → 1959)",
                 "voChong": {
                   "ma": "1.3.1.5-V1",
                   "hoTen": "Nguyễn Thị Thông",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Viết Xuân",
-                  "namSinh": "1961?"
+                  "namSinh": 1965,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1961? → 1965)"
                 },
                 "con": [
                   {
@@ -1805,8 +1863,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Viết Xuân",
-                    "namSinh": "1992?",
-                    "ghiChu": "Không có đường nối con"
+                    "namSinh": 1992,
+                    "ghiChu": "Không có đường nối con; đã đối chiếu ảnh cận cảnh IMG_4382"
                   }
                 ]
               },
@@ -1824,14 +1882,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 7,
                 "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1966?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "namSinh": 1964,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1966? → 1964)",
                 "voChong": {
                   "ma": "1.3.1.7-V1",
                   "hoTen": "Trần Thị Hoa",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Xuân Dung",
-                  "namSinh": "1968?"
+                  "namSinh": 1966,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382 (sửa năm sinh 1968? → 1966)"
                 },
                 "con": [
                   {
@@ -1900,14 +1959,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 8,
                 "vaiVe": "Con thứ 8 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1973?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "namSinh": 1973,
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đã đối chiếu ảnh cận cảnh IMG_4382",
                 "voChong": {
                   "ma": "1.3.1.8-V1",
                   "hoTen": "Trần Thị Lĩnh",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Thanh",
-                  "namSinh": "1976?"
+                  "namSinh": 1976,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382"
                 },
                 "con": [
                   {
@@ -1916,8 +1976,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thanh",
-                    "namSinh": "1994?",
-                    "ghiChu": "Không có đường nối con"
+                    "namSinh": 1994,
+                    "ghiChu": "Không có đường nối con; đã đối chiếu ảnh cận cảnh IMG_4382"
                   },
                   {
                     "ma": "1.3.1.8.2",
@@ -1925,8 +1985,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thanh",
-                    "namSinh": "1998?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 1998,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382"
                   },
                   {
                     "ma": "1.3.1.8.3",
@@ -1934,8 +1994,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Thanh",
-                    "namSinh": "2005?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 2005,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382"
                   },
                   {
                     "ma": "1.3.1.8.4",
@@ -1943,8 +2003,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Thanh",
-                    "namSinh": "2005?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 2005,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4382"
                   }
                 ]
               }
@@ -2036,10 +2096,10 @@
             "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thành",
             "hauSu": {
               "ngayGio": "19/08",
-              "namMat": "2010?",
-              "ngayMat": "19/08/2010?"
+              "namMat": 2010,
+              "ngayMat": "19/08/2010"
             },
-            "ghiChu": "Cần đối chiếu tháng mất (06 hay 08)",
+            "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383",
             "voChong": {
               "ma": "1.5.2-V1",
               "hoTen": "Nguyễn Thị Rớt",
@@ -2054,14 +2114,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Giao",
-                "namSinh": "1962?",
-                "ghiChu": "Cần đối chiếu năm sinh",
+                "namSinh": 1962,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383",
                 "voChong": {
                   "ma": "1.5.2.1-V1",
                   "hoTen": "Phạm Thị Dung",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Hồng",
-                  "namSinh": "1963?"
+                  "namSinh": 1967,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383 (sửa năm sinh 1963? → 1967)"
                 },
                 "con": [
                   {
@@ -2117,8 +2178,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Hồng",
-                    "namSinh": "1990?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 1990,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
                   },
                   {
                     "ma": "1.5.2.1.4",
@@ -2126,8 +2187,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Hồng",
-                    "namSinh": "1993?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 1993,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
                   }
                 ]
               },
@@ -2137,8 +2198,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Giao",
-                "namSinh": "1964?",
-                "ghiChu": "Cần đối chiếu năm sinh"
+                "namSinh": 1964,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
               },
               {
                 "ma": "1.5.2.3",
@@ -2146,14 +2207,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Giao",
-                "namSinh": "1969?",
-                "ghiChu": "Cần đối chiếu năm sinh",
+                "namSinh": 1969,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383",
                 "voChong": {
                   "ma": "1.5.2.3-V1",
                   "hoTen": "Phạm Thị Toàn",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Hiển",
-                  "namSinh": "1973?"
+                  "namSinh": 1973,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
                 },
                 "con": [
                   {
@@ -2162,8 +2224,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hiển",
-                    "namSinh": "1994?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 1994,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
                   },
                   {
                     "ma": "1.5.2.3.2",
@@ -2171,8 +2233,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Hiển",
-                    "namSinh": "1998?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 1998,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
                   },
                   {
                     "ma": "1.5.2.3.3",
@@ -2180,8 +2242,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Hiển",
-                    "namSinh": "2000?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
+                    "namSinh": 2000,
+                    "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
                   }
                 ]
               },
@@ -2191,8 +2253,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 4,
                 "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Giao",
-                "namSinh": "1971?",
-                "ghiChu": "Cần đối chiếu năm sinh (1971 hay 1972)"
+                "namSinh": 1972,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383 (sửa năm sinh 1971? → 1972)"
               },
               {
                 "ma": "1.5.2.5",
@@ -2200,14 +2262,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 5,
                 "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Giao",
-                "namSinh": "1973?",
-                "ghiChu": "Đã nối đúng 2 con Đời 5; đối chiếu năm sinh",
+                "namSinh": 1975,
+                "ghiChu": "Đã nối đúng 2 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4383 (sửa năm sinh 1973? → 1975)",
                 "voChong": {
                   "ma": "1.5.2.5-V1",
                   "hoTen": "Phạm Thị Bình",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Hải",
-                  "namSinh": "1982?"
+                  "namSinh": 1981,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383 (sửa năm sinh 1982? → 1981)"
                 },
                 "con": [
                   {
@@ -2216,8 +2279,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hải",
-                    "namSinh": "2004?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đối chiếu năm sinh"
+                    "namSinh": 2004,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đã đối chiếu ảnh cận cảnh IMG_4383"
                   },
                   {
                     "ma": "1.5.2.5.2",
@@ -2225,8 +2288,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Hải",
-                    "namSinh": "2006?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đối chiếu năm sinh"
+                    "namSinh": 2006,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đã đối chiếu ảnh cận cảnh IMG_4383"
                   }
                 ]
               },
@@ -2236,8 +2299,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 6,
                 "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Giao",
-                "namSinh": "1977?",
-                "ghiChu": "Cần đối chiếu năm sinh"
+                "namSinh": 1977,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4383"
               }
             ]
           },
@@ -2305,13 +2368,13 @@
             "gioiTinh": "Nam",
             "thuBac": 3,
             "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Công",
-            "namSinh": 1933,
+            "namSinh": 1935,
             "hauSu": {
               "ngayGio": "16/06",
               "namMat": 1997,
               "ngayMat": "16/06/1997"
             },
-            "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+            "ghiChu": "Đọc rõ từ ảnh cận cảnh; sửa năm sinh 1933 → 1935 theo phả đồ IMG_4384/IMG_4380",
             "voChong": {
               "ma": "1.6.3-V1",
               "hoTen": "Lương Thị Thư",
@@ -2331,8 +2394,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1958?",
-                "ghiChu": "Cần đối chiếu năm sinh"
+                "namSinh": 1948,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384 (sửa năm sinh 1958? → 1948)"
               },
               {
                 "ma": "1.6.3.2",
@@ -2340,8 +2403,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1959?",
-                "ghiChu": "Cần đối chiếu năm sinh"
+                "namSinh": 1959,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
               },
               {
                 "ma": "1.6.3.3",
@@ -2349,14 +2412,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 (Nam) của Nguyễn Xuân Dung",
-                "namSinh": "1963?",
-                "ghiChu": "Đã nối đúng 4 con Đời 5; đối chiếu năm sinh",
+                "namSinh": 1963,
+                "ghiChu": "Đã nối đúng 4 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4384",
                 "voChong": {
                   "ma": "1.6.3.3-V1",
                   "hoTen": "Nguyễn Thị Nhì",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Tiến Châu",
-                  "namSinh": "1964?"
+                  "namSinh": 1964,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
                 },
                 "con": [
                   {
@@ -2365,14 +2429,15 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Tiến Châu",
-                    "namSinh": "1986?",
-                    "ghiChu": "Đã nối đúng cha Tiến Châu và 1 con Đời 6 (Trà My)",
+                    "namSinh": 1986,
+                    "ghiChu": "Đã nối đúng cha Tiến Châu và 1 con Đời 6 (Trà My); đã đối chiếu ảnh cận cảnh IMG_4384",
                     "voChong": {
                       "ma": "1.6.3.3.1-V1",
                       "hoTen": "Phạm Xuân Thúy",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Mạnh Hùng",
-                      "namSinh": "1989?"
+                      "namSinh": 1989,
+                      "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
                     },
                     "con": [
                       {
@@ -2392,8 +2457,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Tiến Châu",
-                    "namSinh": "1987?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
+                    "namSinh": 1987,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.3.3.3",
@@ -2401,17 +2466,17 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Tiến Châu",
-                    "namSinh": "1990?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
+                    "namSinh": 1990,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.3.3.4",
-                    "hoTen": "Nguyễn Thị Minh Kiều",
+                    "hoTen": "Nguyễn Thị Ninh Kiều",
                     "gioiTinh": "Nữ",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Tiến Châu",
-                    "namSinh": "1996?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
+                    "namSinh": 1996,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu; đã đối chiếu ảnh cận cảnh IMG_4384; sửa tên \"Nguyễn Thị Minh Kiều\" → \"Nguyễn Thị Ninh Kiều\" theo phả đồ"
                   }
                 ]
               },
@@ -2421,19 +2486,20 @@
                 "gioiTinh": "Nam",
                 "thuBac": 4,
                 "vaiVe": "Con thứ 4 (Nam) của Nguyễn Xuân Dung",
-                "namSinh": "1966?",
+                "namSinh": 1966,
                 "hauSu": {
-                  "ngayGio": "28/08",
-                  "namMat": "2013?",
-                  "ngayMat": "28/08/2013?"
+                  "ngayGio": "20/08",
+                  "namMat": 2013,
+                  "ngayMat": "20/08/2013"
                 },
-                "ghiChu": "Đã nối đúng 3 con Đời 5; đối chiếu ngày mất",
+                "ghiChu": "Đã nối đúng 3 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4384 (sửa ngày mất 28/08/2013? → 20/08/2013)",
                 "voChong": {
                   "ma": "1.6.3.4-V1",
                   "hoTen": "Phạm Thị Sỹ",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Hồng Chương",
-                  "namSinh": "1971?"
+                  "namSinh": 1971,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
                 },
                 "con": [
                   {
@@ -2442,8 +2508,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Hồng Chương",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
+                    "namSinh": 1992,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.3.4.2",
@@ -2451,8 +2517,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Hồng Chương",
-                    "namSinh": "1995?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
+                    "namSinh": 1995,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.3.4.3",
@@ -2460,8 +2526,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Hồng Chương",
-                    "namSinh": "2001?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
+                    "namSinh": 2001,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương; đã đối chiếu ảnh cận cảnh IMG_4384"
                   }
                 ]
               },
@@ -2471,14 +2537,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 5,
                 "vaiVe": "Con thứ 5 (Nam) của Nguyễn Xuân Dung",
-                "namSinh": "1969?",
-                "ghiChu": "Đã nối đúng 3 con Đời 5 (có Nguyễn Phan Trường Tú)",
+                "namSinh": 1969,
+                "ghiChu": "Đã nối đúng 3 con Đời 5 (có Nguyễn Phan Trường Tú); đã đối chiếu ảnh cận cảnh IMG_4384",
                 "voChong": {
                   "ma": "1.6.3.5-V1",
                   "hoTen": "Phan Thị Kỳ",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Ngọc Hiển",
-                  "namSinh": "1970?"
+                  "namSinh": 1969,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384 (sửa năm sinh 1970? → 1969)"
                 },
                 "con": [
                   {
@@ -2487,8 +2554,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Ngọc Hiển",
-                    "namSinh": "1993?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển"
+                    "namSinh": 1993,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.3.5.2",
@@ -2496,8 +2563,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Ngọc Hiển",
-                    "namSinh": "1996?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển"
+                    "namSinh": 1996,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.3.5.3",
@@ -2505,8 +2572,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nam) của Nguyễn Ngọc Hiển",
-                    "namSinh": "2004?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển (mẹ Phan Thị Kỳ)"
+                    "namSinh": 2004,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển (mẹ Phan Thị Kỳ); đã đối chiếu ảnh cận cảnh IMG_4384"
                   }
                 ]
               },
@@ -2516,17 +2583,17 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 6,
                 "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1972?",
-                "ghiChu": "Cần đối chiếu năm sinh"
+                "namSinh": 1972,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
               },
               {
                 "ma": "1.6.3.7",
-                "hoTen": "Nguyễn Thị Hường",
+                "hoTen": "Nguyễn Thị Hương",
                 "gioiTinh": "Nữ",
                 "thuBac": 7,
                 "vaiVe": "Con thứ 7 (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1975?",
-                "ghiChu": "Cần đối chiếu năm sinh"
+                "namSinh": 1975,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384; sửa tên \"Nguyễn Thị Hường\" → \"Nguyễn Thị Hương\" theo phả đồ"
               }
             ]
           },
@@ -2538,11 +2605,11 @@
             "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Công",
             "namSinh": 1938,
             "hauSu": {
-              "ngayGio": "26/05",
-              "namMat": "2001?",
-              "ngayMat": "26/05/2001?"
+              "ngayGio": "26/03",
+              "namMat": 2001,
+              "ngayMat": "26/03/2001"
             },
-            "ghiChu": "Cần đối chiếu tháng mất (05 hay 09)",
+            "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384 (sửa ngày mất 26/05/2001? → 26/03/2001)",
             "voChong": {
               "ma": "1.6.4-V1",
               "hoTen": "Nguyễn Thị Thu",
@@ -2558,14 +2625,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 1,
                 "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tân",
-                "namSinh": "1960?",
-                "ghiChu": "Đã nối đúng 2 con Đời 5; đối chiếu năm sinh",
+                "namSinh": 1960,
+                "ghiChu": "Đã nối đúng 2 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4384",
                 "voChong": {
                   "ma": "1.6.4.1-V1",
                   "hoTen": "Nguyễn Thị Đào",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Trung",
-                  "namSinh": "1962?"
+                  "namSinh": 1962,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
                 },
                 "con": [
                   {
@@ -2574,8 +2642,8 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Trung",
-                    "namSinh": "1988?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung"
+                    "namSinh": 1988,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.4.1.2",
@@ -2583,8 +2651,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trung",
-                    "namSinh": "1991?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung"
+                    "namSinh": 1991,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung; đã đối chiếu ảnh cận cảnh IMG_4384"
                   }
                 ]
               },
@@ -2594,14 +2662,15 @@
                 "gioiTinh": "Nam",
                 "thuBac": 2,
                 "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Tân",
-                "namSinh": "1964?",
-                "ghiChu": "Đã nối đúng 3 con Đời 5; đối chiếu năm sinh",
+                "namSinh": 1962,
+                "ghiChu": "Đã nối đúng 3 con Đời 5; đã đối chiếu ảnh cận cảnh IMG_4384 (sửa năm sinh 1964? → 1962)",
                 "voChong": {
                   "ma": "1.6.4.2-V1",
                   "hoTen": "Phạm Thị Huy",
                   "gioiTinh": "Nữ",
                   "vaiVe": "Vợ của Nguyễn Văn Bình",
-                  "namSinh": "1965?"
+                  "namSinh": 1964,
+                  "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384 (sửa năm sinh 1965? → 1964)"
                 },
                 "con": [
                   {
@@ -2610,17 +2679,17 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Bình",
-                    "namSinh": "1987?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
+                    "namSinh": 1987,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình; đã đối chiếu ảnh cận cảnh IMG_4384"
                   },
                   {
                     "ma": "1.6.4.2.2",
-                    "hoTen": "Nguyễn Thị Hà",
+                    "hoTen": "Nguyễn Thị Thu Hà",
                     "gioiTinh": "Nữ",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Bình",
-                    "namSinh": "1990?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
+                    "namSinh": 1990,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình; đã đối chiếu ảnh cận cảnh IMG_4384; sửa tên \"Nguyễn Thị Hà\" → \"Nguyễn Thị Thu Hà\" theo phả đồ"
                   },
                   {
                     "ma": "1.6.4.2.3",
@@ -2628,8 +2697,8 @@
                     "gioiTinh": "Nữ",
                     "thuBac": 3,
                     "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Bình",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
+                    "namSinh": 1992,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình; đã đối chiếu ảnh cận cảnh IMG_4384"
                   }
                 ]
               },
@@ -2639,8 +2708,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 3,
                 "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Tân",
-                "namSinh": "1967?",
-                "ghiChu": "Không có đường nối con"
+                "namSinh": 1967,
+                "ghiChu": "Không có đường nối con; đã đối chiếu ảnh cận cảnh IMG_4384"
               },
               {
                 "ma": "1.6.4.4",
@@ -2648,8 +2717,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 4,
                 "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Tân",
-                "namSinh": "1973?",
-                "ghiChu": "Cần đối chiếu năm sinh (1973 hay 1975)"
+                "namSinh": 1971,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384 (sửa năm sinh 1973? → 1971)"
               },
               {
                 "ma": "1.6.4.5",
@@ -2657,8 +2726,8 @@
                 "gioiTinh": "Nữ",
                 "thuBac": 5,
                 "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Tân",
-                "namSinh": "1974?",
-                "ghiChu": "Cần đối chiếu năm sinh (1974 hay 1979)"
+                "namSinh": 1974,
+                "ghiChu": "Đã đối chiếu ảnh cận cảnh IMG_4384"
               }
             ]
           },
