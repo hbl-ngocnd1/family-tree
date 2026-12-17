@@ -34,6 +34,10 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       this._duLieuChoDongBo = null;
       this._phienBanXungDot = null;
       this._xacNhanTaiLaiDen = 0;
+      // Dọn khóa ghi bản cũ từng lưu lâu dài trong localStorage
+      try {
+        if (typeof window !== 'undefined' && window.localStorage) window.localStorage.removeItem(this.STORAGE_KEY + '_sheet_khoa');
+      } catch (e) {}
 
       // Trạng thái kéo chuột cuộn sơ đồ & chụm 2 ngón phóng to/thu nhỏ trên điện thoại
       this._pan = { active: false, target: 'tree', startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, moved: false };
@@ -395,7 +399,27 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     docPhienBanSheet() { return Number(this.boNho('phienBan') || 0); }
     luuPhienBanSheet(pb) { this.boNho('phienBan', Number(pb) || 0); }
     coThayDoiChuaDongBo() { return this.boNho('chuaDongBo') === '1'; }
-    docKhoaGhi() { return this.boNho('khoa') || ''; }
+    // Khóa ghi chỉ giữ trong sessionStorage (mất khi đóng tab): trang chạy trên hbl-ngocnd1.github.io dùng chung
+    // origin với các trang GitHub Pages khác của tài khoản, không để khóa nằm lâu dài trong localStorage.
+    docKhoaGhi() {
+      try {
+        return (window.sessionStorage && window.sessionStorage.getItem(this.STORAGE_KEY + '_sheet_khoa')) || '';
+      } catch (e) {
+        return '';
+      }
+    }
+
+    datKhoaGhi(khoa) {
+      try {
+        const k = this.STORAGE_KEY + '_sheet_khoa';
+        if (window.sessionStorage) {
+          if (khoa) window.sessionStorage.setItem(k, khoa);
+          else window.sessionStorage.removeItem(k);
+        }
+        // Dọn khóa cũ từng lưu trong localStorage (bản trước)
+        if (window.localStorage) window.localStorage.removeItem(k);
+      } catch (e) {}
+    }
 
     gioPhut() {
       const d = new Date();
@@ -427,7 +451,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
               this._phienBanXungDot = kq.phienBan;
               this.setState({ sheetTrangThai: { loai: 'xungDot', text: 'Google Sheet vừa được sửa ở nơi khác. Thay đổi của bạn vẫn lưu trên máy này. Bấm "Tải lại từ Google Sheet" để lấy bản mới (bỏ thay đổi trên máy), hoặc "Ghi đè lên Sheet" để giữ bản của bạn.' } });
             } else if (kq && kq.loi === 'SAI_KHOA') {
-              this.boNho('khoa', null);
+              this.datKhoaGhi(null);
               this.setState({ sheetTrangThai: { loai: 'loi', text: 'Khóa ghi không đúng. Bấm "Nhập khóa ghi" để nhập lại; thay đổi vẫn lưu trên máy này.' } });
             } else {
               this.setState({ sheetTrangThai: { loai: 'loi', text: 'Google Sheet từ chối lưu: ' + ((kq && (kq.thongBao || kq.loi)) || 'không rõ lý do') + '.' } });
@@ -464,15 +488,15 @@ window.createGiaPhaComponent = function (DCLogic, React) {
 
     nhapKhoaGhi() {
       if (typeof window === 'undefined' || !window.prompt) return;
-      const khoa = window.prompt('Nhập khóa ghi Google Sheet (do quản trị cấp; chỉ lưu trên trình duyệt này). Để trống để xóa khóa.', '');
+      const khoa = window.prompt('Nhập khóa ghi Google Sheet (do quản trị cấp). Khóa chỉ giữ trong tab này và tự xóa khi đóng tab. Để trống để xóa khóa.', '');
       if (khoa === null) return;
-      this.boNho('khoa', khoa.trim() || null);
+      this.datKhoaGhi(khoa.trim() || null);
       if (!khoa.trim()) {
-        this.setState({ sheetTrangThai: { loai: 'cho', text: 'Đã xóa khóa ghi trên máy này. Thay đổi mới sẽ chỉ lưu trên máy.' } });
+        this.setState({ sheetTrangThai: { loai: 'cho', text: 'Đã xóa khóa ghi. Thay đổi mới sẽ chỉ lưu trên máy.' } });
       } else if (this.coThayDoiChuaDongBo() && this.state.giaPha) {
         this.dayLenSheet(this.state.giaPha, true);
       } else {
-        this.setState({ sheetTrangThai: { loai: 'ok', text: 'Đã lưu khóa ghi. Từ giờ mọi thay đổi sẽ tự đồng bộ lên Google Sheet.' } });
+        this.setState({ sheetTrangThai: { loai: 'ok', text: 'Đã nhận khóa ghi cho tab này. Mọi thay đổi sẽ tự đồng bộ lên Google Sheet; đóng tab thì phải nhập lại.' } });
       }
     }
 

@@ -62,5 +62,5 @@ Mã theo **đường dẫn phả hệ**. Nguồn quy tắc duy nhất: `ma-thanh
 6. Khi sửa `Code.gs`: **Triển khai → Quản lý các bản triển khai → Sửa → Phiên bản mới**. Làm như vậy URL không đổi.
 
 ### Lưu ý
-- Ai có URL đều **đọc** được dữ liệu; chỉ người có `KHOA_GHI` mới **ghi** được. Khóa chỉ lưu trong trình duyệt của người nhập, không đưa vào code.
+- Ai có URL đều **đọc** được dữ liệu; chỉ người có `KHOA_GHI` mới **ghi** được. Khóa không đưa vào code. Trong app, khóa chỉ giữ ở `sessionStorage` (mất khi đóng tab), vì `hbl-ngocnd1.github.io` dùng chung origin với các trang Pages khác của tài khoản.
 - `gia-pha.json` không còn tự cập nhật; nó chỉ là dữ liệu khởi tạo khi Sheet còn trống. Bản sao dữ liệu nằm trên Google Sheet (có lịch sử phiên bản của Google).
