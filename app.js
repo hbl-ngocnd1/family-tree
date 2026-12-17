@@ -1,5 +1,5 @@
 // =============================================================================
-// ỨNG DỤNG GIA PHẢ SỐ (V4 — TẢI DỮ LIỆU ĐỘNG TỪ TỆP gia-pha.json)
+// ỨNG DỤNG GIA PHẢ SỐ (V5 — TỐI ƯU GIAO DIỆN ĐIỆN THOẠI & TẢI DỮ LIỆU ĐỘNG TỪ gia-pha.json)
 // - Dữ liệu gia phả được tách hoàn toàn sang tệp `gia-pha.json` cùng thư mục.
 // - Khi chạy qua web server / Live Server: tự động tải `./gia-pha.json`.
 // - Khi mở trực tiếp bằng file://: bấm "Chọn file gia-pha.json" 1 lần (tự lưu vào trình duyệt).
@@ -13,12 +13,18 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       this.STORAGE_KEY = 'gia_pha_so_nguyen_c1_n2_v2';
       this.DATA_URL = (typeof window !== 'undefined' && window.GIA_PHA_JSON_URL) || 'gia-pha.json';
 
-      // Trạng thái kéo chuột cuộn sơ đồ (không dùng setState để đảm bảo mượt 60fps)
+      // Trạng thái kéo chuột cuộn sơ đồ & chụm 2 ngón phóng to/thu nhỏ trên điện thoại
       this._pan = { active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, moved: false };
+      this._pinch = { active: false, startDist: 0, startZoom: 1 };
       this._lastPanEnd = 0;
+      this._boundTouchEl = null;
       this._onWindowMouseMove = this.handleWindowMouseMove.bind(this);
       this._onWindowMouseUp = this.handleWindowMouseUp.bind(this);
+      this._onTreeTouchStart = this.handleTreeTouchStart.bind(this);
+      this._onTreeTouchMove = this.handleTreeTouchMove.bind(this);
+      this._onTreeTouchEnd = this.handleTreeTouchEnd.bind(this);
 
+      const isMobileInit = typeof window !== 'undefined' && window.innerWidth <= 768;
       const loaded = this.loadSavedFamily();
       this.state = {
         screen: 'tree',
@@ -27,9 +33,12 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         fontBoost: false,
         q: '',
         activeBranch: 'ALL',
+        viewMode: 'tree', // 'tree' | 'list'
+        toolsOpen: !isMobileInit,
+        treeFullscreen: false,
         verticalFromGen3: true,
         collapsedMap: {},
-        treeZoom: 1,
+        treeZoom: isMobileInit ? 0.72 : 1,
         giaPha: loaded.data,
         isCustomData: loaded.isCustom,
         loadingFamily: !loaded.data,
@@ -95,14 +104,86 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     componentDidMount() {
       window.addEventListener('mousemove', this._onWindowMouseMove);
       window.addEventListener('mouseup', this._onWindowMouseUp);
+      this.syncTreeTouchListeners();
       if (!this.state.giaPha) {
         this.fetchFamilyJson(false);
+      } else {
+        this.scheduleCenterRoot();
       }
+    }
+
+    componentDidUpdate() {
+      this.syncTreeTouchListeners();
     }
 
     componentWillUnmount() {
       window.removeEventListener('mousemove', this._onWindowMouseMove);
       window.removeEventListener('mouseup', this._onWindowMouseUp);
+      this.detachTreeTouchListeners();
+    }
+
+    syncTreeTouchListeners() {
+      const el = this.treeRef.current;
+      if (el === this._boundTouchEl) return;
+      this.detachTreeTouchListeners();
+      if (el) {
+        el.addEventListener('touchstart', this._onTreeTouchStart, { passive: true });
+        el.addEventListener('touchmove', this._onTreeTouchMove, { passive: false });
+        el.addEventListener('touchend', this._onTreeTouchEnd, { passive: true });
+        el.addEventListener('touchcancel', this._onTreeTouchEnd, { passive: true });
+        this._boundTouchEl = el;
+      }
+    }
+
+    detachTreeTouchListeners() {
+      const el = this._boundTouchEl;
+      if (!el) return;
+      el.removeEventListener('touchstart', this._onTreeTouchStart);
+      el.removeEventListener('touchmove', this._onTreeTouchMove);
+      el.removeEventListener('touchend', this._onTreeTouchEnd);
+      el.removeEventListener('touchcancel', this._onTreeTouchEnd);
+      this._boundTouchEl = null;
+    }
+
+    getTouchDist(touches) {
+      const dx = touches[0].clientX - touches[1].clientX;
+      const dy = touches[0].clientY - touches[1].clientY;
+      return Math.hypot(dx, dy);
+    }
+
+    handleTreeTouchStart(e) {
+      if (e.touches && e.touches.length === 2) {
+        this._pinch.active = true;
+        this._pinch.startDist = this.getTouchDist(e.touches) || 1;
+        this._pinch.startZoom = this.state.treeZoom;
+      }
+    }
+
+    handleTreeTouchMove(e) {
+      if (!this._pinch.active || !e.touches || e.touches.length !== 2) return;
+      e.preventDefault();
+      const dist = this.getTouchDist(e.touches);
+      if (!dist || !this._pinch.startDist) return;
+      const nextZoom = Math.max(0.25, Math.min(1.6, +(this._pinch.startZoom * (dist / this._pinch.startDist)).toFixed(2)));
+      if (Math.abs(nextZoom - this.state.treeZoom) >= 0.02) {
+        this.setState({ treeZoom: nextZoom });
+      }
+    }
+
+    handleTreeTouchEnd(e) {
+      if (this._pinch.active && (!e.touches || e.touches.length < 2)) {
+        this._pinch.active = false;
+        this._lastPanEnd = Date.now();
+      }
+    }
+
+    scheduleCenterRoot() {
+      setTimeout(() => {
+        const el = this.treeRef.current;
+        if (el) {
+          el.scrollTo({ top: 0, left: Math.max(0, (el.scrollWidth - el.clientWidth) / 2), behavior: 'auto' });
+        }
+      }, 60);
     }
 
     // ===== KÉO CHUỘT CUỘN SƠ ĐỒ (CLICK & DRAG PAN) =====
@@ -241,7 +322,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             importNotice: showNotice
               ? { type: 'ok', text: 'Đã tải lại dữ liệu gốc từ "' + this.DATA_URL + '" (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên).' }
               : null
-          });
+          }, () => this.scheduleCenterRoot());
         })
         .catch(err => {
           const isFileProto = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
@@ -785,20 +866,12 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       );
 
       return h('div', {
-        onClick: () => this.closeMemberModal(),
-        style: {
-          position: 'fixed', inset: 0, background: 'rgba(43,45,66,0.52)', zIndex: 80,
-          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16
-        }
+        className: 'gp-modal-overlay',
+        onClick: () => this.closeMemberModal()
       },
         h('div', {
-          onClick: e => e.stopPropagation(),
-          style: {
-            background: '#FFFFFF', borderRadius: 16, maxWidth: 640, width: '100%',
-            maxHeight: '90vh', display: 'flex', flexDirection: 'column',
-            boxShadow: '0 24px 60px rgba(0,0,0,0.28)', overflow: 'hidden',
-            animation: 'fadeUp 0.22s ease', fontFamily: "'Be Vietnam Pro', sans-serif"
-          }
+          className: 'gp-modal-card',
+          onClick: e => e.stopPropagation()
         },
           // Header
           h('div', {
@@ -1379,6 +1452,120 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       );
     }
 
+    // Chế độ Danh sách phả hệ dạng mục lục (tối ưu đọc & chạm trên điện thoại, không cần cuộn ngang)
+    renderOutlineList(cuTo, ms, branchFilter, collapsedMap, descCounts) {
+      const h = React.createElement;
+      const rows = [];
+
+      const walk = (nguoi, doi, path, depth) => {
+        const ma = nguoi.ma || path;
+        const m = ms[ma];
+        if (!m) return;
+        const dsVoChong = this.layDanhSachVoChong(nguoi);
+        let dsCon = nguoi.con || [];
+        if (path === 'root' && branchFilter && branchFilter !== 'ALL') {
+          dsCon = dsCon.filter((c, i) => (c.ma || ('root_' + i)) === branchFilter);
+        }
+
+        const hasChildren = dsCon.length > 0;
+        const isCollapsed = !!collapsedMap[ma];
+        const countInfo = descCounts[ma] || { direct: dsCon.length, total: dsCon.length };
+        const indentPx = Math.min(depth * 14, 70);
+
+        rows.push(
+          h('div', {
+            key: ma,
+            className: 'gp-outline-row',
+            onClick: () => this.openMember(ma),
+            style: {
+              paddingLeft: 12 + indentPx,
+              background: m.hit ? '#FFFDF5' : (doi === 1 ? '#FBF7EE' : '#FFFFFF'),
+              borderLeft: m.hit ? '4px solid #D4AF37' : ('3px solid ' + (doi <= 2 ? '#8B0000' : (m.deceased ? '#B8B5AE' : '#7BA05B')))
+            }
+          },
+            hasChildren
+              ? h('button', {
+                  type: 'button',
+                  onClick: e => { e.stopPropagation(); this.toggleCollapse(ma); },
+                  title: isCollapsed ? 'Mở rộng nhánh' : 'Thu gọn nhánh',
+                  style: {
+                    width: 30, height: 30, borderRadius: 8, flexShrink: 0,
+                    border: '1px solid ' + (isCollapsed ? '#D4AF37' : '#E5DED2'),
+                    background: isCollapsed ? '#8B0000' : '#F5F1E8',
+                    color: isCollapsed ? '#FFFFFF' : '#2B2D42',
+                    fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                    display: 'inline-flex', alignItems: 'center', justifyContent: 'center'
+                  }
+                }, isCollapsed ? '▸' : '▾')
+              : h('span', { style: { width: 30, textAlign: 'center', color: '#C9B896', fontSize: 12, flexShrink: 0 } }, '•'),
+
+            h('div', {
+              style: {
+                width: 34, height: 34, borderRadius: '50%', background: m.avatarBg, color: '#FFFFFF',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontWeight: 700, fontSize: 12, filter: m.avatarFilter, flexShrink: 0
+              }
+            }, m.initials),
+
+            h('div', { style: { flex: 1, minWidth: 0 } },
+              h('div', { style: { display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' } },
+                h('span', { style: { fontWeight: 700, fontSize: 14, color: '#2B2D42' } }, m.name),
+                m.altName ? h('span', { style: { fontSize: 11.5, color: '#8A6D1F', fontStyle: 'italic' } }, '(' + m.altName + ')') : null,
+                h('span', {
+                  style: {
+                    fontSize: 10.5, fontWeight: 700, padding: '1px 7px', borderRadius: 999,
+                    background: '#F5F1E8', color: '#8B0000'
+                  }
+                }, 'Đời ' + m.gen),
+                m.badge ? h('span', {
+                  style: {
+                    fontSize: 10, fontWeight: 700, padding: '1px 6px', borderRadius: 999,
+                    background: '#FDF6E3', border: '1px solid #D4AF37', color: '#8A6D1F'
+                  }
+                }, 'Admin chi') : null
+              ),
+              h('div', { style: { fontSize: 12, color: '#6C757D', marginTop: 2 } },
+                m.lifeSub + (m.chi && doi <= 2 ? ' · ' + m.chi : '')
+              ),
+              dsVoChong.length > 0 ? h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 5 } },
+                dsVoChong.map((vc, idx) => {
+                  const maVc = vc.ma || (path + '_vc_' + idx);
+                  const mv = ms[maVc];
+                  if (!mv) return null;
+                  return h('span', {
+                    key: maVc,
+                    onClick: e => { e.stopPropagation(); this.openMember(maVc); },
+                    style: {
+                      display: 'inline-flex', alignItems: 'center', gap: 4,
+                      fontSize: 11.5, fontWeight: 600, padding: '3px 9px', borderRadius: 999,
+                      background: mv.hit ? '#FFF8E7' : '#FAF6EE',
+                      border: '1px solid ' + (mv.hit ? '#D4AF37' : '#E5DED2'),
+                      color: '#5C4708'
+                    }
+                  }, '⚭ ' + mv.name + (mv.lifeSub && mv.lifeSub !== 'Vợ/Chồng' ? ' (' + mv.lifeSub + ')' : ''));
+                })
+              ) : null
+            ),
+
+            hasChildren ? h('span', {
+              style: {
+                fontSize: 11, fontWeight: 700, color: isCollapsed ? '#FFFFFF' : '#6C757D',
+                background: isCollapsed ? '#8B0000' : '#F5F1E8',
+                padding: '3px 8px', borderRadius: 999, flexShrink: 0
+              }
+            }, isCollapsed ? ('+' + countInfo.total) : (dsCon.length + ' con')) : null
+          )
+        );
+
+        if (hasChildren && !isCollapsed) {
+          dsCon.forEach((con, idx) => walk(con, doi + 1, path + '_' + idx, depth + 1));
+        }
+      };
+
+      walk(cuTo, 1, 'root', 0);
+      return h('div', null, rows);
+    }
+
     renderTreePlaceholder(loading, errorMsg) {
       const h = React.createElement;
       if (loading) {
@@ -1588,6 +1775,11 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         BRANCH_ADMIN: 'Quản trị chi họ (Branch Admin)',
         MEMBER: 'Thành viên'
       };
+      const roleShortLabels = {
+        SUPER_ADMIN: 'Quản trị',
+        BRANCH_ADMIN: 'Admin chi',
+        MEMBER: 'Thành viên'
+      };
 
       const giaPha = s.giaPha;
       const hasFamily = !!(giaPha && giaPha.cuTo);
@@ -1616,7 +1808,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           id: 'ALL',
           label: 'Tất cả (' + branchChildren.length + ' nhánh)',
           go: () => this.selectBranch('ALL'),
-          style: 'min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: \'Be Vietnam Pro\', sans-serif;' +
+          style: 'min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; font-family: \'Be Vietnam Pro\', sans-serif;' +
             (s.activeBranch === 'ALL'
               ? 'background: #8B0000; color: #FFFFFF; border: 1.5px solid #8B0000;'
               : 'background: #FFFFFF; color: #2B2D42; border: 1.5px solid #E5DED2;')
@@ -1628,7 +1820,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           id: cid,
           label: child.chi || child.hoTen,
           go: () => this.selectBranch(cid),
-          style: 'min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: \'Be Vietnam Pro\', sans-serif;' +
+          style: 'min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; white-space: nowrap; flex-shrink: 0; font-family: \'Be Vietnam Pro\', sans-serif;' +
             (active
               ? 'background: #8B0000; color: #FFFFFF; border: 1.5px solid #8B0000;'
               : 'background: #FFFFFF; color: #2B2D42; border: 1.5px solid #E5DED2;')
@@ -1794,15 +1986,40 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         fontBtnColor: s.fontBoost ? '#5C4708' : '#FFFFFF',
         fontBtnBorder: s.fontBoost ? '#D4AF37' : 'rgba(212,175,55,0.6)',
         roleLabel: roleLabels[role] || role,
+        roleShortLabel: roleShortLabels[role] || role,
         headerSubtitle: hasFamily
           ? ('Dòng họ ' + (giaPha.dongHo || '') + (giaPha.queQuan ? ' — ' + giaPha.queQuan : ''))
           : 'Dòng họ Nguyễn — Chi I - Nhánh II',
         treeStats: hasFamily
-          ? (maxGen + ' đời · ' + directCount + ' thành viên trực hệ · ' + spouseCount + ' vợ/chồng (Tổng ' + rawList.length + ' thẻ)')
+          ? (maxGen + ' đời · ' + directCount + ' trực hệ · ' + spouseCount + ' vợ/chồng (' + rawList.length + ' thẻ)')
           : (s.loadingFamily ? 'Đang tải dữ liệu từ ' + this.DATA_URL + '…' : 'Chưa nạp dữ liệu gia phả'),
         treeNodes: hasFamily
           ? this.renderTreeNode(giaPha.cuTo, ms, 'root', s.activeBranch, 1, s.verticalFromGen3, s.collapsedMap, meta.descCounts)
           : this.renderTreePlaceholder(s.loadingFamily, s.loadError),
+        listNodes: hasFamily
+          ? this.renderOutlineList(giaPha.cuTo, ms, s.activeBranch, s.collapsedMap, meta.descCounts)
+          : this.renderTreePlaceholder(s.loadingFamily, s.loadError),
+        isViewTree: s.viewMode === 'tree',
+        isViewList: s.viewMode === 'list',
+        setViewTree: () => this.setState({ viewMode: 'tree' }, () => this.scheduleCenterRoot()),
+        setViewList: () => this.setState({ viewMode: 'list', treeFullscreen: false }),
+        viewTreeBtnStyle: 'min-height: 36px; padding: 0 14px; border-radius: 8px; border: none; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: \'Be Vietnam Pro\', sans-serif;' +
+          (s.viewMode === 'tree' ? 'background: #8B0000; color: #FFFFFF;' : 'background: transparent; color: #6C757D;'),
+        viewListBtnStyle: 'min-height: 36px; padding: 0 14px; border-radius: 8px; border: none; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: \'Be Vietnam Pro\', sans-serif;' +
+          (s.viewMode === 'list' ? 'background: #8B0000; color: #FFFFFF;' : 'background: transparent; color: #6C757D;'),
+        toolsOpen: s.toolsOpen,
+        toggleTools: () => this.setState(st => ({ toolsOpen: !st.toolsOpen })),
+        toolsBtnLabel: s.toolsOpen ? 'Ẩn công cụ ▴' : 'Công cụ & Chú giải ▾',
+        toolsBtnStyle: 'min-height: 38px; padding: 0 13px; border-radius: 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: \'Be Vietnam Pro\', sans-serif;' +
+          (s.toolsOpen
+            ? 'background: #FDF6E3; color: #8A6D1F; border: 1.5px solid #D4AF37;'
+            : 'background: #FFFFFF; color: #2B2D42; border: 1.5px solid #E5DED2;'),
+        clearSearch: () => this.setState({ q: '' }),
+        treeFullscreen: s.treeFullscreen,
+        canvasShellClass: s.treeFullscreen ? 'gp-canvas-shell is-fullscreen' : 'gp-canvas-shell',
+        toggleFullscreen: () => this.setState(st => ({ treeFullscreen: !st.treeFullscreen }), () => this.scheduleCenterRoot()),
+        fullscreenBtnLabel: s.treeFullscreen ? 'Thu nhỏ' : '⛶',
+        treeTransformOrigin: s.treeZoom > 1 ? 'top left' : 'top center',
         onTreeMouseDown: e => this.onTreeMouseDown(e),
         branchButtons,
         hasBranchButtons: branchChildren.length > 1,
