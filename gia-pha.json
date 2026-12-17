@@ -101,7 +101,7 @@
                 "con": [
                   {
                     "ma": "D05-001",
-                    "hoTen": "Nguyễn Thị Biển",
+                    "hoTen": "Nguyễn Thị Hiền",
                     "gioiTinh": "Nữ",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Dư",
@@ -149,7 +149,25 @@
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thông",
                         "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+                        "voChong": {
+                          "ma": "D06-002-V1",
+                          "hoTen": "Nguyễn Thị Ngọc Hiền",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Đức Ngọc",
+                          "namSinh": 1995
+                        },
+                        "con":[
+                          {
+                            "ma": "D07-002-001",
+                            "hoTen": "Nguyễn Ngọc Bảo",
+                            "gioiTinh": "Nam",
+                            "thuBac": 1,
+                            "vaiVe": "Con thứ 1 (Nam) của Nguyễn Đức Ngọc",
+                            "namSinh": 2023,
+                            "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -180,12 +198,19 @@
                       },
                       {
                         "ma": "D06-004",
-                        "hoTen": "Nguyễn Hoàng Đức",
+                        "hoTen": "Nguyễn Huỳnh Đức",
                         "gioiTinh": "Nam",
                         "thuBac": 2,
                         "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Danh",
                         "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+                        "voChong": {
+                          "ma": "D06-004-V1",
+                          "hoTen": "Vũ Thị Nhâm",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Huỳnh Đức",
+                          "namSinh": 1997
+                        }
                       },
                       {
                         "ma": "D06-005",
@@ -252,7 +277,7 @@
                     "con": [
                       {
                         "ma": "D06-008",
-                        "hoTen": "Nguyễn Thị Trung Huyền",
+                        "hoTen": "Nguyễn Thị Thương Huyền",
                         "gioiTinh": "Nữ",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Thắng",
@@ -611,8 +636,25 @@
                     "gioiTinh": "Nam",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nam) của Nguyễn Đức Thuận",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; không có đường nối con"
+                    "namSinh": "1992",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; không có đường nối con",
+                    "voChong":{
+                          "ma": "D05-015-V1",
+                          "hoTen": "Vợ Nguyễn Đức Dương",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Đức Dương",
+                          "namSinh": "1992"
+                    },
+                    "con":[
+                        {
+                          "ma": "D05-015",
+                          "hoTen": "Con Nguyễn Đức Dương",
+                          "gioiTinh": "Nam",
+                          "thuBac": 4,
+                          "vaiVe": "Con thứ 1 (Nam) của Nguyễn Đức Dương",
+                          "namSinh": "1992"
+                        }
+                    ]
                   }
                 ]
               },
@@ -961,7 +1003,7 @@
                   },
                   {
                     "ma": "D05-032",
-                    "hoTen": "Nguyễn Diệu Thọ",
+                    "hoTen": "Nguyễn Hữu Thọ",
                     "gioiTinh": "Nam",
                     "thuBac": 4,
                     "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tý",
@@ -971,7 +1013,7 @@
                       "ma": "D05-032-V1",
                       "hoTen": "Nguyễn Thị Chung",
                       "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Diệu Thọ",
+                      "vaiVe": "Vợ của Nguyễn Hữu Thọ",
                       "namSinh": "1986?"
                     },
                     "con": [
@@ -980,18 +1022,26 @@
                         "hoTen": "Nguyễn Thị Cẩm Ly",
                         "gioiTinh": "Nữ",
                         "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Diệu Thọ",
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Hữu Thọ",
                         "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Diệu Thọ; đối chiếu năm sinh"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Hữu Thọ; đối chiếu năm sinh"
                       },
                       {
                         "ma": "D06-019",
                         "hoTen": "Nguyễn Thị Bảo Yến",
                         "gioiTinh": "Nữ",
                         "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Diệu Thọ",
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Hữu Thọ",
                         "namSinh": "2014?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Diệu Thọ; đối chiếu năm sinh"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Hữu Thọ; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-019",
+                        "hoTen": "Nguyễn Hữu Đạt",
+                        "gioiTinh": "Nam",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Hữu Thọ",
+                        "namSinh": "2016"
                       }
                     ]
                   },
@@ -1219,7 +1269,32 @@
                         "thuBac": 3,
                         "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Tường",
                         "namSinh": "1987?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh",
+                        "voChong": {
+                          "ma": "D06-022-V1",
+                          "hoTen": "Nguyễn Thị Thuận",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Văn Việt",
+                          "namSinh": "1991"
+                        },
+                        "con": [
+                          {
+                            "ma": "D07-022-001",
+                            "hoTen": "Nguyễn Minh Khanh",
+                            "gioiTinh": "Nam",
+                            "thuBac": 1,
+                            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Việt",
+                            "namSinh": "2017"
+                          },
+                          {
+                            "ma": "D07-022-002",
+                            "hoTen": "Nguyễn Hải Đăng",
+                            "gioiTinh": "Nam",
+                            "thuBac": 1,
+                            "vaiVe": "Con thứ 2 của Nguyễn Văn Việt",
+                            "namSinh": "2019"
+                          }
+                        ]
                       },
                       {
                         "ma": "D06-023",
@@ -1228,7 +1303,32 @@
                         "thuBac": 4,
                         "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tường",
                         "namSinh": "1990?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh",
+                        "voChong": {
+                          "ma": "D06-023-V1",
+                          "hoTen": "Nguyễn Thị Như Ngân",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Văn Linh",
+                          "namSinh": "1992"
+                        },
+                        "con": [
+                          {
+                            "ma": "D07-023-001",
+                            "hoTen": "Nguyễn Đăng Khoa",
+                            "gioiTinh": "Nam",
+                            "thuBac": 1,
+                            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Linh",
+                            "namSinh": "2019"
+                          },
+                          {
+                            "ma": "D07-023-002",
+                            "hoTen": "Nguyễn Đăng Khôi",
+                            "gioiTinh": "Nam",
+                            "thuBac": 2,
+                            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Linh",
+                            "namSinh": "2020"
+                          }
+                        ]
                       }
                     ]
                   },
@@ -1615,14 +1715,14 @@
                     "gioiTinh": "Nam",
                     "thuBac": 1,
                     "vaiVe": "Con trưởng (Nam) của Nguyễn Viết Xuân",
-                    "namSinh": "1984?",
+                    "namSinh": "1984",
                     "ghiChu": "Đã nối đúng 1 con Đời 6 (Minh Nhật)",
                     "voChong": {
                       "ma": "D05-044-V1",
-                      "hoTen": "Đoàn Thị Lam",
+                      "hoTen": "Hoàng Thị Lam",
                       "gioiTinh": "Nữ",
                       "vaiVe": "Vợ của Nguyễn Trung Hiếu",
-                      "namSinh": "1986?"
+                      "namSinh": "1992"
                     },
                     "con": [
                       {
@@ -1631,19 +1731,66 @@
                         "gioiTinh": "Nam",
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nam) của Nguyễn Trung Hiếu",
-                        "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Hiếu; đối chiếu năm sinh"
+                        "namSinh": "2014"
+                      },
+                      {
+                        "ma": "D06-044-002",
+                        "hoTen": "Nguyễn Minh Ánh",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Trung Hiếu",
+                        "namSinh": "2016"
+                      },
+                      {
+                        "ma": "D06-044-003",
+                        "hoTen": "Nguyễn Minh Tuệ",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Trung Hiếu",
+                        "namSinh": "2024"
                       }
                     ]
                   },
                   {
                     "ma": "D05-045",
-                    "hoTen": "Nguyễn Trung Hòa",
+                    "hoTen": "Nguyễn Trung Hoá",
                     "gioiTinh": "Nam",
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 (Nam) của Nguyễn Viết Xuân",
-                    "namSinh": "1986?",
-                    "ghiChu": "Không có đường nối con"
+                    "namSinh": "1986",
+                    "voChong": {
+                      "ma": "D05-045-V1",
+                      "hoTen": "Phạm Thị Hải",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Trung Hoá",
+                      "namSinh": "1989"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-045-001",
+                        "hoTen": "Nguyễn Thanh Trúc",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Trung Hoá",
+                        "namSinh": "2020"
+                      },
+                      {
+                        "ma": "D06-045-002",
+                        "hoTen": "Nguyễn Thanh Mai",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Trung Hoá",
+                        "namSinh": "2021"
+                      },
+                      {
+                        "ma": "D06-045-003",
+                        "hoTen": "Nguyễn Thanh Quý",
+                        "gioiTinh": "Nam",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Trung Hoá",
+                        "namSinh": "2024"
+                      }
+                    ]
                   },
                   {
                     "ma": "D05-046",
@@ -1666,7 +1813,7 @@
               },
               {
                 "ma": "D04-035",
-                "hoTen": "Nguyễn Xuân Dũng",
+                "hoTen": "Nguyễn Xuân Dung",
                 "gioiTinh": "Nam",
                 "thuBac": 7,
                 "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Kịu",
@@ -1676,7 +1823,7 @@
                   "ma": "D04-035-V1",
                   "hoTen": "Trần Thị Hoa",
                   "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Xuân Dũng",
+                  "vaiVe": "Vợ của Nguyễn Xuân Dung",
                   "namSinh": "1968?"
                 },
                 "con": [
@@ -1685,18 +1832,58 @@
                     "hoTen": "Nguyễn Anh Tuấn",
                     "gioiTinh": "Nam",
                     "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Xuân Dũng",
-                    "namSinh": "1989?",
-                    "ghiChu": "Không có đường nối con"
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Xuân Dung",
+                    "namSinh": "1989",
+                    "voChong":{
+                      "ma": "D05-047-V1",
+                      "hoTen": "Trần Thị Vân Anh",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Anh Tuấn",
+                      "namSinh": "1994"                      
+                    },
+                    "con":[
+                      {
+                        "ma": "D06-047-001",
+                        "hoTen": "Nguyễn Tiến Minh",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng(Nam) của Nguyễn Anh Tuấn",
+                        "namSinh": "2016"
+                      },
+                      {
+                        "ma": "D06-047-002",
+                        "hoTen": "Nguyễn Tiến Đạt",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 của Nguyễn Anh Tuấn",
+                        "namSinh": "2022"
+                      }
+                    ]
                   },
                   {
                     "ma": "D05-048",
                     "hoTen": "Nguyễn Anh Tú",
-                    "gioiTinh": "Không rõ",
+                    "gioiTinh": "Nam",
                     "thuBac": 2,
-                    "vaiVe": "Con thứ 2 của Nguyễn Xuân Dũng",
-                    "namSinh": "1994?",
-                    "ghiChu": "Không có đường nối con"
+                    "vaiVe": "Con thứ 2 của Nguyễn Xuân Dung",
+                    "namSinh": "1994",
+                    "voChong":{
+                      "ma": "D05-048-V1",
+                      "hoTen": "Vợ Nguyễn Anh Tú",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Anh Tú",
+                      "namSinh": "199?"                      
+                    },
+                    "con":[
+                      {
+                        "ma": "D06-048-001",
+                        "hoTen": "Con của Nguyễn Anh Tú",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng(Nam) của Nguyễn Anh Tú",
+                        "namSinh": "2016"
+                      }
+                    ]
                   }
                 ]
               },
@@ -1890,7 +2077,32 @@
                     "thuBac": 2,
                     "vaiVe": "Con thứ 2 của Nguyễn Văn Hồng",
                     "namSinh": 1987,
-                    "ghiChu": "Không có đường nối con; đối chiếu giới tính"
+                    "ghiChu": "Không có đường nối con; đối chiếu giới tính",
+                    "voChong": {
+                      "ma": "D05-054-V1",
+                      "hoTen": "Vợ của Nguyễn Ánh Minh",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Ánh Minh",
+                      "namSinh": "1990?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D07-054-001",
+                        "hoTen": "Nguyễn Gia Huy",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Ánh Minh",
+                        "namSinh": "2020"
+                      },
+                      {
+                        "ma": "D07-054-002",
+                        "hoTen": "Nguyễn Đức Phát",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nan) của Nguyễn Ánh Minh",
+                        "namSinh": "2024"
+                      }
+                        ]
                   },
                   {
                     "ma": "D05-055",

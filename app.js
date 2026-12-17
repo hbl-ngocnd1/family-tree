@@ -1,2476 +1,8 @@
 // =============================================================================
-// DỮ LIỆU CÂY GIA PHẢ MẶC ĐỊNH — DÒNG HỌ NGUYỄN (CHI I - NHÁNH II)
-// Được xây dựng từ file CSV phả đồ gốc (7 đời · 198 thành viên trực hệ · 56 vợ/chồng)
-// - Các đời sau tự động tăng +1 theo cấp lồng nhau trong mảng `con`
-// - Thành viên mới tự kế thừa `chi` từ đời cha nếu không ghi đè
-// - Trường `ma` có thể bỏ trống khi thêm người mới, hệ thống tự sinh mã
-// =============================================================================
-window.GIA_PHA_MAC_DINH = {
-  "dongHo": "Nguyễn",
-  "chiNhanh": "Chi I - Nhánh II",
-  "queQuan": "Chi I - Nhánh II",
-  "nguonDuLieu": "Gia phả Dòng họ Nguyễn - Chi I - Nhánh II V2 (CSV)",
-  "cuTo": {
-    "ma": "D01-001",
-    "hoTen": "Nguyễn Văn Nhơn",
-    "gioiTinh": "Nam",
-    "thuBac": 1,
-    "chi": "Gốc Chi I - Nhánh II",
-    "vaiVe": "Thủy tổ Chi I - Nhánh II",
-    "hauSu": {
-      "ngayGio": "21/07",
-      "namMat": "Chưa rõ",
-      "ngayMat": "21/07/???"
-    },
-    "ghiChu": "Đọc rõ từ ảnh toàn cảnh và ảnh gốc",
-    "voChong": {
-      "ma": "D01-001-V1",
-      "hoTen": "Phạm Thị Từ",
-      "gioiTinh": "Nữ",
-      "vaiVe": "Vợ của Nguyễn Văn Nhơn",
-      "hauSu": {
-        "ngayGio": "23/06",
-        "namMat": "Chưa rõ",
-        "ngayMat": "23/06/???"
-      }
-    },
-    "con": [
-      {
-        "ma": "D02-001",
-        "hoTen": "Nguyễn Văn Truy",
-        "gioiTinh": "Nam",
-        "thuBac": 1,
-        "chi": "Nhánh 1 - Nguyễn Văn Truy",
-        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Nhơn",
-        "hauSu": {
-          "ngayGio": "21/01",
-          "namMat": "Chưa rõ",
-          "ngayMat": "21/01/???"
-        },
-        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
-        "voChong": {
-          "ma": "D02-001-V1",
-          "hoTen": "Phạm Thị Phức",
-          "gioiTinh": "Nữ",
-          "vaiVe": "Vợ của Nguyễn Văn Truy",
-          "hauSu": {
-            "ngayGio": "09/12",
-            "namMat": "Chưa rõ",
-            "ngayMat": "09/12/???"
-          }
-        },
-        "con": [
-          {
-            "ma": "D03-001",
-            "hoTen": "Nguyễn Văn Lạc",
-            "gioiTinh": "Nam",
-            "thuBac": 1,
-            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Truy",
-            "hauSu": {
-              "ngayGio": "09/03",
-              "namMat": "Chưa rõ",
-              "ngayMat": "09/03/???"
-            },
-            "ghiChu": "Cần đối chiếu ngày mất của ông Lạc và bà Nghĩa",
-            "voChong": {
-              "ma": "D03-001-V1",
-              "hoTen": "Phạm Thị Nghĩa",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Văn Lạc",
-              "hauSu": {
-                "ngayGio": "28/09",
-                "namMat": "1996?",
-                "ngayMat": "28/09/1996?"
-              }
-            },
-            "con": [
-              {
-                "ma": "D04-001",
-                "hoTen": "Nguyễn Văn Dư",
-                "tenGoiKhac": "Ô. Hòa",
-                "gioiTinh": "Nam",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Lạc",
-                "namSinh": "1933?",
-                "hauSu": {
-                  "ngayGio": "19/09",
-                  "namMat": "2013?",
-                  "ngayMat": "19/09/2013?"
-                },
-                "ghiChu": "Đã gộp đúng vợ Nguyễn Thị Minh trong cùng 1 ô",
-                "voChong": {
-                  "ma": "D04-001-V1",
-                  "hoTen": "Nguyễn Thị Minh",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Dư",
-                  "namSinh": 1937
-                },
-                "con": [
-                  {
-                    "ma": "D05-001",
-                    "hoTen": "Nguyễn Thị Biển",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Dư",
-                    "namSinh": 1959,
-                    "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                  },
-                  {
-                    "ma": "D05-002",
-                    "hoTen": "Nguyễn Thị Lý",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Dư",
-                    "namSinh": 1963,
-                    "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                  },
-                  {
-                    "ma": "D05-003",
-                    "hoTen": "Nguyễn Văn Thông",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Dư",
-                    "namSinh": 1966,
-                    "ghiChu": "Cần đối chiếu năm sinh vợ",
-                    "voChong": {
-                      "ma": "D05-003-V1",
-                      "hoTen": "Nguyễn Thị Lam",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Thông",
-                      "namSinh": "1969?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-001",
-                        "hoTen": "Nguyễn Thị Bích Vân",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Thông",
-                        "namSinh": 1992,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      },
-                      {
-                        "ma": "D06-002",
-                        "hoTen": "Nguyễn Đức Ngọc",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thông",
-                        "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-004",
-                    "hoTen": "Nguyễn Văn Danh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Dư",
-                    "namSinh": 1969,
-                    "ghiChu": "Đọc rõ từ ảnh cận cảnh",
-                    "voChong": {
-                      "ma": "D05-004-V1",
-                      "hoTen": "Phạm Thị Lam",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Danh",
-                      "namSinh": 1972
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-003",
-                        "hoTen": "Nguyễn Thị Hương",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Danh",
-                        "namSinh": 1994,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      },
-                      {
-                        "ma": "D06-004",
-                        "hoTen": "Nguyễn Hoàng Đức",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Danh",
-                        "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      },
-                      {
-                        "ma": "D06-005",
-                        "hoTen": "Nguyễn Duy Long",
-                        "gioiTinh": "Nam",
-                        "thuBac": 3,
-                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Danh",
-                        "namSinh": 2007,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-005",
-                    "hoTen": "Nguyễn Ngọc Sơn",
-                    "gioiTinh": "Nam",
-                    "thuBac": 5,
-                    "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Dư",
-                    "namSinh": 1971,
-                    "ghiChu": "Đã nối đúng 2 con Đời 6",
-                    "voChong": {
-                      "ma": "D05-005-V1",
-                      "hoTen": "Nguyễn Thị Hà",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Ngọc Sơn",
-                      "namSinh": 1973
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-006",
-                        "hoTen": "Nguyễn Thị Thu Trang",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Ngọc Sơn",
-                        "namSinh": 2001,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Dư)"
-                      },
-                      {
-                        "ma": "D06-007",
-                        "hoTen": "Nguyễn Việt Khánh",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Ngọc Sơn",
-                        "namSinh": 2006,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Dư)"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-006",
-                    "hoTen": "Nguyễn Văn Thắng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 6,
-                    "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Dư",
-                    "namSinh": 1975,
-                    "ghiChu": "Đã nối đúng 3 con Đời 6; đối chiếu năm sinh vợ",
-                    "voChong": {
-                      "ma": "D05-006-V1",
-                      "hoTen": "Đặng Thị Trâm",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Thắng",
-                      "namSinh": "1978?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-008",
-                        "hoTen": "Nguyễn Thị Trung Huyền",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Thắng",
-                        "namSinh": "1996?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-009",
-                        "hoTen": "Nguyễn Việt Cường",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thắng",
-                        "namSinh": 2007,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng"
-                      },
-                      {
-                        "ma": "D06-010",
-                        "hoTen": "Nguyễn Việt Phong",
-                        "gioiTinh": "Nam",
-                        "thuBac": 3,
-                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Thắng",
-                        "namSinh": 2012,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "ma": "D04-002",
-                "hoTen": "Nguyễn Thị Hợp",
-                "gioiTinh": "Nữ",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Lạc",
-                "hauSu": {
-                  "ngayGio": "06/08",
-                  "namMat": "Chưa rõ",
-                  "ngayMat": "06/08/???"
-                },
-                "ghiChu": "Cần đối chiếu ngày mất"
-              }
-            ]
-          },
-          {
-            "ma": "D03-002",
-            "hoTen": "Nguyễn Văn Trác",
-            "tenGoiKhac": "Ô. Hiền",
-            "gioiTinh": "Nam",
-            "thuBac": 2,
-            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Truy",
-            "hauSu": {
-              "ngayGio": "21/12",
-              "namMat": "Chưa rõ",
-              "ngayMat": "21/12/???"
-            },
-            "ghiChu": "Đã nối đúng 8 con Đời 4; cần đối chiếu năm mất",
-            "voChong": {
-              "ma": "D03-002-V1",
-              "hoTen": "Bạch Thị Châu",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Văn Trác",
-              "namSinh": 1914,
-              "hauSu": {
-                "ngayGio": "28/01",
-                "namMat": "Chưa rõ",
-                "ngayMat": "28/01/???"
-              }
-            },
-            "con": [
-              {
-                "ma": "D04-003",
-                "hoTen": "Nguyễn Thị Hiền",
-                "gioiTinh": "Nữ",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Trác",
-                "namSinh": "1937?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-004",
-                "hoTen": "Nguyễn Thị Quế",
-                "gioiTinh": "Nữ",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; năm sinh mờ"
-              },
-              {
-                "ma": "D04-005",
-                "hoTen": "Nguyễn Thị Hồng",
-                "gioiTinh": "Nữ",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Trác",
-                "namSinh": "1953?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-006",
-                "hoTen": "Nguyễn Thị Hoe",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác"
-              },
-              {
-                "ma": "D04-007",
-                "hoTen": "Nguyễn Văn Liên",
-                "gioiTinh": "Nam",
-                "thuBac": 5,
-                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; không có đường nối con"
-              },
-              {
-                "ma": "D04-008",
-                "hoTen": "Nguyễn Thị Phượng",
-                "gioiTinh": "Nữ",
-                "thuBac": 6,
-                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác"
-              },
-              {
-                "ma": "D04-009",
-                "hoTen": "Nguyễn Văn Hoàng",
-                "gioiTinh": "Nam",
-                "thuBac": 7,
-                "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Trác",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; không có đường nối con"
-              },
-              {
-                "ma": "D04-010",
-                "hoTen": "Không rõ tên",
-                "gioiTinh": "Không rõ",
-                "thuBac": 8,
-                "vaiVe": "Con thứ 8 của Nguyễn Văn Trác",
-                "ghiChu": "Ghi chú trên phả đồ gốc: Không rõ tên"
-              }
-            ]
-          },
-          {
-            "ma": "D03-003",
-            "hoTen": "Nguyễn Quốc Việt",
-            "tenGoiKhac": "Ô. Liêm",
-            "gioiTinh": "Nam",
-            "thuBac": 3,
-            "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Truy",
-            "namSinh": 1918,
-            "hauSu": {
-              "ngayGio": "25/02",
-              "namMat": "2002?",
-              "ngayMat": "25/02/2002?"
-            },
-            "ghiChu": "Đã nối đúng 10 con Đời 4; cần đối chiếu tháng mất",
-            "voChong": {
-              "ma": "D03-003-V1",
-              "hoTen": "Hoàng Thị Kiu",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Quốc Việt",
-              "namSinh": 1921,
-              "hauSu": {
-                "ngayGio": "03/08",
-                "namMat": "2012?",
-                "ngayMat": "03/08/2012?"
-              }
-            },
-            "con": [
-              {
-                "ma": "D04-011",
-                "hoTen": "Nguyễn Thị Thư",
-                "gioiTinh": "Nữ",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nữ) của Nguyễn Quốc Việt",
-                "hauSu": {
-                  "ngayGio": "18/06",
-                  "namMat": "1988?",
-                  "ngayMat": "18/06/1988?"
-                },
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm mất"
-              },
-              {
-                "ma": "D04-012",
-                "hoTen": "Không rõ tên",
-                "gioiTinh": "Không rõ",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 của Nguyễn Quốc Việt",
-                "hauSu": {
-                  "ngayGio": "17/05",
-                  "namMat": "1945?",
-                  "ngayMat": "17/05/1945?"
-                },
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; ngày mất mờ"
-              },
-              {
-                "ma": "D04-013",
-                "hoTen": "Không rõ tên",
-                "gioiTinh": "Không rõ",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 của Nguyễn Quốc Việt",
-                "hauSu": {
-                  "namMat": "1945?",
-                  "ngayMat": "??/??/1945?"
-                },
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; ngày mất mờ"
-              },
-              {
-                "ma": "D04-014",
-                "hoTen": "Nguyễn Thị Cư",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Quốc Việt",
-                "namSinh": "1940?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-015",
-                "hoTen": "Nguyễn Xuân Tư",
-                "gioiTinh": "Nam",
-                "thuBac": 5,
-                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Quốc Việt",
-                "namSinh": "1951?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 5 con Đời 5",
-                "voChong": {
-                  "ma": "D04-015-V1",
-                  "hoTen": "Phạm Thị Anh Mão",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Xuân Tư"
-                },
-                "con": [
-                  {
-                    "ma": "D05-007",
-                    "hoTen": "Nguyễn Ngọc Sơn",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Xuân Tư",
-                    "namSinh": 1972,
-                    "ghiChu": "Đã nối đúng cha Xuân Tư và 3 con Đời 6 (1999-2009)",
-                    "voChong": {
-                      "ma": "D05-007-V1",
-                      "hoTen": "Phạm Thị Anh",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Ngọc Sơn",
-                      "namSinh": 1973
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-011",
-                        "hoTen": "Nguyễn Anh Tuấn",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Ngọc Sơn",
-                        "namSinh": 1999,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Xuân Tư)"
-                      },
-                      {
-                        "ma": "D06-012",
-                        "hoTen": "Nguyễn Anh Tú",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Ngọc Sơn",
-                        "namSinh": 2002,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Xuân Tư)"
-                      },
-                      {
-                        "ma": "D06-013",
-                        "hoTen": "Nguyễn Phương Thảo",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 3,
-                        "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Ngọc Sơn",
-                        "namSinh": 2009,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Xuân Tư)"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-008",
-                    "hoTen": "Nguyễn Thị Hải Hà",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Xuân Tư",
-                    "namSinh": 1983,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
-                  },
-                  {
-                    "ma": "D05-009",
-                    "hoTen": "Nguyễn Thị Hồng Vân",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Xuân Tư",
-                    "namSinh": 1985,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
-                  },
-                  {
-                    "ma": "D05-010",
-                    "hoTen": "Nguyễn Thị Hồng Dung",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Xuân Tư",
-                    "namSinh": 1988,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
-                  },
-                  {
-                    "ma": "D05-011",
-                    "hoTen": "Nguyễn Thị Yến Ngọc",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 5,
-                    "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Xuân Tư",
-                    "namSinh": 1992,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-016",
-                "hoTen": "Nguyễn Đức Thuận",
-                "gioiTinh": "Nam",
-                "thuBac": 6,
-                "vaiVe": "Con thứ 6 (Nam) của Nguyễn Quốc Việt",
-                "namSinh": "1946?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 4 con Đời 5",
-                "voChong": {
-                  "ma": "D04-016-V1",
-                  "hoTen": "Hoàng Thị Hòa",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Đức Thuận",
-                  "namSinh": "1948?/1951?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-012",
-                    "hoTen": "Nguyễn Thị Minh Hải",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Đức Thuận",
-                    "namSinh": "1982?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-013",
-                    "hoTen": "Nguyễn Thị Hằng Phượng",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Đức Thuận",
-                    "namSinh": "1985?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-014",
-                    "hoTen": "Nguyễn Thị Hương",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Đức Thuận",
-                    "namSinh": "1988?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-015",
-                    "hoTen": "Nguyễn Đức Dương",
-                    "gioiTinh": "Nam",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Đức Thuận",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; không có đường nối con"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-017",
-                "hoTen": "Không rõ tên",
-                "gioiTinh": "Không rõ",
-                "thuBac": 7,
-                "vaiVe": "Con thứ 7 của Nguyễn Quốc Việt",
-                "ghiChu": "Ghi chú trên phả đồ gốc: Không rõ tên"
-              },
-              {
-                "ma": "D04-018",
-                "hoTen": "Nguyễn Văn Hùng",
-                "gioiTinh": "Nam",
-                "thuBac": 8,
-                "vaiVe": "Con thứ 8 (Nam) của Nguyễn Quốc Việt",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 2 con Đời 5",
-                "voChong": {
-                  "ma": "D04-018-V1",
-                  "hoTen": "Nguyễn Thị Loan",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Hùng"
-                },
-                "con": [
-                  {
-                    "ma": "D05-016",
-                    "hoTen": "Nguyễn Hồng Hạnh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hùng",
-                    "namSinh": "1988?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-017",
-                    "hoTen": "Nguyễn Thúy Hằng",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Hùng",
-                    "namSinh": 1991,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-019",
-                "hoTen": "Nguyễn Thị Sỹ",
-                "gioiTinh": "Nữ",
-                "thuBac": 9,
-                "vaiVe": "Con thứ 9 (Nữ) của Nguyễn Quốc Việt",
-                "namSinh": "1951?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-020",
-                "hoTen": "Nguyễn Thị Nông",
-                "gioiTinh": "Nữ",
-                "thuBac": 10,
-                "vaiVe": "Con thứ 10 (Nữ) của Nguyễn Quốc Việt",
-                "namSinh": "1953?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
-              }
-            ]
-          },
-          {
-            "ma": "D03-004",
-            "hoTen": "Nguyễn Văn Thuyết",
-            "tenGoiKhac": "Ô. Cố Hoàn?",
-            "gioiTinh": "Nam",
-            "thuBac": 4,
-            "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Truy",
-            "hauSu": {
-              "ngayGio": "09/06",
-              "namMat": "1968?",
-              "ngayMat": "09/06/1968?"
-            },
-            "ghiChu": "Đã nối đúng 4 con Đời 4; cần đối chiếu tên vợ và ngày mất",
-            "voChong": {
-              "ma": "D03-004-V1",
-              "hoTen": "Nguyễn Thị Cịu?",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Văn Thuyết",
-              "namSinh": "1916?",
-              "hauSu": {
-                "ngayGio": "17/02",
-                "namMat": "2001?",
-                "ngayMat": "17/02/2001?"
-              }
-            },
-            "con": [
-              {
-                "ma": "D04-021",
-                "hoTen": "Nguyễn Văn Hoàn",
-                "gioiTinh": "Nam",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thuyết",
-                "ghiChu": "1 ô 3 tên (chồng + 2 vợ); nối đúng cha Thuyết và 7 con Đời 5",
-                "voChong": [
-                  {
-                    "ma": "D04-021-V1",
-                    "hoTen": "Trương Thị Lý",
-                    "gioiTinh": "Nữ",
-                    "vaiVe": "Vợ cả của Nguyễn Văn Hoàn",
-                    "hauSu": {
-                      "namMat": "1975?",
-                      "ngayMat": "1975?"
-                    }
-                  },
-                  {
-                    "ma": "D04-021-V2",
-                    "hoTen": "Hoàng Thị Mai",
-                    "gioiTinh": "Nữ",
-                    "vaiVe": "Vợ thứ 2 của Nguyễn Văn Hoàn"
-                  }
-                ],
-                "con": [
-                  {
-                    "ma": "D05-018",
-                    "hoTen": "Nguyễn Trọng Hải",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Hoàn",
-                    "namSinh": 1968,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn",
-                    "voChong": {
-                      "ma": "D05-018-V1",
-                      "hoTen": "Nguyễn Thị Lan",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Trọng Hải",
-                      "namSinh": 1971
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-014",
-                        "hoTen": "Nguyễn Trọng Chính",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Trọng Hải",
-                        "namSinh": 1993,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      },
-                      {
-                        "ma": "D06-015",
-                        "hoTen": "Nguyễn Trọng Chiến",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Trọng Hải",
-                        "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-019",
-                    "hoTen": "Nguyễn Thị Bình",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Hoàn",
-                    "namSinh": "1971?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-020",
-                    "hoTen": "Nguyễn Văn Hùng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Hoàn",
-                    "namSinh": "1976?",
-                    "hauSu": {
-                      "ngayGio": "13/01",
-                      "namMat": "1995?",
-                      "ngayMat": "13/01/1995?"
-                    },
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu ngày mất"
-                  },
-                  {
-                    "ma": "D05-021",
-                    "hoTen": "Nguyễn Thị Minh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Hoàn",
-                    "namSinh": "1981?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-022",
-                    "hoTen": "Nguyễn Thị Mận",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 5,
-                    "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Hoàn",
-                    "namSinh": "1986?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-023",
-                    "hoTen": "Nguyễn Văn Tuấn",
-                    "gioiTinh": "Nam",
-                    "thuBac": 6,
-                    "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Hoàn",
-                    "namSinh": 1989,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn"
-                  },
-                  {
-                    "ma": "D05-024",
-                    "hoTen": "Nguyễn Văn Anh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 7,
-                    "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Hoàn",
-                    "namSinh": 1992,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-022",
-                "hoTen": "Nguyễn Văn Toàn",
-                "gioiTinh": "Nam",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thuyết",
-                "namSinh": "1941?",
-                "hauSu": {
-                  "ngayGio": "26/03",
-                  "namMat": "2003?",
-                  "ngayMat": "26/03/2003?"
-                },
-                "ghiChu": "Nối đúng cha Thuyết và 4 con Đời 5; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-022-V1",
-                  "hoTen": "Nguyễn Thị Kiểm",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Toàn",
-                  "namSinh": "1954?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-025",
-                    "hoTen": "Nguyễn Văn Dũng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Toàn",
-                    "namSinh": "1975?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đối chiếu ngày mất vợ",
-                    "voChong": {
-                      "ma": "D05-025-V1",
-                      "hoTen": "Phạm Thị Quyến",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Dũng",
-                      "namSinh": "1977?",
-                      "hauSu": {
-                        "ngayGio": "12/01",
-                        "namMat": "2017?",
-                        "ngayMat": "12/01/2017?"
-                      }
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-016",
-                        "hoTen": "Nguyễn Mạnh Dũng",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Dũng",
-                        "namSinh": 1996,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh (sửa từ Hùng thành Dũng)"
-                      },
-                      {
-                        "ma": "D06-017",
-                        "hoTen": "Nguyễn Thị Thu Huyền",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Dũng",
-                        "namSinh": "1998?",
-                        "ghiChu": "Cần đối chiếu năm sinh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-026",
-                    "hoTen": "Nguyễn Thị Vân",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Toàn",
-                    "namSinh": 1977,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn"
-                  },
-                  {
-                    "ma": "D05-027",
-                    "hoTen": "Nguyễn Văn Thanh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Toàn",
-                    "namSinh": "1980?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-028",
-                    "hoTen": "Nguyễn Thị Vinh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Toàn",
-                    "namSinh": 1983,
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-023",
-                "hoTen": "Nguyễn Văn Tý",
-                "gioiTinh": "Nam",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Thuyết",
-                "ghiChu": "Nối đúng cha Thuyết và 7 con Đời 5",
-                "voChong": {
-                  "ma": "D04-023-V1",
-                  "hoTen": "Phạm Thị Xuân",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Tý"
-                },
-                "con": [
-                  {
-                    "ma": "D05-029",
-                    "hoTen": "Nguyễn Thị Thanh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1972?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-030",
-                    "hoTen": "Nguyễn Thị Thủy",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1975?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-031",
-                    "hoTen": "Nguyễn Thị Thu",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1977?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; không có đường nối con"
-                  },
-                  {
-                    "ma": "D05-032",
-                    "hoTen": "Nguyễn Diệu Thọ",
-                    "gioiTinh": "Nam",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tý",
-                    "namSinh": "1984?",
-                    "ghiChu": "Đã nối đúng cha Văn Tý và 2 con Đời 6 (Cẩm Ly; Bảo Yến)",
-                    "voChong": {
-                      "ma": "D05-032-V1",
-                      "hoTen": "Nguyễn Thị Chung",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Diệu Thọ",
-                      "namSinh": "1986?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-018",
-                        "hoTen": "Nguyễn Thị Cẩm Ly",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Diệu Thọ",
-                        "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Diệu Thọ; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-019",
-                        "hoTen": "Nguyễn Thị Bảo Yến",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Diệu Thọ",
-                        "namSinh": "2014?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Diệu Thọ; đối chiếu năm sinh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-033",
-                    "hoTen": "Nguyễn Thị Thơ",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 5,
-                    "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1987?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-034",
-                    "hoTen": "Nguyễn Văn Thuận",
-                    "gioiTinh": "Nam",
-                    "thuBac": 6,
-                    "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Tý",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-035",
-                    "hoTen": "Nguyễn Thị Thảo",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 7,
-                    "vaiVe": "Con thứ 7 (Nữ) của Nguyễn Văn Tý",
-                    "namSinh": "1995?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-024",
-                "hoTen": "Nguyễn Thị Sửu",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Thuyết",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Thuyết"
-              }
-            ]
-          },
-          {
-            "ma": "D03-005",
-            "hoTen": "Nguyễn Văn Nghị",
-            "gioiTinh": "Nam",
-            "thuBac": 5,
-            "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Truy",
-            "hauSu": {
-              "ngayGio": "28/09",
-              "namMat": "Chưa rõ",
-              "ngayMat": "28/09/???"
-            },
-            "ghiChu": "Không có vợ/con ghi trên phả đồ"
-          },
-          {
-            "ma": "D03-006",
-            "hoTen": "Nguyễn Thị Mạn",
-            "gioiTinh": "Nữ",
-            "thuBac": 6,
-            "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Truy",
-            "hauSu": {
-              "ngayGio": "23/01",
-              "namMat": "1973?",
-              "ngayMat": "23/01/1973?"
-            },
-            "ghiChu": "Không có con ghi trên phả đồ"
-          }
-        ]
-      },
-      {
-        "ma": "D02-002",
-        "hoTen": "Nguyễn Văn Trai",
-        "gioiTinh": "Nam",
-        "thuBac": 2,
-        "chi": "Nhánh 2 - Nguyễn Văn Trai",
-        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Nhơn",
-        "hauSu": {
-          "ngayGio": "30/03",
-          "namMat": "Chưa rõ",
-          "ngayMat": "30/03/???"
-        },
-        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
-        "voChong": {
-          "ma": "D02-002-V1",
-          "hoTen": "Lương Thị Hướng",
-          "gioiTinh": "Nữ",
-          "vaiVe": "Vợ của Nguyễn Văn Trai",
-          "hauSu": {
-            "ngayGio": "03/04",
-            "namMat": "Chưa rõ",
-            "ngayMat": "03/04/???"
-          }
-        },
-        "con": [
-          {
-            "ma": "D03-007",
-            "hoTen": "Nguyễn Văn Đông",
-            "gioiTinh": "Nam",
-            "thuBac": 1,
-            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Trai",
-            "hauSu": {
-              "ngayGio": "02/03",
-              "namMat": "1996?",
-              "ngayMat": "02/03/1996?"
-            },
-            "ghiChu": "1 ô 3 tên (chồng + 2 vợ); đã nối đúng 4 con Đời 4",
-            "voChong": [
-              {
-                "ma": "D03-007-V1",
-                "hoTen": "Nguyễn Thị Tần",
-                "gioiTinh": "Nữ",
-                "vaiVe": "Vợ cả của Nguyễn Văn Đông",
-                "hauSu": {
-                  "ngayGio": "05/09",
-                  "namMat": "Chưa rõ",
-                  "ngayMat": "05/09/???"
-                }
-              },
-              {
-                "ma": "D03-007-V2",
-                "hoTen": "Phạm Thị Tình",
-                "gioiTinh": "Nữ",
-                "vaiVe": "Vợ thứ 2 của Nguyễn Văn Đông",
-                "hauSu": {
-                  "ngayGio": "25/10",
-                  "namMat": "Chưa rõ",
-                  "ngayMat": "25/10/???"
-                }
-              }
-            ],
-            "con": [
-              {
-                "ma": "D04-025",
-                "hoTen": "Nguyễn Đình Vỹ",
-                "tenGoiKhac": "Ô. Tường",
-                "gioiTinh": "Nam",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Đông",
-                "namSinh": "1945?",
-                "hauSu": {
-                  "namMat": "1995?",
-                  "ngayMat": "1995?"
-                },
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông; đối chiếu năm sinh/mất",
-                "voChong": {
-                  "ma": "D04-025-V1",
-                  "hoTen": "Phạm Thị Tuần",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Đình Vỹ",
-                  "tenGoiKhac": "Bà Tường",
-                  "namSinh": "1948?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-036",
-                    "hoTen": "Nguyễn Văn Tường",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1966?",
-                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Văn Anh; Thảo; Việt; Linh)",
-                    "voChong": {
-                      "ma": "D05-036-V1",
-                      "hoTen": "Nguyễn Thị Lý",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Tường",
-                      "namSinh": "1968?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-020",
-                        "hoTen": "Nguyễn Văn Anh",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tường",
-                        "namSinh": "1986?",
-                        "ghiChu": "Đã nối đúng cha Văn Tường; đối chiếu năm sinh vợ chồng",
-                        "voChong": {
-                          "ma": "D06-020-V1",
-                          "hoTen": "Hoàng Thị Linh",
-                          "gioiTinh": "Nữ",
-                          "vaiVe": "Vợ của Nguyễn Văn Anh",
-                          "namSinh": "1990?"
-                        },
-                        "con": [
-                          {
-                            "ma": "D07-001",
-                            "hoTen": "Nguyễn Minh Quân",
-                            "gioiTinh": "Nam",
-                            "thuBac": 1,
-                            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Anh",
-                            "namSinh": "2012?",
-                            "ghiChu": "Cần đối chiếu năm sinh (2012 hay 2013)"
-                          },
-                          {
-                            "ma": "D07-002",
-                            "hoTen": "Nguyễn Khánh Chi",
-                            "gioiTinh": "Nữ",
-                            "thuBac": 2,
-                            "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Anh",
-                            "namSinh": "2015?",
-                            "ghiChu": "Cần đối chiếu năm sinh (2015 hay 2016)"
-                          }
-                        ]
-                      },
-                      {
-                        "ma": "D06-021",
-                        "hoTen": "Nguyễn Thị Thảo",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tường",
-                        "namSinh": "1987?",
-                        "hauSu": {
-                          "ngayGio": "07/04",
-                          "namMat": "2018?",
-                          "ngayMat": "07/04/2018?"
-                        },
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu ngày mất"
-                      },
-                      {
-                        "ma": "D06-022",
-                        "hoTen": "Nguyễn Văn Việt",
-                        "gioiTinh": "Nam",
-                        "thuBac": 3,
-                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Tường",
-                        "namSinh": "1987?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-023",
-                        "hoTen": "Nguyễn Văn Linh",
-                        "gioiTinh": "Nam",
-                        "thuBac": 4,
-                        "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tường",
-                        "namSinh": "1990?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-037",
-                    "hoTen": "Nguyễn Văn Dũng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1962?",
-                    "hauSu": {
-                      "ngayGio": "18/05",
-                      "namMat": "1969?",
-                      "ngayMat": "18/05/1969?"
-                    },
-                    "ghiChu": "Ô 1 tên (mất sớm; không có vợ/con); cần đối chiếu ngày mất"
-                  },
-                  {
-                    "ma": "D05-038",
-                    "hoTen": "Nguyễn Văn Minh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1965?",
-                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Chung; Thủy; Hà; Đông)",
-                    "voChong": {
-                      "ma": "D05-038-V1",
-                      "hoTen": "Phạm Thị Lý",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Minh",
-                      "namSinh": "1968?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-024",
-                        "hoTen": "Nguyễn Văn Chung",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Minh",
-                        "namSinh": "1988?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-025",
-                        "hoTen": "Nguyễn Thị Thủy",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Minh",
-                        "namSinh": "1990?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-026",
-                        "hoTen": "Nguyễn Thị Hà",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 3,
-                        "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Minh",
-                        "namSinh": "1993?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-027",
-                        "hoTen": "Nguyễn Văn Đông",
-                        "gioiTinh": "Nam",
-                        "thuBac": 4,
-                        "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Minh",
-                        "namSinh": "2001?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; bỏ dòng thừa Nguyễn Thị Hoa"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-039",
-                    "hoTen": "Nguyễn Văn Quang",
-                    "gioiTinh": "Nam",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1970?",
-                    "ghiChu": "Đã nối đúng 3 con Đời 6 (An; Giang; Thành)",
-                    "voChong": {
-                      "ma": "D05-039-V1",
-                      "hoTen": "Nguyễn Thị Nhàn",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Quang",
-                      "namSinh": "1972?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-028",
-                        "hoTen": "Nguyễn Thị An",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Quang",
-                        "namSinh": "1995?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-029",
-                        "hoTen": "Nguyễn Thị Giang",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Quang",
-                        "namSinh": "1999?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-030",
-                        "hoTen": "Nguyễn Văn Thành",
-                        "gioiTinh": "Nam",
-                        "thuBac": 3,
-                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Quang",
-                        "namSinh": "2002?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-040",
-                    "hoTen": "Nguyễn Văn Tuyền",
-                    "gioiTinh": "Nam",
-                    "thuBac": 5,
-                    "vaiVe": "Con thứ 5 (Nam) của Nguyễn Đình Vỹ",
-                    "namSinh": "1974?",
-                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Đức; Hạnh)",
-                    "voChong": {
-                      "ma": "D05-040-V1",
-                      "hoTen": "Phạm Thị Loan",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Văn Tuyền",
-                      "namSinh": "1978?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-031",
-                        "hoTen": "Nguyễn Văn Đức",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tuyền",
-                        "namSinh": "2002?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-032",
-                        "hoTen": "Nguyễn Thị Hạnh",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tuyền",
-                        "namSinh": "2006?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đối chiếu năm sinh"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "ma": "D04-026",
-                "hoTen": "Nguyễn Thị Tuần",
-                "gioiTinh": "Nữ",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Đông",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông"
-              },
-              {
-                "ma": "D04-027",
-                "hoTen": "Nguyễn Thị Lương",
-                "gioiTinh": "Nữ",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Đông",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông"
-              },
-              {
-                "ma": "D04-028",
-                "hoTen": "Nguyễn Thị Thanh",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Đông",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông"
-              }
-            ]
-          },
-          {
-            "ma": "D03-008",
-            "hoTen": "Nguyễn Thị Xin",
-            "gioiTinh": "Nữ",
-            "thuBac": 2,
-            "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trai",
-            "ghiChu": "Không có đường nối con"
-          },
-          {
-            "ma": "D03-009",
-            "hoTen": "Nguyễn Thị Liên",
-            "gioiTinh": "Nữ",
-            "thuBac": 3,
-            "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Trai",
-            "ghiChu": "Không có đường nối con"
-          }
-        ]
-      },
-      {
-        "ma": "D02-003",
-        "hoTen": "Nguyễn Văn Cận",
-        "gioiTinh": "Nam",
-        "thuBac": 3,
-        "chi": "Nhánh 3 - Nguyễn Văn Cận",
-        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Nhơn",
-        "ghiChu": "Không ghi năm sinh/mất trên phả đồ",
-        "voChong": {
-          "ma": "D02-003-V1",
-          "hoTen": "Không rõ tên",
-          "gioiTinh": "Nữ",
-          "vaiVe": "Vợ của Nguyễn Văn Cận"
-        },
-        "con": [
-          {
-            "ma": "D03-010",
-            "hoTen": "Nguyễn Văn Kịu",
-            "tenGoiKhac": "Ô. Hòe",
-            "gioiTinh": "Nam",
-            "thuBac": 1,
-            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Cận",
-            "namSinh": 1919,
-            "ghiChu": "Đã nối đúng 8 con Đời 4; cần đối chiếu năm sinh bà Thuận",
-            "voChong": {
-              "ma": "D03-010-V1",
-              "hoTen": "Nguyễn Thị Thuận",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Văn Kịu",
-              "tenGoiKhac": "Bà Hòe",
-              "namSinh": "1926?"
-            },
-            "con": [
-              {
-                "ma": "D04-029",
-                "hoTen": "Nguyễn Thị Hòe",
-                "gioiTinh": "Nữ",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Kịu",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu"
-              },
-              {
-                "ma": "D04-030",
-                "hoTen": "Nguyễn Văn Quế",
-                "gioiTinh": "Nam",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Kịu",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu"
-              },
-              {
-                "ma": "D04-031",
-                "hoTen": "Nguyễn Đức Vinh",
-                "gioiTinh": "Nam",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1954?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-031-V1",
-                  "hoTen": "Nguyễn Thị Chương",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Đức Vinh",
-                  "namSinh": "1956?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-041",
-                    "hoTen": "Nguyễn Tuấn Anh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Đức Vinh",
-                    "namSinh": "1981?",
-                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Anh Thư)",
-                    "voChong": {
-                      "ma": "D05-041-V1",
-                      "hoTen": "Võ Thị Quỳnh",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Tuấn Anh",
-                      "namSinh": "1983?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-033",
-                        "hoTen": "Nguyễn Anh Thư",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Tuấn Anh",
-                        "namSinh": 2013,
-                        "ghiChu": "Đã nối đúng cha Nguyễn Tuấn Anh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-042",
-                    "hoTen": "Nguyễn Trung Dũng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Đức Vinh",
-                    "namSinh": "1983?",
-                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Phương Chi; Minh Quân)",
-                    "voChong": {
-                      "ma": "D05-042-V1",
-                      "hoTen": "Lương Thị Minh Huệ",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Trung Dũng",
-                      "namSinh": "1985?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-034",
-                        "hoTen": "Nguyễn Phương Chi",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Trung Dũng",
-                        "namSinh": "2010?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đối chiếu năm sinh"
-                      },
-                      {
-                        "ma": "D06-035",
-                        "hoTen": "Nguyễn Minh Quân",
-                        "gioiTinh": "Nam",
-                        "thuBac": 2,
-                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Trung Dũng",
-                        "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đối chiếu năm sinh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-043",
-                    "hoTen": "Nguyễn Đức Mạnh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Đức Vinh",
-                    "namSinh": "1985?",
-                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Đức Hưng); đối chiếu tên vợ",
-                    "voChong": {
-                      "ma": "D05-043-V1",
-                      "hoTen": "Ngô Thị Nữ",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Đức Mạnh",
-                      "namSinh": "1987?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-036",
-                        "hoTen": "Nguyễn Đức Hưng",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Đức Mạnh",
-                        "namSinh": "2013?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Đức Mạnh; đối chiếu năm sinh"
-                      }
-                    ]
-                  }
-                ]
-              },
-              {
-                "ma": "D04-032",
-                "hoTen": "Nguyễn Thị An",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Kịu",
-                "namSinh": "1956?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-033",
-                "hoTen": "Nguyễn Viết Xuân",
-                "gioiTinh": "Nam",
-                "thuBac": 5,
-                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1958?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-033-V1",
-                  "hoTen": "Nguyễn Thị Thông",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Viết Xuân",
-                  "namSinh": "1961?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-044",
-                    "hoTen": "Nguyễn Trung Hiếu",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Viết Xuân",
-                    "namSinh": "1984?",
-                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Minh Nhật)",
-                    "voChong": {
-                      "ma": "D05-044-V1",
-                      "hoTen": "Đoàn Thị Lam",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Trung Hiếu",
-                      "namSinh": "1986?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-037",
-                        "hoTen": "Nguyễn Minh Nhật",
-                        "gioiTinh": "Nam",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nam) của Nguyễn Trung Hiếu",
-                        "namSinh": "2012?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Hiếu; đối chiếu năm sinh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-045",
-                    "hoTen": "Nguyễn Trung Hòa",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Viết Xuân",
-                    "namSinh": "1986?",
-                    "ghiChu": "Không có đường nối con"
-                  },
-                  {
-                    "ma": "D05-046",
-                    "hoTen": "Nguyễn Thị Sương",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Viết Xuân",
-                    "namSinh": "1992?",
-                    "ghiChu": "Không có đường nối con"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-034",
-                "hoTen": "Nguyễn Thị Lan",
-                "gioiTinh": "Nữ",
-                "thuBac": 6,
-                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Kịu",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu"
-              },
-              {
-                "ma": "D04-035",
-                "hoTen": "Nguyễn Xuân Dũng",
-                "gioiTinh": "Nam",
-                "thuBac": 7,
-                "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1966?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-035-V1",
-                  "hoTen": "Trần Thị Hoa",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Xuân Dũng",
-                  "namSinh": "1968?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-047",
-                    "hoTen": "Nguyễn Anh Tuấn",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Xuân Dũng",
-                    "namSinh": "1989?",
-                    "ghiChu": "Không có đường nối con"
-                  },
-                  {
-                    "ma": "D05-048",
-                    "hoTen": "Nguyễn Anh Tú",
-                    "gioiTinh": "Không rõ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 của Nguyễn Xuân Dũng",
-                    "namSinh": "1994?",
-                    "ghiChu": "Không có đường nối con"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-036",
-                "hoTen": "Nguyễn Văn Thanh",
-                "gioiTinh": "Nam",
-                "thuBac": 8,
-                "vaiVe": "Con thứ 8 (Nam) của Nguyễn Văn Kịu",
-                "namSinh": "1973?",
-                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-036-V1",
-                  "hoTen": "Trần Thị Lĩnh",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Thanh",
-                  "namSinh": "1976?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-049",
-                    "hoTen": "Nguyễn Thành Trung",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thanh",
-                    "namSinh": "1994?",
-                    "ghiChu": "Không có đường nối con"
-                  },
-                  {
-                    "ma": "D05-050",
-                    "hoTen": "Nguyễn Thành Sơn",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thanh",
-                    "namSinh": "1998?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-051",
-                    "hoTen": "Nguyễn Thị Thu",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Thanh",
-                    "namSinh": "2005?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-052",
-                    "hoTen": "Nguyễn Thị Thảo",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Thanh",
-                    "namSinh": "2005?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "ma": "D03-011",
-            "hoTen": "Nguyễn Văn Cứng",
-            "gioiTinh": "Nam",
-            "thuBac": 2,
-            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Cận",
-            "ghiChu": "Không có đường nối con"
-          },
-          {
-            "ma": "D03-012",
-            "hoTen": "Nguyễn Văn Kỵ",
-            "gioiTinh": "Nam",
-            "thuBac": 3,
-            "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Cận",
-            "ghiChu": "Không có đường nối con"
-          },
-          {
-            "ma": "D03-013",
-            "hoTen": "Nguyễn Thị Hoe",
-            "gioiTinh": "Nữ",
-            "thuBac": 4,
-            "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Cận",
-            "ghiChu": "Không có đường nối con"
-          }
-        ]
-      },
-      {
-        "ma": "D02-004",
-        "hoTen": "Nguyễn Văn Cánh",
-        "gioiTinh": "Nam",
-        "thuBac": 4,
-        "chi": "Nhánh 4 - Nguyễn Văn Cánh",
-        "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Nhơn",
-        "ghiChu": "Không có đường nối con",
-        "voChong": {
-          "ma": "D02-004-V1",
-          "hoTen": "Nguyễn Thị Duyệt",
-          "gioiTinh": "Nữ",
-          "vaiVe": "Vợ của Nguyễn Văn Cánh"
-        }
-      },
-      {
-        "ma": "D02-005",
-        "hoTen": "Nguyễn Văn Thành",
-        "gioiTinh": "Nam",
-        "thuBac": 5,
-        "chi": "Nhánh 5 - Nguyễn Văn Thành",
-        "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Nhơn",
-        "hauSu": {
-          "ngayGio": "24/03",
-          "namMat": 1945,
-          "ngayMat": "24/03/1945"
-        },
-        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
-        "voChong": {
-          "ma": "D02-005-V1",
-          "hoTen": "Nguyễn Thị Lương",
-          "gioiTinh": "Nữ",
-          "vaiVe": "Vợ của Nguyễn Văn Thành",
-          "hauSu": {
-            "ngayGio": "01/03",
-            "namMat": 1945,
-            "ngayMat": "01/03/1945"
-          }
-        },
-        "con": [
-          {
-            "ma": "D03-014",
-            "hoTen": "Nguyễn Văn Lương",
-            "gioiTinh": "Nam",
-            "thuBac": 1,
-            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thành",
-            "hauSu": {
-              "namMat": 1945,
-              "ngayMat": "??/??/1945"
-            },
-            "ghiChu": "Không có đường nối con; mất năm 1945"
-          },
-          {
-            "ma": "D03-015",
-            "hoTen": "Nguyễn Văn Giao",
-            "gioiTinh": "Nam",
-            "thuBac": 2,
-            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thành",
-            "hauSu": {
-              "ngayGio": "19/08",
-              "namMat": "2010?",
-              "ngayMat": "19/08/2010?"
-            },
-            "ghiChu": "Cần đối chiếu tháng mất (06 hay 08)",
-            "voChong": {
-              "ma": "D03-015-V1",
-              "hoTen": "Nguyễn Thị Rớt",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Văn Giao",
-              "tenGoiKhac": "Bà Giao"
-            },
-            "con": [
-              {
-                "ma": "D04-037",
-                "hoTen": "Nguyễn Văn Hồng",
-                "gioiTinh": "Nam",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Giao",
-                "namSinh": "1962?",
-                "ghiChu": "Cần đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-037-V1",
-                  "hoTen": "Phạm Thị Dung",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Hồng",
-                  "namSinh": "1963?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-053",
-                    "hoTen": "Nguyễn Văn Cường",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Hồng",
-                    "namSinh": 1985,
-                    "hauSu": {
-                      "namMat": 1985,
-                      "ngayMat": "1985"
-                    },
-                    "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                  },
-                  {
-                    "ma": "D05-054",
-                    "hoTen": "Nguyễn Ánh Minh",
-                    "gioiTinh": "Không rõ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 của Nguyễn Văn Hồng",
-                    "namSinh": 1987,
-                    "ghiChu": "Không có đường nối con; đối chiếu giới tính"
-                  },
-                  {
-                    "ma": "D05-055",
-                    "hoTen": "Nguyễn Thị Hoa",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Hồng",
-                    "namSinh": "1990?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-056",
-                    "hoTen": "Nguyễn Văn Sáng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Hồng",
-                    "namSinh": "1993?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-038",
-                "hoTen": "Nguyễn Thị Hiền",
-                "gioiTinh": "Nữ",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Giao",
-                "namSinh": "1964?",
-                "ghiChu": "Cần đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-039",
-                "hoTen": "Nguyễn Văn Hiển",
-                "gioiTinh": "Nam",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Giao",
-                "namSinh": "1969?",
-                "ghiChu": "Cần đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-039-V1",
-                  "hoTen": "Phạm Thị Toàn",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Hiển",
-                  "namSinh": "1973?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-057",
-                    "hoTen": "Nguyễn Thị Thu",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hiển",
-                    "namSinh": "1994?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-058",
-                    "hoTen": "Nguyễn Văn Thắng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Hiển",
-                    "namSinh": "1998?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-059",
-                    "hoTen": "Nguyễn Văn Chiến",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Hiển",
-                    "namSinh": "2000?",
-                    "ghiChu": "Cần đối chiếu năm sinh"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-040",
-                "hoTen": "Nguyễn Thị Vân",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Giao",
-                "namSinh": "1971?",
-                "ghiChu": "Cần đối chiếu năm sinh (1971 hay 1972)"
-              },
-              {
-                "ma": "D04-041",
-                "hoTen": "Nguyễn Văn Hải",
-                "gioiTinh": "Nam",
-                "thuBac": 5,
-                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Giao",
-                "namSinh": "1973?",
-                "ghiChu": "Đã nối đúng 2 con Đời 5; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-041-V1",
-                  "hoTen": "Phạm Thị Bình",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Hải",
-                  "namSinh": "1982?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-060",
-                    "hoTen": "Nguyễn Thị Kim Nhung",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hải",
-                    "namSinh": "2004?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đối chiếu năm sinh"
-                  },
-                  {
-                    "ma": "D05-061",
-                    "hoTen": "Nguyễn Trung Nguyên",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Hải",
-                    "namSinh": "2006?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đối chiếu năm sinh"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-042",
-                "hoTen": "Nguyễn Thị Tuyết",
-                "gioiTinh": "Nữ",
-                "thuBac": 6,
-                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Giao",
-                "namSinh": "1977?",
-                "ghiChu": "Cần đối chiếu năm sinh"
-              }
-            ]
-          },
-          {
-            "ma": "D03-016",
-            "hoTen": "8 người khác",
-            "gioiTinh": "Không rõ",
-            "thuBac": 3,
-            "vaiVe": "Các con khác của Nguyễn Văn Thành",
-            "hauSu": {
-              "namMat": 1945,
-              "ngayMat": "1945"
-            },
-            "ghiChu": "Ghi chú trên phả đồ gốc: 8 người khác mất năm 1945"
-          }
-        ]
-      },
-      {
-        "ma": "D02-006",
-        "hoTen": "Nguyễn Văn Công",
-        "gioiTinh": "Nam",
-        "thuBac": 6,
-        "chi": "Nhánh 6 - Nguyễn Văn Công",
-        "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Nhơn",
-        "hauSu": {
-          "ngayGio": "20/10",
-          "namMat": 1945,
-          "ngayMat": "20/10/1945"
-        },
-        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
-        "voChong": {
-          "ma": "D02-006-V1",
-          "hoTen": "Nguyễn Thị Cưu",
-          "gioiTinh": "Nữ",
-          "vaiVe": "Vợ của Nguyễn Văn Công",
-          "hauSu": {
-            "ngayGio": "19/04",
-            "namMat": 1945,
-            "ngayMat": "19/04/1945"
-          }
-        },
-        "con": [
-          {
-            "ma": "D03-017",
-            "hoTen": "Nguyễn Thị Châu",
-            "gioiTinh": "Nữ",
-            "thuBac": 1,
-            "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Công",
-            "namSinh": 1928,
-            "ghiChu": "Không có đường nối con"
-          },
-          {
-            "ma": "D03-018",
-            "hoTen": "Nguyễn Thị Chất",
-            "gioiTinh": "Nữ",
-            "thuBac": 2,
-            "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Công",
-            "namSinh": 1932,
-            "ghiChu": "Không có đường nối con"
-          },
-          {
-            "ma": "D03-019",
-            "hoTen": "Nguyễn Xuân Dung",
-            "tenGoiKhac": "Ô. Thung",
-            "gioiTinh": "Nam",
-            "thuBac": 3,
-            "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Công",
-            "namSinh": 1933,
-            "hauSu": {
-              "ngayGio": "16/06",
-              "namMat": 1997,
-              "ngayMat": "16/06/1997"
-            },
-            "ghiChu": "Đọc rõ từ ảnh cận cảnh",
-            "voChong": {
-              "ma": "D03-019-V1",
-              "hoTen": "Lương Thị Thư",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Xuân Dung",
-              "namSinh": 1934,
-              "hauSu": {
-                "ngayGio": "18/02",
-                "namMat": 2004,
-                "ngayMat": "18/02/2004"
-              }
-            },
-            "con": [
-              {
-                "ma": "D04-043",
-                "hoTen": "Nguyễn Thị Thung",
-                "gioiTinh": "Nữ",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1958?",
-                "ghiChu": "Cần đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-044",
-                "hoTen": "Nguyễn Thị Xuân",
-                "gioiTinh": "Nữ",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1959?",
-                "ghiChu": "Cần đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-045",
-                "hoTen": "Nguyễn Tiến Châu",
-                "gioiTinh": "Nam",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Xuân Dung",
-                "namSinh": "1963?",
-                "ghiChu": "Đã nối đúng 4 con Đời 5; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-045-V1",
-                  "hoTen": "Nguyễn Thị Nhì",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Tiến Châu",
-                  "namSinh": "1964?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-062",
-                    "hoTen": "Nguyễn Mạnh Hùng",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Tiến Châu",
-                    "namSinh": "1986?",
-                    "ghiChu": "Đã nối đúng cha Tiến Châu và 1 con Đời 6 (Trà My)",
-                    "voChong": {
-                      "ma": "D05-062-V1",
-                      "hoTen": "Phạm Xuân Thúy",
-                      "gioiTinh": "Nữ",
-                      "vaiVe": "Vợ của Nguyễn Mạnh Hùng",
-                      "namSinh": "1989?"
-                    },
-                    "con": [
-                      {
-                        "ma": "D06-038",
-                        "hoTen": "Nguyễn Thị Trà My",
-                        "gioiTinh": "Nữ",
-                        "thuBac": 1,
-                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Mạnh Hùng",
-                        "namSinh": 2012,
-                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
-                      }
-                    ]
-                  },
-                  {
-                    "ma": "D05-063",
-                    "hoTen": "Nguyễn Quang Khánh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Tiến Châu",
-                    "namSinh": "1987?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
-                  },
-                  {
-                    "ma": "D05-064",
-                    "hoTen": "Nguyễn Thị Diệu Linh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Tiến Châu",
-                    "namSinh": "1990?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
-                  },
-                  {
-                    "ma": "D05-065",
-                    "hoTen": "Nguyễn Thị Minh Kiều",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 4,
-                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Tiến Châu",
-                    "namSinh": "1996?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-046",
-                "hoTen": "Nguyễn Hồng Chương",
-                "gioiTinh": "Nam",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nam) của Nguyễn Xuân Dung",
-                "namSinh": "1966?",
-                "hauSu": {
-                  "ngayGio": "28/08",
-                  "namMat": "2013?",
-                  "ngayMat": "28/08/2013?"
-                },
-                "ghiChu": "Đã nối đúng 3 con Đời 5; đối chiếu ngày mất",
-                "voChong": {
-                  "ma": "D04-046-V1",
-                  "hoTen": "Phạm Thị Sỹ",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Hồng Chương",
-                  "namSinh": "1971?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-066",
-                    "hoTen": "Nguyễn Thị Phương Hiền",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Hồng Chương",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
-                  },
-                  {
-                    "ma": "D05-067",
-                    "hoTen": "Nguyễn Hoàng Hải",
-                    "gioiTinh": "Nam",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Hồng Chương",
-                    "namSinh": "1995?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
-                  },
-                  {
-                    "ma": "D05-068",
-                    "hoTen": "Nguyễn Thị Mai Hiền",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Hồng Chương",
-                    "namSinh": "2001?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-047",
-                "hoTen": "Nguyễn Ngọc Hiển",
-                "gioiTinh": "Nam",
-                "thuBac": 5,
-                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Xuân Dung",
-                "namSinh": "1969?",
-                "ghiChu": "Đã nối đúng 3 con Đời 5 (có Nguyễn Phan Trường Tú)",
-                "voChong": {
-                  "ma": "D04-047-V1",
-                  "hoTen": "Phan Thị Kỳ",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Ngọc Hiển",
-                  "namSinh": "1970?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-069",
-                    "hoTen": "Nguyễn Thị Hồng Lê",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Ngọc Hiển",
-                    "namSinh": "1993?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển"
-                  },
-                  {
-                    "ma": "D05-070",
-                    "hoTen": "Nguyễn Thị Ngọc Anh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Ngọc Hiển",
-                    "namSinh": "1996?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển"
-                  },
-                  {
-                    "ma": "D05-071",
-                    "hoTen": "Nguyễn Phan Trường Tú",
-                    "gioiTinh": "Nam",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Ngọc Hiển",
-                    "namSinh": "2004?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển (mẹ Phan Thị Kỳ)"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-048",
-                "hoTen": "Nguyễn Thị Lan",
-                "gioiTinh": "Nữ",
-                "thuBac": 6,
-                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1972?",
-                "ghiChu": "Cần đối chiếu năm sinh"
-              },
-              {
-                "ma": "D04-049",
-                "hoTen": "Nguyễn Thị Hường",
-                "gioiTinh": "Nữ",
-                "thuBac": 7,
-                "vaiVe": "Con thứ 7 (Nữ) của Nguyễn Xuân Dung",
-                "namSinh": "1975?",
-                "ghiChu": "Cần đối chiếu năm sinh"
-              }
-            ]
-          },
-          {
-            "ma": "D03-020",
-            "hoTen": "Nguyễn Văn Tân",
-            "gioiTinh": "Nam",
-            "thuBac": 4,
-            "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Công",
-            "namSinh": 1938,
-            "hauSu": {
-              "ngayGio": "26/05",
-              "namMat": "2001?",
-              "ngayMat": "26/05/2001?"
-            },
-            "ghiChu": "Cần đối chiếu tháng mất (05 hay 09)",
-            "voChong": {
-              "ma": "D03-020-V1",
-              "hoTen": "Nguyễn Thị Thu",
-              "gioiTinh": "Nữ",
-              "vaiVe": "Vợ của Nguyễn Văn Tân",
-              "tenGoiKhac": "Bà Trung",
-              "namSinh": 1938
-            },
-            "con": [
-              {
-                "ma": "D04-050",
-                "hoTen": "Nguyễn Văn Trung",
-                "gioiTinh": "Nam",
-                "thuBac": 1,
-                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tân",
-                "namSinh": "1960?",
-                "ghiChu": "Đã nối đúng 2 con Đời 5; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-050-V1",
-                  "hoTen": "Nguyễn Thị Đào",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Trung",
-                  "namSinh": "1962?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-072",
-                    "hoTen": "Nguyễn Văn Thanh",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Trung",
-                    "namSinh": "1988?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung"
-                  },
-                  {
-                    "ma": "D05-073",
-                    "hoTen": "Nguyễn Thị Thương",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trung",
-                    "namSinh": "1991?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-051",
-                "hoTen": "Nguyễn Văn Bình",
-                "gioiTinh": "Nam",
-                "thuBac": 2,
-                "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Tân",
-                "namSinh": "1964?",
-                "ghiChu": "Đã nối đúng 3 con Đời 5; đối chiếu năm sinh",
-                "voChong": {
-                  "ma": "D04-051-V1",
-                  "hoTen": "Phạm Thị Huy",
-                  "gioiTinh": "Nữ",
-                  "vaiVe": "Vợ của Nguyễn Văn Bình",
-                  "namSinh": "1965?"
-                },
-                "con": [
-                  {
-                    "ma": "D05-074",
-                    "hoTen": "Nguyễn Đức Phương",
-                    "gioiTinh": "Nam",
-                    "thuBac": 1,
-                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Bình",
-                    "namSinh": "1987?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
-                  },
-                  {
-                    "ma": "D05-075",
-                    "hoTen": "Nguyễn Thị Hà",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 2,
-                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Bình",
-                    "namSinh": "1990?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
-                  },
-                  {
-                    "ma": "D05-076",
-                    "hoTen": "Nguyễn Thị Hồng Hạnh",
-                    "gioiTinh": "Nữ",
-                    "thuBac": 3,
-                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Bình",
-                    "namSinh": "1992?",
-                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
-                  }
-                ]
-              },
-              {
-                "ma": "D04-052",
-                "hoTen": "Nguyễn Thị Hoa",
-                "gioiTinh": "Nữ",
-                "thuBac": 3,
-                "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Tân",
-                "namSinh": "1967?",
-                "ghiChu": "Không có đường nối con"
-              },
-              {
-                "ma": "D04-053",
-                "hoTen": "Nguyễn Thị Mai",
-                "gioiTinh": "Nữ",
-                "thuBac": 4,
-                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Tân",
-                "namSinh": "1973?",
-                "ghiChu": "Cần đối chiếu năm sinh (1973 hay 1975)"
-              },
-              {
-                "ma": "D04-054",
-                "hoTen": "Nguyễn Thị Lam",
-                "gioiTinh": "Nữ",
-                "thuBac": 5,
-                "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Tân",
-                "namSinh": "1974?",
-                "ghiChu": "Cần đối chiếu năm sinh (1974 hay 1979)"
-              }
-            ]
-          },
-          {
-            "ma": "D03-021",
-            "hoTen": "Nguyễn Thị Kỳ",
-            "gioiTinh": "Nữ",
-            "thuBac": 5,
-            "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Công",
-            "namSinh": 1940,
-            "hauSu": {
-              "namMat": 2010,
-              "ngayMat": "2010"
-            },
-            "ghiChu": "Không có đường nối con"
-          }
-        ]
-      }
-    ]
-  }
-};
-
-// =============================================================================
-// LOGIC ỨNG DỤNG GIA PHẢ SỐ
+// ỨNG DỤNG GIA PHẢ SỐ (V4 — TẢI DỮ LIỆU ĐỘNG TỪ TỆP gia-pha.json)
+// - Dữ liệu gia phả được tách hoàn toàn sang tệp `gia-pha.json` cùng thư mục.
+// - Khi chạy qua web server / Live Server: tự động tải `./gia-pha.json`.
+// - Khi mở trực tiếp bằng file://: bấm "Chọn file gia-pha.json" 1 lần (tự lưu vào trình duyệt).
 // =============================================================================
 window.createGiaPhaComponent = function (DCLogic, React) {
   return class Component extends DCLogic {
@@ -2479,11 +11,18 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       this.treeRef = React.createRef();
       this.fileInputRef = React.createRef();
       this.STORAGE_KEY = 'gia_pha_so_nguyen_c1_n2_v2';
+      this.DATA_URL = (typeof window !== 'undefined' && window.GIA_PHA_JSON_URL) || 'gia-pha.json';
 
-      const loaded = this.loadInitialFamily();
+      // Trạng thái kéo chuột cuộn sơ đồ (không dùng setState để đảm bảo mượt 60fps)
+      this._pan = { active: false, startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, moved: false };
+      this._lastPanEnd = 0;
+      this._onWindowMouseMove = this.handleWindowMouseMove.bind(this);
+      this._onWindowMouseUp = this.handleWindowMouseUp.bind(this);
+
+      const loaded = this.loadSavedFamily();
       this.state = {
         screen: 'tree',
-        selKey: (loaded.data.cuTo && loaded.data.cuTo.ma) || 'root',
+        selKey: (loaded.data && loaded.data.cuTo && loaded.data.cuTo.ma) || 'root',
         drawerOpen: false,
         fontBoost: false,
         q: '',
@@ -2493,7 +32,10 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         treeZoom: 1,
         giaPha: loaded.data,
         isCustomData: loaded.isCustom,
+        loadingFamily: !loaded.data,
+        loadError: null,
         importNotice: null,
+        memberModal: null, // { mode: 'edit'|'addChild'|'addSpouse', targetMa, targetName, targetGen, isRoot, isSpouse, confirmDelete, error, form: {...} }
         funds: { chung: 128500000, kh: 45000000, tt: 12300000 },
         transactions: [
           { by: 'Ban Quản trị Chi I - Nhánh II', type: 'THU', amount: 12000000, reason: 'Thu quỹ giỗ Tổ — Nhánh 1 (Nguyễn Văn Truy)', at: '20/04/2026 10:15' },
@@ -2550,12 +92,74 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       };
     }
 
+    componentDidMount() {
+      window.addEventListener('mousemove', this._onWindowMouseMove);
+      window.addEventListener('mouseup', this._onWindowMouseUp);
+      if (!this.state.giaPha) {
+        this.fetchFamilyJson(false);
+      }
+    }
+
+    componentWillUnmount() {
+      window.removeEventListener('mousemove', this._onWindowMouseMove);
+      window.removeEventListener('mouseup', this._onWindowMouseUp);
+    }
+
+    // ===== KÉO CHUỘT CUỘN SƠ ĐỒ (CLICK & DRAG PAN) =====
+    onTreeMouseDown(e) {
+      if (e.button !== 0) return;
+      if (e.target && e.target.closest && e.target.closest('button, input, select, textarea, a')) return;
+      const el = this.treeRef.current;
+      if (!el) return;
+      this._pan.active = true;
+      this._pan.moved = false;
+      this._pan.startX = e.clientX;
+      this._pan.startY = e.clientY;
+      this._pan.scrollLeft = el.scrollLeft;
+      this._pan.scrollTop = el.scrollTop;
+      el.style.cursor = 'grabbing';
+      el.style.userSelect = 'none';
+    }
+
+    handleWindowMouseMove(e) {
+      if (!this._pan.active) return;
+      const el = this.treeRef.current;
+      if (!el) return;
+      const dx = e.clientX - this._pan.startX;
+      const dy = e.clientY - this._pan.startY;
+      if (!this._pan.moved && (Math.abs(dx) > 4 || Math.abs(dy) > 4)) {
+        this._pan.moved = true;
+      }
+      if (this._pan.moved) {
+        e.preventDefault();
+        el.scrollLeft = this._pan.scrollLeft - dx;
+        el.scrollTop = this._pan.scrollTop - dy;
+      }
+    }
+
+    handleWindowMouseUp() {
+      if (!this._pan.active) return;
+      const wasMoved = this._pan.moved;
+      this._pan.active = false;
+      this._pan.moved = false;
+      const el = this.treeRef.current;
+      if (el) {
+        el.style.cursor = 'grab';
+        el.style.userSelect = '';
+      }
+      if (wasMoved) {
+        this._lastPanEnd = Date.now();
+      }
+    }
+
     fmt(n) {
       return n.toLocaleString('vi-VN') + ' \u20ab';
     }
 
-    duLieuGiaPhaMacDinh() {
-      return JSON.parse(JSON.stringify(window.GIA_PHA_MAC_DINH));
+    persistGiaPha(data) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+      } catch (e) {}
     }
 
     validateGiaPha(data) {
@@ -2587,7 +191,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       return checkNode(data.cuTo, 'cuTo');
     }
 
-    loadInitialFamily() {
+    // Kiểm tra bản đã lưu cục bộ trên trình duyệt (nếu có); nếu chưa sẽ tải từ gia-pha.json
+    loadSavedFamily() {
       try {
         const saved = window.localStorage && window.localStorage.getItem(this.STORAGE_KEY);
         if (saved) {
@@ -2599,10 +204,59 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       if (window.GIA_PHA_DATA && !this.validateGiaPha(window.GIA_PHA_DATA)) {
         return { data: window.GIA_PHA_DATA, isCustom: false };
       }
-      return { data: this.duLieuGiaPhaMacDinh(), isCustom: false };
+      return { data: null, isCustom: false };
+    }
+
+    // Đọc dữ liệu trực tiếp từ file gia-pha.json
+    fetchFamilyJson(showNotice) {
+      this.setState({ loadingFamily: true, loadError: null });
+      fetch(this.DATA_URL, { cache: 'no-store' })
+        .then(res => {
+          if (!res.ok) throw new Error('HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
+          return res.json();
+        })
+        .then(parsed => {
+          const err = this.validateGiaPha(parsed);
+          if (err) {
+            this.setState({
+              loadingFamily: false,
+              loadError: 'Dữ liệu trong "' + this.DATA_URL + '" không hợp lệ: ' + err
+            });
+            return;
+          }
+          const ds = this.flattenFamily(parsed.cuTo);
+          let maxGen = 0;
+          ds.forEach(x => { if (x.gen > maxGen) maxGen = x.gen; });
+
+          this.setState({
+            giaPha: parsed,
+            isCustomData: false,
+            loadingFamily: false,
+            loadError: null,
+            activeBranch: 'ALL',
+            collapsedMap: {},
+            memberModal: null,
+            selKey: (parsed.cuTo && parsed.cuTo.ma) || 'root',
+            drawerOpen: false,
+            importNotice: showNotice
+              ? { type: 'ok', text: 'Đã tải lại dữ liệu gốc từ "' + this.DATA_URL + '" (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên).' }
+              : null
+          });
+        })
+        .catch(err => {
+          const isFileProto = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+          const msg = isFileProto
+            ? 'Trình duyệt chặn tự động đọc file "' + this.DATA_URL + '" khi mở trực tiếp bằng file:// (chính sách bảo mật CORS). Bạn hãy bấm "Chọn file gia-pha.json" bên dưới (chỉ cần chọn 1 lần, trình duyệt sẽ tự lưu), hoặc mở trang qua local server (VD: VS Code Live Server hoặc python -m http.server).'
+            : 'Không tải được file "' + this.DATA_URL + '" (' + (err && err.message ? err.message : String(err)) + '). Hãy kiểm tra file gia-pha.json nằm cùng thư mục với index.html hoặc bấm "Chọn file gia-pha.json".';
+          this.setState({ loadingFamily: false, loadError: msg });
+        });
     }
 
     exportJson() {
+      if (!this.state.giaPha) {
+        this.setState({ importNotice: { type: 'err', text: 'Chưa có dữ liệu gia phả để xuất.' } });
+        return;
+      }
       const jsonText = JSON.stringify(this.state.giaPha, null, 2);
       const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -2616,7 +270,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       this.setState({
         importNotice: {
           type: 'ok',
-          text: 'Đã tải xuống file gia-pha.json. Bạn có thể mở chỉnh sửa rồi bấm "Nhập JSON" để cập nhật lại.'
+          text: 'Đã tải xuống file gia-pha.json. Bạn có thể ghi đè file gia-pha.json trong thư mục hoặc chia sẻ để mọi người nhập lại bằng nút "Nhập JSON".'
         }
       });
     }
@@ -2635,9 +289,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             this.setState({ importNotice: { type: 'err', text: 'Không thể nhập file: ' + err } });
             return;
           }
-          try {
-            if (window.localStorage) window.localStorage.setItem(this.STORAGE_KEY, JSON.stringify(parsed));
-          } catch (storageErr) {}
+          this.persistGiaPha(parsed);
 
           const ds = this.flattenFamily(parsed.cuTo);
           let maxGen = 0;
@@ -2646,13 +298,16 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           this.setState({
             giaPha: parsed,
             isCustomData: true,
+            loadingFamily: false,
+            loadError: null,
             activeBranch: 'ALL',
             collapsedMap: {},
+            memberModal: null,
             selKey: (parsed.cuTo && parsed.cuTo.ma) || 'root',
             drawerOpen: false,
             importNotice: {
               type: 'ok',
-              text: 'Đã cập nhật cây gia phả từ "' + file.name + '" (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên) và tự động lưu trên trình duyệt.'
+              text: 'Đã nạp cây gia phả từ "' + file.name + '" (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên) và tự động lưu trên trình duyệt.'
             }
           });
         } catch (parseErr) {
@@ -2671,21 +326,701 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       try {
         if (window.localStorage) window.localStorage.removeItem(this.STORAGE_KEY);
       } catch (e) {}
-      const def = this.duLieuGiaPhaMacDinh();
       this.setState({
-        giaPha: def,
+        giaPha: null,
         isCustomData: false,
         activeBranch: 'ALL',
         collapsedMap: {},
-        selKey: (def.cuTo && def.cuTo.ma) || 'root',
-        drawerOpen: false,
-        importNotice: { type: 'ok', text: 'Đã khôi phục dữ liệu gia phả mặc định.' }
+        memberModal: null,
+        drawerOpen: false
+      }, () => {
+        this.fetchFamilyJson(true);
       });
     }
 
     layDanhSachVoChong(nguoi) {
       if (!nguoi.voChong) return [];
       return Array.isArray(nguoi.voChong) ? nguoi.voChong : [nguoi.voChong];
+    }
+
+    // ===== TIỆN ÍCH CẬP NHẬT CÂY GIA PHẢ (THÊM / SỬA / XÓA) =====
+    findNodeInTree(cuTo, targetMa) {
+      let found = null;
+      const walk = (nguoi, doi, path, parentNode, isSpouse, spouseIdx, childIdx) => {
+        if (found) return;
+        const ma = nguoi.ma || path;
+        if (ma === targetMa) {
+          found = { node: nguoi, doi, path, parentNode, isSpouse, spouseIdx, childIdx };
+          return;
+        }
+        const dsVc = this.layDanhSachVoChong(nguoi);
+        for (let i = 0; i < dsVc.length; i++) {
+          const maVc = dsVc[i].ma || (path + '_vc_' + i);
+          if (maVc === targetMa) {
+            found = { node: dsVc[i], doi, path: path + '_vc_' + i, parentNode: nguoi, isSpouse: true, spouseIdx: i, childIdx: -1 };
+            return;
+          }
+        }
+        const dsCon = nguoi.con || [];
+        for (let i = 0; i < dsCon.length; i++) {
+          walk(dsCon[i], doi + 1, path + '_' + i, nguoi, false, -1, i);
+          if (found) return;
+        }
+      };
+      walk(cuTo, 1, 'root', null, false, -1, -1);
+      return found;
+    }
+
+    collectAllIds(cuTo) {
+      const ids = new Set();
+      const walk = (nguoi, path) => {
+        ids.add(nguoi.ma || path);
+        this.layDanhSachVoChong(nguoi).forEach((vc, i) => ids.add(vc.ma || (path + '_vc_' + i)));
+        (nguoi.con || []).forEach((c, i) => walk(c, path + '_' + i));
+      };
+      walk(cuTo, 'root');
+      return ids;
+    }
+
+    generateChildId(cuTo, targetGen) {
+      const ids = this.collectAllIds(cuTo);
+      const prefix = 'D' + String(targetGen).padStart(2, '0') + '-';
+      let maxNum = 0;
+      ids.forEach(id => {
+        if (typeof id === 'string' && id.indexOf(prefix) === 0) {
+          const m = id.slice(prefix.length).match(/^(\d+)$/);
+          if (m) {
+            const num = parseInt(m[1], 10);
+            if (num > maxNum) maxNum = num;
+          }
+        }
+      });
+      let candidate = prefix + String(maxNum + 1).padStart(3, '0');
+      while (ids.has(candidate)) {
+        maxNum++;
+        candidate = prefix + String(maxNum + 1).padStart(3, '0');
+      }
+      return candidate;
+    }
+
+    generateSpouseId(cuTo, parentMa) {
+      const ids = this.collectAllIds(cuTo);
+      let idx = 1;
+      let candidate = parentMa + '-V' + idx;
+      while (ids.has(candidate)) {
+        idx++;
+        candidate = parentMa + '-V' + idx;
+      }
+      return candidate;
+    }
+
+    parseBirthInput(val) {
+      const s = String(val || '').trim();
+      if (!s) return undefined;
+      return /^\d{4}$/.test(s) ? parseInt(s, 10) : s;
+    }
+
+    buildHauSuFromForm(form) {
+      if (!form.daMat) return undefined;
+      const hs = {};
+      const ngayMat = String(form.ngayMat || '').trim();
+      const ngayGio = String(form.ngayGioAmLich || '').trim();
+      const noiAnTang = String(form.noiAnTang || '').trim();
+      const nguoiThoCung = String(form.nguoiThoCung || '').trim();
+      const tieuSu = String(form.tieuSu || '').trim();
+
+      if (ngayMat) {
+        hs.ngayMat = ngayMat;
+        if (/^\d{4}$/.test(ngayMat)) {
+          hs.namMat = parseInt(ngayMat, 10);
+        } else if (/^\d{4}\?$/.test(ngayMat)) {
+          hs.namMat = ngayMat;
+        } else {
+          const m = ngayMat.match(/^([^/]+)\/([^/]+)\/(.+)$/);
+          if (m) {
+            const dd = m[1].trim(), mm = m[2].trim(), yyyy = m[3].trim();
+            if (dd !== '??' && mm !== '??' && !ngayGio) hs.ngayGio = dd + '/' + mm;
+            if (yyyy && yyyy !== '???') hs.namMat = /^\d{4}$/.test(yyyy) ? parseInt(yyyy, 10) : yyyy;
+            else hs.namMat = 'Chưa rõ';
+          } else {
+            hs.namMat = ngayMat;
+          }
+        }
+      } else {
+        hs.namMat = 'Chưa rõ';
+      }
+
+      if (ngayGio) hs.ngayGioAmLich = ngayGio;
+      if (form.homNayLaNgayGio) hs.homNayLaNgayGio = true;
+      if (noiAnTang) hs.noiAnTang = noiAnTang;
+      if (nguoiThoCung) hs.nguoiThoCung = nguoiThoCung;
+      if (tieuSu) hs.tieuSu = tieuSu;
+      return hs;
+    }
+
+    buildLienHeFromForm(form) {
+      if (form.daMat) return undefined;
+      const lh = {};
+      const sdt = String(form.soDienThoai || '').trim();
+      const dc = String(form.diaChi || '').trim();
+      const quyStr = String(form.dongQuy2026 || '').replace(/[^\d]/g, '');
+      if (sdt) lh.soDienThoai = sdt;
+      if (dc) lh.diaChi = dc;
+      if (quyStr) lh.dongQuy2026 = parseInt(quyStr, 10);
+      return Object.keys(lh).length ? lh : undefined;
+    }
+
+    openMemberModal(mode, targetMa) {
+      if (!this.state.giaPha || !this.state.giaPha.cuTo) return;
+      const info = this.findNodeInTree(this.state.giaPha.cuTo, targetMa);
+      if (!info) return;
+      const node = info.node;
+
+      if (mode === 'edit') {
+        const hs = node.hauSu || {};
+        const lh = node.lienHe || {};
+        const daMat = !!(node.hauSu && (hs.namMat !== undefined || hs.ngayMat));
+        this.setState({
+          memberModal: {
+            mode: 'edit',
+            targetMa: targetMa,
+            targetName: node.hoTen,
+            targetGen: info.doi,
+            isRoot: info.parentNode === null,
+            isSpouse: info.isSpouse,
+            descCount: info.isSpouse ? 0 : ((this.buildTreeMeta(this.state.giaPha.cuTo).descCounts[targetMa] || {}).total || 0),
+            confirmDelete: false,
+            error: '',
+            form: {
+              hoTen: node.hoTen || '',
+              tenGoiKhac: node.tenGoiKhac || '',
+              gioiTinh: node.gioiTinh || (info.isSpouse ? 'Nữ' : 'Nam'),
+              chi: node.chi || '',
+              thuBac: node.thuBac !== undefined && node.thuBac !== null ? String(node.thuBac) : '',
+              vaiVe: node.vaiVe || '',
+              namSinh: node.namSinh !== undefined && node.namSinh !== null ? String(node.namSinh) : '',
+              laQuanTriChi: !!node.laQuanTriChi,
+              daMat: daMat,
+              ngayMat: hs.ngayMat || (hs.namMat && hs.namMat !== 'Chưa rõ' ? String(hs.namMat) : ''),
+              ngayGioAmLich: hs.ngayGioAmLich || hs.ngayGio || '',
+              homNayLaNgayGio: !!hs.homNayLaNgayGio,
+              noiAnTang: hs.noiAnTang || '',
+              nguoiThoCung: hs.nguoiThoCung || '',
+              tieuSu: hs.tieuSu || '',
+              soDienThoai: lh.soDienThoai || '',
+              diaChi: lh.diaChi || '',
+              dongQuy2026: lh.dongQuy2026 ? String(lh.dongQuy2026) : '',
+              ghiChu: node.ghiChu || ''
+            }
+          }
+        });
+      } else if (mode === 'addChild') {
+        const nextOrder = (node.con ? node.con.length : 0) + 1;
+        const bacLabel = nextOrder === 1 ? 'Con trưởng' : ('Con thứ ' + nextOrder);
+        this.setState({
+          memberModal: {
+            mode: 'addChild',
+            targetMa: targetMa,
+            targetName: node.hoTen,
+            targetGen: info.doi + 1,
+            isRoot: false,
+            isSpouse: false,
+            descCount: 0,
+            confirmDelete: false,
+            error: '',
+            form: {
+              hoTen: '',
+              tenGoiKhac: '',
+              gioiTinh: 'Nam',
+              chi: '',
+              thuBac: String(nextOrder),
+              vaiVe: bacLabel + ' của ' + node.hoTen,
+              namSinh: '',
+              laQuanTriChi: false,
+              daMat: false,
+              ngayMat: '',
+              ngayGioAmLich: '',
+              homNayLaNgayGio: false,
+              noiAnTang: '',
+              nguoiThoCung: '',
+              tieuSu: '',
+              soDienThoai: '',
+              diaChi: '',
+              dongQuy2026: '',
+              ghiChu: ''
+            }
+          }
+        });
+      } else if (mode === 'addSpouse') {
+        const existingCount = this.layDanhSachVoChong(node).length;
+        const isHusbandFemale = node.gioiTinh === 'Nữ';
+        const defaultGender = isHusbandFemale ? 'Nam' : 'Nữ';
+        const defaultVaiVe = isHusbandFemale
+          ? ('Chồng của ' + node.hoTen)
+          : ((existingCount === 0 ? 'Vợ' : ('Vợ thứ ' + (existingCount + 1))) + ' của ' + node.hoTen);
+        this.setState({
+          memberModal: {
+            mode: 'addSpouse',
+            targetMa: targetMa,
+            targetName: node.hoTen,
+            targetGen: info.doi,
+            isRoot: false,
+            isSpouse: true,
+            descCount: 0,
+            confirmDelete: false,
+            error: '',
+            form: {
+              hoTen: '',
+              tenGoiKhac: '',
+              gioiTinh: defaultGender,
+              chi: '',
+              thuBac: '',
+              vaiVe: defaultVaiVe,
+              namSinh: '',
+              laQuanTriChi: false,
+              daMat: false,
+              ngayMat: '',
+              ngayGioAmLich: '',
+              homNayLaNgayGio: false,
+              noiAnTang: '',
+              nguoiThoCung: '',
+              tieuSu: '',
+              soDienThoai: '',
+              diaChi: '',
+              dongQuy2026: '',
+              ghiChu: ''
+            }
+          }
+        });
+      }
+    }
+
+    updateModalField(field, val) {
+      this.setState(st => {
+        if (!st.memberModal) return null;
+        return {
+          memberModal: Object.assign({}, st.memberModal, {
+            error: '',
+            form: Object.assign({}, st.memberModal.form, { [field]: val })
+          })
+        };
+      });
+    }
+
+    closeMemberModal() {
+      this.setState({ memberModal: null });
+    }
+
+    saveMemberModal(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const modal = this.state.memberModal;
+      if (!modal) return;
+      const form = modal.form;
+      const hoTen = String(form.hoTen || '').trim();
+      if (!hoTen) {
+        this.setState({
+          memberModal: Object.assign({}, modal, { error: 'Vui lòng nhập Họ và tên thành viên.' })
+        });
+        return;
+      }
+
+      const cloned = JSON.parse(JSON.stringify(this.state.giaPha));
+      const targetInfo = this.findNodeInTree(cloned.cuTo, modal.targetMa);
+      if (!targetInfo) {
+        this.setState({
+          memberModal: Object.assign({}, modal, { error: 'Không tìm thấy vị trí thành viên trong cây gia phả.' })
+        });
+        return;
+      }
+
+      const applyFields = (obj, isSpouse) => {
+        obj.hoTen = hoTen;
+        const tenKhac = String(form.tenGoiKhac || '').trim();
+        if (tenKhac) obj.tenGoiKhac = tenKhac; else delete obj.tenGoiKhac;
+
+        if (form.gioiTinh) obj.gioiTinh = form.gioiTinh; else delete obj.gioiTinh;
+
+        if (!isSpouse) {
+          const tb = parseInt(String(form.thuBac || '').trim(), 10);
+          if (!isNaN(tb) && tb > 0) obj.thuBac = tb; else delete obj.thuBac;
+
+          const chi = String(form.chi || '').trim();
+          if (chi) obj.chi = chi; else delete obj.chi;
+        }
+
+        const vaiVe = String(form.vaiVe || '').trim();
+        if (vaiVe) obj.vaiVe = vaiVe; else delete obj.vaiVe;
+
+        const namSinh = this.parseBirthInput(form.namSinh);
+        if (namSinh !== undefined) obj.namSinh = namSinh; else delete obj.namSinh;
+
+        if (form.laQuanTriChi) obj.laQuanTriChi = true; else delete obj.laQuanTriChi;
+
+        const hauSu = this.buildHauSuFromForm(form);
+        if (hauSu) obj.hauSu = hauSu; else delete obj.hauSu;
+
+        const lienHe = this.buildLienHeFromForm(form);
+        if (lienHe) obj.lienHe = lienHe; else delete obj.lienHe;
+
+        const ghiChu = String(form.ghiChu || '').trim();
+        if (ghiChu) obj.ghiChu = ghiChu; else delete obj.ghiChu;
+      };
+
+      let newSelKey = modal.targetMa;
+      let noticeMsg = '';
+      const nextCollapsed = Object.assign({}, this.state.collapsedMap);
+
+      if (modal.mode === 'edit') {
+        applyFields(targetInfo.node, targetInfo.isSpouse);
+        // Sắp xếp lại thứ tự các con nếu đổi thuBac
+        if (!targetInfo.isSpouse && targetInfo.parentNode && Array.isArray(targetInfo.parentNode.con)) {
+          targetInfo.parentNode.con.sort((a, b) => (a.thuBac || 999) - (b.thuBac || 999));
+        }
+        noticeMsg = 'Đã cập nhật thông tin "' + hoTen + '" và tự động lưu trên trình duyệt. Bấm "Xuất JSON" nếu muốn tải file sao lưu.';
+      } else if (modal.mode === 'addChild') {
+        const newMa = this.generateChildId(cloned.cuTo, targetInfo.doi + 1);
+        const childObj = { ma: newMa };
+        applyFields(childObj, false);
+        if (!Array.isArray(targetInfo.node.con)) targetInfo.node.con = [];
+        targetInfo.node.con.push(childObj);
+        targetInfo.node.con.sort((a, b) => (a.thuBac || 999) - (b.thuBac || 999));
+        delete nextCollapsed[modal.targetMa];
+        newSelKey = newMa;
+        noticeMsg = 'Đã thêm con "' + hoTen + '" (' + newMa + ') dưới nhánh ' + targetInfo.node.hoTen + ' và tự động lưu.';
+      } else if (modal.mode === 'addSpouse') {
+        const newMa = this.generateSpouseId(cloned.cuTo, targetInfo.node.ma || modal.targetMa);
+        const spouseObj = { ma: newMa };
+        applyFields(spouseObj, true);
+        const curSpouses = this.layDanhSachVoChong(targetInfo.node);
+        curSpouses.push(spouseObj);
+        targetInfo.node.voChong = curSpouses.length === 1 ? curSpouses[0] : curSpouses;
+        newSelKey = newMa;
+        noticeMsg = 'Đã thêm vợ/chồng "' + hoTen + '" cho ' + targetInfo.node.hoTen + ' và tự động lưu.';
+      }
+
+      this.persistGiaPha(cloned);
+      this.setState({
+        giaPha: cloned,
+        isCustomData: true,
+        selKey: newSelKey,
+        collapsedMap: nextCollapsed,
+        memberModal: null,
+        importNotice: { type: 'ok', text: noticeMsg }
+      });
+    }
+
+    deleteMemberFromModal() {
+      const modal = this.state.memberModal;
+      if (!modal || modal.mode !== 'edit' || modal.isRoot) return;
+      const cloned = JSON.parse(JSON.stringify(this.state.giaPha));
+      const targetInfo = this.findNodeInTree(cloned.cuTo, modal.targetMa);
+      if (!targetInfo || !targetInfo.parentNode) return;
+
+      const deletedName = targetInfo.node.hoTen;
+      const parentMa = targetInfo.parentNode.ma || 'root';
+
+      if (targetInfo.isSpouse) {
+        const curSpouses = this.layDanhSachVoChong(targetInfo.parentNode);
+        curSpouses.splice(targetInfo.spouseIdx, 1);
+        if (curSpouses.length === 0) delete targetInfo.parentNode.voChong;
+        else if (curSpouses.length === 1) targetInfo.parentNode.voChong = curSpouses[0];
+        else targetInfo.parentNode.voChong = curSpouses;
+      } else if (Array.isArray(targetInfo.parentNode.con)) {
+        targetInfo.parentNode.con.splice(targetInfo.childIdx, 1);
+        if (targetInfo.parentNode.con.length === 0) delete targetInfo.parentNode.con;
+      }
+
+      this.persistGiaPha(cloned);
+      this.setState({
+        giaPha: cloned,
+        isCustomData: true,
+        selKey: parentMa,
+        drawerOpen: false,
+        activeBranch: this.state.activeBranch === modal.targetMa ? 'ALL' : this.state.activeBranch,
+        memberModal: null,
+        importNotice: {
+          type: 'ok',
+          text: 'Đã xóa "' + deletedName + '" khỏi cây gia phả và tự động lưu trên trình duyệt.'
+        }
+      });
+    }
+
+    renderMemberModal() {
+      const modal = this.state.memberModal;
+      if (!modal) return null;
+      const h = React.createElement;
+      const f = modal.form;
+      const setField = (k, v) => this.updateModalField(k, v);
+
+      const titleMap = {
+        edit: 'Chỉnh sửa thông tin thành viên',
+        addChild: 'Thêm con trực hệ (Đời ' + modal.targetGen + ')',
+        addSpouse: 'Thêm vợ / chồng'
+      };
+      const subMap = {
+        edit: 'Đang sửa: ' + modal.targetName + ' (' + modal.targetMa + ' · Đời ' + modal.targetGen + ')',
+        addChild: 'Thêm con trực tiếp dưới: ' + modal.targetName + ' (' + modal.targetMa + ')',
+        addSpouse: 'Thêm vợ/chồng cho: ' + modal.targetName + ' (' + modal.targetMa + ')'
+      };
+
+      const labelStyle = { display: 'block', fontSize: 12, fontWeight: 700, color: '#2B2D42', marginBottom: 5 };
+      const inputStyle = {
+        width: '100%', minHeight: 42, boxSizing: 'border-box',
+        border: '1.5px solid #E5DED2', borderRadius: 10, padding: '8px 12px',
+        fontSize: 13.5, fontFamily: "'Be Vietnam Pro', sans-serif",
+        background: '#FFFFFF', color: '#2B2D42'
+      };
+      const textareaStyle = Object.assign({}, inputStyle, { minHeight: 74, resize: 'vertical', lineHeight: 1.5 });
+      const grid2 = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 12 };
+
+      const textField = (label, key, placeholder, required) => h('div', null,
+        h('label', { style: labelStyle }, label, required ? h('span', { style: { color: '#8B0000' } }, ' *') : null),
+        h('input', {
+          type: 'text',
+          value: f[key],
+          placeholder: placeholder || '',
+          onChange: e => setField(key, e.target.value),
+          style: inputStyle
+        })
+      );
+
+      return h('div', {
+        onClick: () => this.closeMemberModal(),
+        style: {
+          position: 'fixed', inset: 0, background: 'rgba(43,45,66,0.52)', zIndex: 80,
+          display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16
+        }
+      },
+        h('div', {
+          onClick: e => e.stopPropagation(),
+          style: {
+            background: '#FFFFFF', borderRadius: 16, maxWidth: 640, width: '100%',
+            maxHeight: '90vh', display: 'flex', flexDirection: 'column',
+            boxShadow: '0 24px 60px rgba(0,0,0,0.28)', overflow: 'hidden',
+            animation: 'fadeUp 0.22s ease', fontFamily: "'Be Vietnam Pro', sans-serif"
+          }
+        },
+          // Header
+          h('div', {
+            style: {
+              background: '#8B0000', borderBottom: '3px solid #D4AF37',
+              padding: '16px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12
+            }
+          },
+            h('div', null,
+              h('div', { style: { fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 700, color: '#FFFFFF' } }, titleMap[modal.mode]),
+              h('div', { style: { fontSize: 12, color: '#F2D7D7', marginTop: 3 } }, subMap[modal.mode])
+            ),
+            h('button', {
+              type: 'button',
+              onClick: () => this.closeMemberModal(),
+              style: {
+                minWidth: 40, minHeight: 40, borderRadius: 10, border: '1px solid rgba(212,175,55,0.5)',
+                background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', fontSize: 18, cursor: 'pointer'
+              }
+            }, '✕')
+          ),
+
+          // Body form (scrollable)
+          h('form', {
+            onSubmit: e => this.saveMemberModal(e),
+            style: { padding: '20px 22px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 14 }
+          },
+            modal.error ? h('div', {
+              style: {
+                background: '#FDECEC', border: '1px solid #E5A3A3', color: '#8B0000',
+                borderRadius: 10, padding: '10px 14px', fontSize: 13, fontWeight: 600
+              }
+            }, modal.error) : null,
+
+            h('div', { style: grid2 },
+              textField('Họ và tên', 'hoTen', 'VD: Nguyễn Văn An', true),
+              textField('Tên gọi khác (tên tự / tên thường gọi)', 'tenGoiKhac', 'VD: Ô. Hiền, Bà Hòe', false)
+            ),
+
+            h('div', { style: grid2 },
+              h('div', null,
+                h('label', { style: labelStyle }, 'Giới tính'),
+                h('select', {
+                  value: f.gioiTinh,
+                  onChange: e => setField('gioiTinh', e.target.value),
+                  style: inputStyle
+                },
+                  h('option', { value: 'Nam' }, 'Nam'),
+                  h('option', { value: 'Nữ' }, 'Nữ'),
+                  h('option', { value: 'Không rõ' }, 'Không rõ')
+                )
+              ),
+              textField('Năm sinh', 'namSinh', 'VD: 1988 hoặc 1965?', false)
+            ),
+
+            !modal.isSpouse ? h('div', { style: grid2 },
+              textField('Thứ bậc trong nhà (số thứ tự)', 'thuBac', 'VD: 1, 2, 3…', false),
+              textField('Chi / Nhánh (để trống sẽ kế thừa từ cha)', 'chi', 'VD: Nhánh 1 - Nguyễn Văn Truy', false)
+            ) : null,
+
+            textField('Vai vế / Quan hệ', 'vaiVe', 'VD: Con trưởng của ông Nguyễn Văn A', false),
+
+            // Checkboxes: Đã mất & Admin chi
+            h('div', {
+              style: {
+                display: 'flex', gap: 18, flexWrap: 'wrap', padding: '10px 14px',
+                background: '#FAF6EE', border: '1px solid #E5DED2', borderRadius: 10
+              }
+            },
+              h('label', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13.5, fontWeight: 600, color: '#2B2D42' } },
+                h('input', {
+                  type: 'checkbox',
+                  checked: !!f.daMat,
+                  onChange: e => setField('daMat', e.target.checked),
+                  style: { width: 18, height: 18, accentColor: '#8B0000' }
+                }),
+                'Đã mất (nhập ngày giỗ / hậu sự)'
+              ),
+              h('label', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13.5, fontWeight: 600, color: '#8A6D1F' } },
+                h('input', {
+                  type: 'checkbox',
+                  checked: !!f.laQuanTriChi,
+                  onChange: e => setField('laQuanTriChi', e.target.checked),
+                  style: { width: 18, height: 18, accentColor: '#D4AF37' }
+                }),
+                'Gắn nhãn Admin chi'
+              )
+            ),
+
+            // Nhóm Hậu sự (nếu đã mất) hoặc Liên hệ (nếu còn sống)
+            f.daMat
+              ? h('div', {
+                  style: {
+                    background: '#F7F5F0', border: '1px solid #E5DED2', borderRadius: 12,
+                    padding: 14, display: 'flex', flexDirection: 'column', gap: 12
+                  }
+                },
+                  h('div', { style: { fontSize: 12.5, fontWeight: 700, color: '#8B0000', textTransform: 'uppercase', letterSpacing: 0.6 } }, 'Thông tin hậu sự & tiểu sử'),
+                  h('div', { style: grid2 },
+                    textField('Ngày / Năm mất', 'ngayMat', 'VD: 16/06/1997 hoặc 2010', false),
+                    textField('Ngày giỗ (Âm lịch)', 'ngayGioAmLich', 'VD: 22 tháng Năm (Âm lịch)', false)
+                  ),
+                  h('div', { style: grid2 },
+                    textField('Nơi an táng', 'noiAnTang', 'VD: Nghĩa trang dòng họ', false),
+                    textField('Người bảo hộ nhang khói', 'nguoiThoCung', 'VD: Trưởng nam / con cháu', false)
+                  ),
+                  h('label', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, fontWeight: 600, color: '#8A6D1F' } },
+                    h('input', {
+                      type: 'checkbox',
+                      checked: !!f.homNayLaNgayGio,
+                      onChange: e => setField('homNayLaNgayGio', e.target.checked),
+                      style: { width: 17, height: 17, accentColor: '#D4AF37' }
+                    }),
+                    'Hiện biểu tượng ngọn nến (Hôm nay là ngày giỗ)'
+                  ),
+                  h('div', null,
+                    h('label', { style: labelStyle }, 'Tiểu sử'),
+                    h('textarea', {
+                      value: f.tieuSu,
+                      placeholder: 'Ghi chép công đức, cuộc đời, sự nghiệp…',
+                      onChange: e => setField('tieuSu', e.target.value),
+                      style: textareaStyle
+                    })
+                  )
+                )
+              : h('div', {
+                  style: {
+                    background: '#F4F8F1', border: '1px solid #D5E4CB', borderRadius: 12,
+                    padding: 14, display: 'flex', flexDirection: 'column', gap: 12
+                  }
+                },
+                  h('div', { style: { fontSize: 12.5, fontWeight: 700, color: '#4C7A2E', textTransform: 'uppercase', letterSpacing: 0.6 } }, 'Thông tin liên hệ (người còn sống)'),
+                  h('div', { style: grid2 },
+                    textField('Số điện thoại', 'soDienThoai', 'VD: 0912 345 678', false),
+                    textField('Đóng quỹ 2026 (VNĐ)', 'dongQuy2026', 'VD: 1000000', false)
+                  ),
+                  textField('Địa chỉ', 'diaChi', 'VD: Đông Anh, Hà Nội', false)
+                ),
+
+            h('div', null,
+              h('label', { style: labelStyle }, 'Ghi chú đối chiếu phả đồ'),
+              h('textarea', {
+                value: f.ghiChu,
+                placeholder: 'Ghi chú nguồn ảnh, cần đối chiếu năm sinh/mất…',
+                onChange: e => setField('ghiChu', e.target.value),
+                style: Object.assign({}, textareaStyle, { minHeight: 58 })
+              })
+            ),
+
+            // Xác nhận xóa inline (nếu bấm Xóa)
+            modal.confirmDelete ? h('div', {
+              style: {
+                background: '#FDECEC', border: '1.5px solid #8B0000', borderRadius: 12,
+                padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: 10
+              }
+            },
+              h('div', { style: { fontSize: 13, fontWeight: 700, color: '#8B0000' } },
+                'Xác nhận xóa "' + modal.targetName + '"' + (modal.descCount > 0 ? (' cùng toàn bộ ' + modal.descCount + ' hậu duệ thuộc nhánh này') : '') + '?'
+              ),
+              h('div', { style: { display: 'flex', gap: 8, flexWrap: 'wrap' } },
+                h('button', {
+                  type: 'button',
+                  onClick: () => this.deleteMemberFromModal(),
+                  style: {
+                    minHeight: 40, padding: '0 16px', borderRadius: 10, border: 'none',
+                    background: '#8B0000', color: '#FFFFFF', fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                    fontFamily: "'Be Vietnam Pro', sans-serif"
+                  }
+                }, 'Đồng ý xóa'),
+                h('button', {
+                  type: 'button',
+                  onClick: () => this.setState(st => ({ memberModal: Object.assign({}, st.memberModal, { confirmDelete: false }) })),
+                  style: {
+                    minHeight: 40, padding: '0 16px', borderRadius: 10, border: '1px solid #E5DED2',
+                    background: '#FFFFFF', color: '#2B2D42', fontSize: 13, fontWeight: 600, cursor: 'pointer',
+                    fontFamily: "'Be Vietnam Pro', sans-serif"
+                  }
+                }, 'Không xóa')
+              )
+            ) : null,
+
+            // Footer buttons
+            h('div', {
+              style: {
+                display: 'flex', justifyContent: 'space-between', alignItems: 'center',
+                gap: 10, flexWrap: 'wrap', paddingTop: 10, borderTop: '1px solid #F0EBE0'
+              }
+            },
+              (modal.mode === 'edit' && !modal.isRoot && !modal.confirmDelete)
+                ? h('button', {
+                    type: 'button',
+                    onClick: () => this.setState(st => ({ memberModal: Object.assign({}, st.memberModal, { confirmDelete: true }) })),
+                    style: {
+                      minHeight: 46, padding: '0 16px', borderRadius: 10, border: '1.5px solid #E5A3A3',
+                      background: '#FFF5F5', color: '#8B0000', fontSize: 13, fontWeight: 700, cursor: 'pointer',
+                      fontFamily: "'Be Vietnam Pro', sans-serif"
+                    }
+                  }, 'Xóa thành viên')
+                : h('div'),
+              h('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap' } },
+                h('button', {
+                  type: 'button',
+                  onClick: () => this.closeMemberModal(),
+                  style: {
+                    minHeight: 46, padding: '0 18px', borderRadius: 10, border: '1.5px solid #E5DED2',
+                    background: '#FFFFFF', color: '#6C757D', fontSize: 14, fontWeight: 600, cursor: 'pointer',
+                    fontFamily: "'Be Vietnam Pro', sans-serif"
+                  }
+                }, 'Hủy'),
+                h('button', {
+                  type: 'submit',
+                  style: {
+                    minHeight: 46, padding: '0 22px', borderRadius: 10, border: '2px solid #D4AF37',
+                    background: '#8B0000', color: '#FFFFFF', fontSize: 14, fontWeight: 700, cursor: 'pointer',
+                    fontFamily: "'Be Vietnam Pro', sans-serif"
+                  }
+                }, modal.mode === 'edit' ? 'Lưu thay đổi' : 'Thêm vào gia phả')
+              )
+            )
+          )
+        )
+      );
     }
 
     // Tính trước bản đồ cha-con, số hậu duệ từng nhánh và nhánh Đời 2 tương ứng
@@ -2833,6 +1168,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     }
 
     collapseFromGen(minGen) {
+      if (!this.state.giaPha || !this.state.giaPha.cuTo) return;
       const meta = this.buildTreeMeta(this.state.giaPha.cuTo);
       const next = {};
       Object.keys(meta.descCounts).forEach(ma => {
@@ -2943,7 +1279,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const isVertical = !!(opts && opts.isVertical);
       const hasChildren = !!(opts && opts.hasChildren);
 
-      // ===== THẺ CHỮ DỌC (TỪ ĐỜI 3 TRỞ ĐI) =====
       if (isVertical) {
         return h('div', {
           key: m.k,
@@ -3006,7 +1341,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         );
       }
 
-      // ===== THẺ CHỮ NGANG (ĐỜI 1, ĐỜI 2 HOẶC KHI TẮT CHẾ ĐỘ CHỮ DỌC) =====
       return h('div', {
         key: m.k,
         className: 'gp-member-card',
@@ -3042,6 +1376,63 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         ),
         this.renderCandleBadge(m, false),
         this.renderToggleBtn(opts)
+      );
+    }
+
+    renderTreePlaceholder(loading, errorMsg) {
+      const h = React.createElement;
+      if (loading) {
+        return h('div', {
+          style: {
+            padding: '56px 24px', textAlign: 'center', maxWidth: 460,
+            fontFamily: "'Be Vietnam Pro', sans-serif", color: '#6C757D'
+          }
+        },
+          h('div', {
+            style: {
+              width: 34, height: 34, margin: '0 auto 14px',
+              border: '3px solid #E5DED2', borderTopColor: '#8B0000',
+              borderRadius: '50%', animation: 'spin 0.8s linear infinite'
+            }
+          }),
+          h('div', { style: { fontSize: 15, fontWeight: 700, color: '#2B2D42' } }, 'Đang tải dữ liệu gia phả…'),
+          h('div', { style: { fontSize: 12.5, marginTop: 6 } }, 'Đang đọc từ tệp ' + this.DATA_URL)
+        );
+      }
+
+      return h('div', {
+        style: {
+          padding: '36px 24px', textAlign: 'center', maxWidth: 560,
+          background: '#FFFDF8', border: '1.5px dashed #D4AF37', borderRadius: 14,
+          fontFamily: "'Be Vietnam Pro', sans-serif"
+        }
+      },
+        h('div', {
+          style: { fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 700, color: '#8B0000' }
+        }, 'Chưa nạp được tệp dữ liệu gia-pha.json'),
+        h('p', {
+          style: { margin: '10px 0 0', fontSize: 13.5, lineHeight: 1.65, color: '#2B2D42' }
+        }, errorMsg || 'Vui lòng chọn file gia-pha.json từ máy để hiển thị sơ đồ cây gia phả.'),
+        h('div', { style: { display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 18 } },
+          h('button', {
+            type: 'button',
+            onClick: () => { if (this.fileInputRef.current) this.fileInputRef.current.click(); },
+            style: {
+              minHeight: 46, padding: '0 20px', borderRadius: 10,
+              border: '2px solid #D4AF37', background: '#8B0000', color: '#FFFFFF',
+              fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: "'Be Vietnam Pro', sans-serif"
+            }
+          }, 'Chọn file gia-pha.json'),
+          h('button', {
+            type: 'button',
+            onClick: () => this.fetchFamilyJson(false),
+            style: {
+              minHeight: 46, padding: '0 18px', borderRadius: 10,
+              border: '1.5px solid #E5DED2', background: '#FFFFFF', color: '#2B2D42',
+              fontSize: 13.5, fontWeight: 600, cursor: 'pointer', fontFamily: "'Be Vietnam Pro', sans-serif"
+            }
+          }, 'Thử tải lại tự động')
+        )
       );
     }
 
@@ -3134,6 +1525,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     }
 
     openMember(k) {
+      // Tránh mở nhầm drawer ngay sau khi vừa kéo chuột cuộn sơ đồ
+      if (Date.now() - this._lastPanEnd < 180) return;
       this.setState({ selKey: k, drawerOpen: true });
     }
 
@@ -3161,7 +1554,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             approvingId: null, showSuccess: true, lastApproved: r,
             funds: Object.assign({}, s.funds, { kh: s.funds.kh - r.reward }),
             requests: s.requests.map(x => x.id === r.id ? Object.assign({}, x, { status: 'APPROVED' }) : x),
-            transactions: [{ by: 'Hệ thống (giao dịch ACID)', type: 'CHI', amount: r.reward, reason: 'Thưởng khuyến học — ' + r.name, at: '17/12/2026 16:51' }].concat(s.transactions),
+            transactions: [{ by: 'Hệ thống (giao dịch ACID)', type: 'CHI', amount: r.reward, reason: 'Thưởng khuyến học — ' + r.name, at: '17/12/2026 17:40' }].concat(s.transactions),
             posts
           };
         });
@@ -3189,6 +1582,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const showCandles = this.props.showCandles !== false;
       const isSuper = role === 'SUPER_ADMIN';
       const canSeeSensitive = role !== 'MEMBER';
+      const canEditTree = role !== 'MEMBER';
       const roleLabels = {
         SUPER_ADMIN: 'Quản trị tối cao (Super Admin)',
         BRANCH_ADMIN: 'Quản trị chi họ (Branch Admin)',
@@ -3196,8 +1590,11 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       };
 
       const giaPha = s.giaPha;
-      const meta = this.buildTreeMeta(giaPha.cuTo);
-      const rawList = this.flattenFamily(giaPha.cuTo);
+      const hasFamily = !!(giaPha && giaPha.cuTo);
+      const meta = hasFamily
+        ? this.buildTreeMeta(giaPha.cuTo)
+        : { descCounts: {}, parentMap: {}, branchMap: {}, genMap: {} };
+      const rawList = hasFamily ? this.flattenFamily(giaPha.cuTo) : [];
       const ms = {};
       let maxGen = 0;
       let directCount = 0;
@@ -3213,7 +1610,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         if (enriched.hit) searchHits.push(enriched);
       });
 
-      const branchChildren = (giaPha.cuTo && giaPha.cuTo.con) || [];
+      const branchChildren = hasFamily ? (giaPha.cuTo.con || []) : [];
       const branchButtons = [
         {
           id: 'ALL',
@@ -3244,8 +1641,17 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       }));
 
       const collapsedCount = Object.keys(s.collapsedMap).length;
+      const emptySel = {
+        k: '', name: s.loadingFamily ? 'Đang tải…' : 'Chưa có dữ liệu', altName: '', gender: '',
+        isSpouse: false, gen: 0, born: '', died: '', deathDate: '', candle: false, badge: false,
+        chi: '', rel: '', gio: '', grave: '', custodian: 'Chưa cập nhật',
+        bio: '', note: '', phone: '', address: '', deceased: false, hit: false,
+        initials: 'GP', borderColor: '#E5DED2', avatarBg: '#8B0000', avatarFilter: 'none',
+        sub: '', verticalSub: '', genChi: '', statusLabel: s.loadingFamily ? 'Đang tải dữ liệu…' : 'Chưa nạp dữ liệu',
+        statusBg: '#F5F1E8', statusColor: '#6C757D', gioDate: ''
+      };
       const firstKey = rawList[0] ? rawList[0].k : 'root';
-      const sel = ms[s.selKey] || ms[firstKey];
+      const sel = ms[s.selKey] || ms[firstKey] || emptySel;
       const mask = '•••••••';
       const notice = s.importNotice;
       const isErrNotice = !!(notice && notice.type === 'err');
@@ -3289,7 +1695,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         { label: 'Năm sinh', value: sel.born ? String(sel.born) : 'Chưa rõ', ls: 'normal' },
         { label: 'Ghi chú đối chiếu', value: sel.note || '—', ls: 'normal' },
         { label: 'Số điện thoại', value: canSeeSensitive ? (sel.phone || 'Chưa cập nhật') : mask, ls: canSeeSensitive ? 'normal' : '2px' },
-        { label: 'Địa chỉ', value: canSeeSensitive ? (sel.address || 'Chưa cập nhật') : mask, ls: canSeeSensitive ? 'normal' : '2px' }
+        { label: 'Địa chỉ', value: canSeeSensitive ? (sel.address || 'Chưa cập nhật') : mask, ls: canSeeSensitive ? 'normal' : '2px' },
+        { label: 'Đóng quỹ 2026', value: canSeeSensitive ? (sel.fund ? this.fmt(sel.fund) : 'Chưa cập nhật') : mask, ls: canSeeSensitive ? 'normal' : '2px' }
       ];
 
       const selCoreRows = sel.deceased ? [
@@ -3378,7 +1785,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         { text: 'Đã tự động đăng bài vinh danh lên Bảng tin Dòng họ.' }
       ] : [];
 
-      const bioDisplay = sel.bio || sel.note || 'Chưa có tiểu sử chi tiết. Có thể bổ sung trong tệp gia-pha.json.';
+      const bioDisplay = sel.bio || sel.note || 'Chưa có tiểu sử chi tiết. Bấm "Cập nhật tư liệu" hoặc "Sửa thông tin" để bổ sung.';
 
       return {
         uiZoom: s.fontBoost ? '120%' : '100%',
@@ -3387,9 +1794,16 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         fontBtnColor: s.fontBoost ? '#5C4708' : '#FFFFFF',
         fontBtnBorder: s.fontBoost ? '#D4AF37' : 'rgba(212,175,55,0.6)',
         roleLabel: roleLabels[role] || role,
-        headerSubtitle: 'Dòng họ ' + (giaPha.dongHo || '') + (giaPha.queQuan ? ' — ' + giaPha.queQuan : ''),
-        treeStats: maxGen + ' đời · ' + directCount + ' thành viên trực hệ · ' + spouseCount + ' vợ/chồng (Tổng ' + rawList.length + ' thẻ)',
-        treeNodes: this.renderTreeNode(giaPha.cuTo, ms, 'root', s.activeBranch, 1, s.verticalFromGen3, s.collapsedMap, meta.descCounts),
+        headerSubtitle: hasFamily
+          ? ('Dòng họ ' + (giaPha.dongHo || '') + (giaPha.queQuan ? ' — ' + giaPha.queQuan : ''))
+          : 'Dòng họ Nguyễn — Chi I - Nhánh II',
+        treeStats: hasFamily
+          ? (maxGen + ' đời · ' + directCount + ' thành viên trực hệ · ' + spouseCount + ' vợ/chồng (Tổng ' + rawList.length + ' thẻ)')
+          : (s.loadingFamily ? 'Đang tải dữ liệu từ ' + this.DATA_URL + '…' : 'Chưa nạp dữ liệu gia phả'),
+        treeNodes: hasFamily
+          ? this.renderTreeNode(giaPha.cuTo, ms, 'root', s.activeBranch, 1, s.verticalFromGen3, s.collapsedMap, meta.descCounts)
+          : this.renderTreePlaceholder(s.loadingFamily, s.loadError),
+        onTreeMouseDown: e => this.onTreeMouseDown(e),
         branchButtons,
         hasBranchButtons: branchChildren.length > 1,
         toggleVertical: () => this.setState(st => ({ verticalFromGen3: !st.verticalFromGen3 })),
@@ -3422,7 +1836,12 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           if (el) el.scrollTo({ top: 0, left: Math.max(0, (el.scrollWidth - el.clientWidth) / 2), behavior: 'smooth' });
         },
         exportPdf: () => window.print(),
-        canEditTree: role !== 'MEMBER',
+        canEditTree,
+        canAddRelative: canEditTree && hasFamily && !sel.isSpouse,
+        openEditSelected: () => this.openMemberModal('edit', sel.k),
+        openAddChildSelected: () => this.openMemberModal('addChild', sel.k),
+        openAddSpouseSelected: () => this.openMemberModal('addSpouse', sel.k),
+        memberModal: s.memberModal ? this.renderMemberModal() : null,
         isCustomData: s.isCustomData,
         fileInputRef: this.fileInputRef,
         exportJson: () => this.exportJson(),
