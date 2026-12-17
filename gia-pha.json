@@ -1,0 +1,2463 @@
+{
+  "dongHo": "Nguyễn",
+  "chiNhanh": "Chi I - Nhánh II",
+  "queQuan": "Chi I - Nhánh II",
+  "nguonDuLieu": "Gia phả Dòng họ Nguyễn - Chi I - Nhánh II V2 (CSV)",
+  "cuTo": {
+    "ma": "D01-001",
+    "hoTen": "Nguyễn Văn Nhơn",
+    "gioiTinh": "Nam",
+    "thuBac": 1,
+    "chi": "Gốc Chi I - Nhánh II",
+    "vaiVe": "Thủy tổ Chi I - Nhánh II",
+    "hauSu": {
+      "ngayGio": "21/07",
+      "namMat": "Chưa rõ",
+      "ngayMat": "21/07/???"
+    },
+    "ghiChu": "Đọc rõ từ ảnh toàn cảnh và ảnh gốc",
+    "voChong": {
+      "ma": "D01-001-V1",
+      "hoTen": "Phạm Thị Từ",
+      "gioiTinh": "Nữ",
+      "vaiVe": "Vợ của Nguyễn Văn Nhơn",
+      "hauSu": {
+        "ngayGio": "23/06",
+        "namMat": "Chưa rõ",
+        "ngayMat": "23/06/???"
+      }
+    },
+    "con": [
+      {
+        "ma": "D02-001",
+        "hoTen": "Nguyễn Văn Truy",
+        "gioiTinh": "Nam",
+        "thuBac": 1,
+        "chi": "Nhánh 1 - Nguyễn Văn Truy",
+        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Nhơn",
+        "hauSu": {
+          "ngayGio": "21/01",
+          "namMat": "Chưa rõ",
+          "ngayMat": "21/01/???"
+        },
+        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+        "voChong": {
+          "ma": "D02-001-V1",
+          "hoTen": "Phạm Thị Phức",
+          "gioiTinh": "Nữ",
+          "vaiVe": "Vợ của Nguyễn Văn Truy",
+          "hauSu": {
+            "ngayGio": "09/12",
+            "namMat": "Chưa rõ",
+            "ngayMat": "09/12/???"
+          }
+        },
+        "con": [
+          {
+            "ma": "D03-001",
+            "hoTen": "Nguyễn Văn Lạc",
+            "gioiTinh": "Nam",
+            "thuBac": 1,
+            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Truy",
+            "hauSu": {
+              "ngayGio": "09/03",
+              "namMat": "Chưa rõ",
+              "ngayMat": "09/03/???"
+            },
+            "ghiChu": "Cần đối chiếu ngày mất của ông Lạc và bà Nghĩa",
+            "voChong": {
+              "ma": "D03-001-V1",
+              "hoTen": "Phạm Thị Nghĩa",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Văn Lạc",
+              "hauSu": {
+                "ngayGio": "28/09",
+                "namMat": "1996?",
+                "ngayMat": "28/09/1996?"
+              }
+            },
+            "con": [
+              {
+                "ma": "D04-001",
+                "hoTen": "Nguyễn Văn Dư",
+                "tenGoiKhac": "Ô. Hòa",
+                "gioiTinh": "Nam",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Lạc",
+                "namSinh": "1933?",
+                "hauSu": {
+                  "ngayGio": "19/09",
+                  "namMat": "2013?",
+                  "ngayMat": "19/09/2013?"
+                },
+                "ghiChu": "Đã gộp đúng vợ Nguyễn Thị Minh trong cùng 1 ô",
+                "voChong": {
+                  "ma": "D04-001-V1",
+                  "hoTen": "Nguyễn Thị Minh",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Dư",
+                  "namSinh": 1937
+                },
+                "con": [
+                  {
+                    "ma": "D05-001",
+                    "hoTen": "Nguyễn Thị Biển",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Dư",
+                    "namSinh": 1959,
+                    "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                  },
+                  {
+                    "ma": "D05-002",
+                    "hoTen": "Nguyễn Thị Lý",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Dư",
+                    "namSinh": 1963,
+                    "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                  },
+                  {
+                    "ma": "D05-003",
+                    "hoTen": "Nguyễn Văn Thông",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Dư",
+                    "namSinh": 1966,
+                    "ghiChu": "Cần đối chiếu năm sinh vợ",
+                    "voChong": {
+                      "ma": "D05-003-V1",
+                      "hoTen": "Nguyễn Thị Lam",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Thông",
+                      "namSinh": "1969?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-001",
+                        "hoTen": "Nguyễn Thị Bích Vân",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Thông",
+                        "namSinh": 1992,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      },
+                      {
+                        "ma": "D06-002",
+                        "hoTen": "Nguyễn Đức Ngọc",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thông",
+                        "namSinh": 1996,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-004",
+                    "hoTen": "Nguyễn Văn Danh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Dư",
+                    "namSinh": 1969,
+                    "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+                    "voChong": {
+                      "ma": "D05-004-V1",
+                      "hoTen": "Phạm Thị Lam",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Danh",
+                      "namSinh": 1972
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-003",
+                        "hoTen": "Nguyễn Thị Hương",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Danh",
+                        "namSinh": 1994,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      },
+                      {
+                        "ma": "D06-004",
+                        "hoTen": "Nguyễn Hoàng Đức",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Danh",
+                        "namSinh": 1996,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      },
+                      {
+                        "ma": "D06-005",
+                        "hoTen": "Nguyễn Duy Long",
+                        "gioiTinh": "Nam",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Danh",
+                        "namSinh": 2007,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-005",
+                    "hoTen": "Nguyễn Ngọc Sơn",
+                    "gioiTinh": "Nam",
+                    "thuBac": 5,
+                    "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Dư",
+                    "namSinh": 1971,
+                    "ghiChu": "Đã nối đúng 2 con Đời 6",
+                    "voChong": {
+                      "ma": "D05-005-V1",
+                      "hoTen": "Nguyễn Thị Hà",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Ngọc Sơn",
+                      "namSinh": 1973
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-006",
+                        "hoTen": "Nguyễn Thị Thu Trang",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Ngọc Sơn",
+                        "namSinh": 2001,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Dư)"
+                      },
+                      {
+                        "ma": "D06-007",
+                        "hoTen": "Nguyễn Việt Khánh",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Ngọc Sơn",
+                        "namSinh": 2006,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Dư)"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-006",
+                    "hoTen": "Nguyễn Văn Thắng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 6,
+                    "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Dư",
+                    "namSinh": 1975,
+                    "ghiChu": "Đã nối đúng 3 con Đời 6; đối chiếu năm sinh vợ",
+                    "voChong": {
+                      "ma": "D05-006-V1",
+                      "hoTen": "Đặng Thị Trâm",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Thắng",
+                      "namSinh": "1978?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-008",
+                        "hoTen": "Nguyễn Thị Trung Huyền",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Thắng",
+                        "namSinh": "1996?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-009",
+                        "hoTen": "Nguyễn Việt Cường",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thắng",
+                        "namSinh": 2007,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng"
+                      },
+                      {
+                        "ma": "D06-010",
+                        "hoTen": "Nguyễn Việt Phong",
+                        "gioiTinh": "Nam",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Thắng",
+                        "namSinh": 2012,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Thắng"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "ma": "D04-002",
+                "hoTen": "Nguyễn Thị Hợp",
+                "gioiTinh": "Nữ",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Lạc",
+                "hauSu": {
+                  "ngayGio": "06/08",
+                  "namMat": "Chưa rõ",
+                  "ngayMat": "06/08/???"
+                },
+                "ghiChu": "Cần đối chiếu ngày mất"
+              }
+            ]
+          },
+          {
+            "ma": "D03-002",
+            "hoTen": "Nguyễn Văn Trác",
+            "tenGoiKhac": "Ô. Hiền",
+            "gioiTinh": "Nam",
+            "thuBac": 2,
+            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Truy",
+            "hauSu": {
+              "ngayGio": "21/12",
+              "namMat": "Chưa rõ",
+              "ngayMat": "21/12/???"
+            },
+            "ghiChu": "Đã nối đúng 8 con Đời 4; cần đối chiếu năm mất",
+            "voChong": {
+              "ma": "D03-002-V1",
+              "hoTen": "Bạch Thị Châu",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Văn Trác",
+              "namSinh": 1914,
+              "hauSu": {
+                "ngayGio": "28/01",
+                "namMat": "Chưa rõ",
+                "ngayMat": "28/01/???"
+              }
+            },
+            "con": [
+              {
+                "ma": "D04-003",
+                "hoTen": "Nguyễn Thị Hiền",
+                "gioiTinh": "Nữ",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Trác",
+                "namSinh": "1937?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-004",
+                "hoTen": "Nguyễn Thị Quế",
+                "gioiTinh": "Nữ",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trác",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; năm sinh mờ"
+              },
+              {
+                "ma": "D04-005",
+                "hoTen": "Nguyễn Thị Hồng",
+                "gioiTinh": "Nữ",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Trác",
+                "namSinh": "1953?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-006",
+                "hoTen": "Nguyễn Thị Hoe",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Trác",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác"
+              },
+              {
+                "ma": "D04-007",
+                "hoTen": "Nguyễn Văn Liên",
+                "gioiTinh": "Nam",
+                "thuBac": 5,
+                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Trác",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; không có đường nối con"
+              },
+              {
+                "ma": "D04-008",
+                "hoTen": "Nguyễn Thị Phượng",
+                "gioiTinh": "Nữ",
+                "thuBac": 6,
+                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Trác",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác"
+              },
+              {
+                "ma": "D04-009",
+                "hoTen": "Nguyễn Văn Hoàng",
+                "gioiTinh": "Nam",
+                "thuBac": 7,
+                "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Trác",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Trác; không có đường nối con"
+              },
+              {
+                "ma": "D04-010",
+                "hoTen": "Không rõ tên",
+                "gioiTinh": "Không rõ",
+                "thuBac": 8,
+                "vaiVe": "Con thứ 8 của Nguyễn Văn Trác",
+                "ghiChu": "Ghi chú trên phả đồ gốc: Không rõ tên"
+              }
+            ]
+          },
+          {
+            "ma": "D03-003",
+            "hoTen": "Nguyễn Quốc Việt",
+            "tenGoiKhac": "Ô. Liêm",
+            "gioiTinh": "Nam",
+            "thuBac": 3,
+            "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Truy",
+            "namSinh": 1918,
+            "hauSu": {
+              "ngayGio": "25/02",
+              "namMat": "2002?",
+              "ngayMat": "25/02/2002?"
+            },
+            "ghiChu": "Đã nối đúng 10 con Đời 4; cần đối chiếu tháng mất",
+            "voChong": {
+              "ma": "D03-003-V1",
+              "hoTen": "Hoàng Thị Kiu",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Quốc Việt",
+              "namSinh": 1921,
+              "hauSu": {
+                "ngayGio": "03/08",
+                "namMat": "2012?",
+                "ngayMat": "03/08/2012?"
+              }
+            },
+            "con": [
+              {
+                "ma": "D04-011",
+                "hoTen": "Nguyễn Thị Thư",
+                "gioiTinh": "Nữ",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nữ) của Nguyễn Quốc Việt",
+                "hauSu": {
+                  "ngayGio": "18/06",
+                  "namMat": "1988?",
+                  "ngayMat": "18/06/1988?"
+                },
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm mất"
+              },
+              {
+                "ma": "D04-012",
+                "hoTen": "Không rõ tên",
+                "gioiTinh": "Không rõ",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 của Nguyễn Quốc Việt",
+                "hauSu": {
+                  "ngayGio": "17/05",
+                  "namMat": "1945?",
+                  "ngayMat": "17/05/1945?"
+                },
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; ngày mất mờ"
+              },
+              {
+                "ma": "D04-013",
+                "hoTen": "Không rõ tên",
+                "gioiTinh": "Không rõ",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 của Nguyễn Quốc Việt",
+                "hauSu": {
+                  "namMat": "1945?",
+                  "ngayMat": "??/??/1945?"
+                },
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; ngày mất mờ"
+              },
+              {
+                "ma": "D04-014",
+                "hoTen": "Nguyễn Thị Cư",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Quốc Việt",
+                "namSinh": "1940?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-015",
+                "hoTen": "Nguyễn Xuân Tư",
+                "gioiTinh": "Nam",
+                "thuBac": 5,
+                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Quốc Việt",
+                "namSinh": "1951?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 5 con Đời 5",
+                "voChong": {
+                  "ma": "D04-015-V1",
+                  "hoTen": "Phạm Thị Anh Mão",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Xuân Tư"
+                },
+                "con": [
+                  {
+                    "ma": "D05-007",
+                    "hoTen": "Nguyễn Ngọc Sơn",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Xuân Tư",
+                    "namSinh": 1972,
+                    "ghiChu": "Đã nối đúng cha Xuân Tư và 3 con Đời 6 (1999-2009)",
+                    "voChong": {
+                      "ma": "D05-007-V1",
+                      "hoTen": "Phạm Thị Anh",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Ngọc Sơn",
+                      "namSinh": 1973
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-011",
+                        "hoTen": "Nguyễn Anh Tuấn",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Ngọc Sơn",
+                        "namSinh": 1999,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Xuân Tư)"
+                      },
+                      {
+                        "ma": "D06-012",
+                        "hoTen": "Nguyễn Anh Tú",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Ngọc Sơn",
+                        "namSinh": 2002,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Xuân Tư)"
+                      },
+                      {
+                        "ma": "D06-013",
+                        "hoTen": "Nguyễn Phương Thảo",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Ngọc Sơn",
+                        "namSinh": 2009,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Sơn (con ông Xuân Tư)"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-008",
+                    "hoTen": "Nguyễn Thị Hải Hà",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Xuân Tư",
+                    "namSinh": 1983,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
+                  },
+                  {
+                    "ma": "D05-009",
+                    "hoTen": "Nguyễn Thị Hồng Vân",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Xuân Tư",
+                    "namSinh": 1985,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
+                  },
+                  {
+                    "ma": "D05-010",
+                    "hoTen": "Nguyễn Thị Hồng Dung",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Xuân Tư",
+                    "namSinh": 1988,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
+                  },
+                  {
+                    "ma": "D05-011",
+                    "hoTen": "Nguyễn Thị Yến Ngọc",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 5,
+                    "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Xuân Tư",
+                    "namSinh": 1992,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Xuân Tư"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-016",
+                "hoTen": "Nguyễn Đức Thuận",
+                "gioiTinh": "Nam",
+                "thuBac": 6,
+                "vaiVe": "Con thứ 6 (Nam) của Nguyễn Quốc Việt",
+                "namSinh": "1946?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 4 con Đời 5",
+                "voChong": {
+                  "ma": "D04-016-V1",
+                  "hoTen": "Hoàng Thị Hòa",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Đức Thuận",
+                  "namSinh": "1948?/1951?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-012",
+                    "hoTen": "Nguyễn Thị Minh Hải",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Đức Thuận",
+                    "namSinh": "1982?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-013",
+                    "hoTen": "Nguyễn Thị Hằng Phượng",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Đức Thuận",
+                    "namSinh": "1985?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-014",
+                    "hoTen": "Nguyễn Thị Hương",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Đức Thuận",
+                    "namSinh": "1988?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-015",
+                    "hoTen": "Nguyễn Đức Dương",
+                    "gioiTinh": "Nam",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Đức Thuận",
+                    "namSinh": "1992?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Đức Thuận; không có đường nối con"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-017",
+                "hoTen": "Không rõ tên",
+                "gioiTinh": "Không rõ",
+                "thuBac": 7,
+                "vaiVe": "Con thứ 7 của Nguyễn Quốc Việt",
+                "ghiChu": "Ghi chú trên phả đồ gốc: Không rõ tên"
+              },
+              {
+                "ma": "D04-018",
+                "hoTen": "Nguyễn Văn Hùng",
+                "gioiTinh": "Nam",
+                "thuBac": 8,
+                "vaiVe": "Con thứ 8 (Nam) của Nguyễn Quốc Việt",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt và 2 con Đời 5",
+                "voChong": {
+                  "ma": "D04-018-V1",
+                  "hoTen": "Nguyễn Thị Loan",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Hùng"
+                },
+                "con": [
+                  {
+                    "ma": "D05-016",
+                    "hoTen": "Nguyễn Hồng Hạnh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hùng",
+                    "namSinh": "1988?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-017",
+                    "hoTen": "Nguyễn Thúy Hằng",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Hùng",
+                    "namSinh": 1991,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hùng"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-019",
+                "hoTen": "Nguyễn Thị Sỹ",
+                "gioiTinh": "Nữ",
+                "thuBac": 9,
+                "vaiVe": "Con thứ 9 (Nữ) của Nguyễn Quốc Việt",
+                "namSinh": "1951?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-020",
+                "hoTen": "Nguyễn Thị Nông",
+                "gioiTinh": "Nữ",
+                "thuBac": 10,
+                "vaiVe": "Con thứ 10 (Nữ) của Nguyễn Quốc Việt",
+                "namSinh": "1953?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Quốc Việt; đối chiếu năm sinh"
+              }
+            ]
+          },
+          {
+            "ma": "D03-004",
+            "hoTen": "Nguyễn Văn Thuyết",
+            "tenGoiKhac": "Ô. Cố Hoàn?",
+            "gioiTinh": "Nam",
+            "thuBac": 4,
+            "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Truy",
+            "hauSu": {
+              "ngayGio": "09/06",
+              "namMat": "1968?",
+              "ngayMat": "09/06/1968?"
+            },
+            "ghiChu": "Đã nối đúng 4 con Đời 4; cần đối chiếu tên vợ và ngày mất",
+            "voChong": {
+              "ma": "D03-004-V1",
+              "hoTen": "Nguyễn Thị Cịu?",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Văn Thuyết",
+              "namSinh": "1916?",
+              "hauSu": {
+                "ngayGio": "17/02",
+                "namMat": "2001?",
+                "ngayMat": "17/02/2001?"
+              }
+            },
+            "con": [
+              {
+                "ma": "D04-021",
+                "hoTen": "Nguyễn Văn Hoàn",
+                "gioiTinh": "Nam",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thuyết",
+                "ghiChu": "1 ô 3 tên (chồng + 2 vợ); nối đúng cha Thuyết và 7 con Đời 5",
+                "voChong": [
+                  {
+                    "ma": "D04-021-V1",
+                    "hoTen": "Trương Thị Lý",
+                    "gioiTinh": "Nữ",
+                    "vaiVe": "Vợ cả của Nguyễn Văn Hoàn",
+                    "hauSu": {
+                      "namMat": "1975?",
+                      "ngayMat": "1975?"
+                    }
+                  },
+                  {
+                    "ma": "D04-021-V2",
+                    "hoTen": "Hoàng Thị Mai",
+                    "gioiTinh": "Nữ",
+                    "vaiVe": "Vợ thứ 2 của Nguyễn Văn Hoàn"
+                  }
+                ],
+                "con": [
+                  {
+                    "ma": "D05-018",
+                    "hoTen": "Nguyễn Trọng Hải",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Hoàn",
+                    "namSinh": 1968,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn",
+                    "voChong": {
+                      "ma": "D05-018-V1",
+                      "hoTen": "Nguyễn Thị Lan",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Trọng Hải",
+                      "namSinh": 1971
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-014",
+                        "hoTen": "Nguyễn Trọng Chính",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Trọng Hải",
+                        "namSinh": 1993,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      },
+                      {
+                        "ma": "D06-015",
+                        "hoTen": "Nguyễn Trọng Chiến",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Trọng Hải",
+                        "namSinh": 1996,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-019",
+                    "hoTen": "Nguyễn Thị Bình",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Hoàn",
+                    "namSinh": "1971?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-020",
+                    "hoTen": "Nguyễn Văn Hùng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Hoàn",
+                    "namSinh": "1976?",
+                    "hauSu": {
+                      "ngayGio": "13/01",
+                      "namMat": "1995?",
+                      "ngayMat": "13/01/1995?"
+                    },
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu ngày mất"
+                  },
+                  {
+                    "ma": "D05-021",
+                    "hoTen": "Nguyễn Thị Minh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Hoàn",
+                    "namSinh": "1981?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-022",
+                    "hoTen": "Nguyễn Thị Mận",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 5,
+                    "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Hoàn",
+                    "namSinh": "1986?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-023",
+                    "hoTen": "Nguyễn Văn Tuấn",
+                    "gioiTinh": "Nam",
+                    "thuBac": 6,
+                    "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Hoàn",
+                    "namSinh": 1989,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn"
+                  },
+                  {
+                    "ma": "D05-024",
+                    "hoTen": "Nguyễn Văn Anh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 7,
+                    "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Hoàn",
+                    "namSinh": 1992,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hoàn"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-022",
+                "hoTen": "Nguyễn Văn Toàn",
+                "gioiTinh": "Nam",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thuyết",
+                "namSinh": "1941?",
+                "hauSu": {
+                  "ngayGio": "26/03",
+                  "namMat": "2003?",
+                  "ngayMat": "26/03/2003?"
+                },
+                "ghiChu": "Nối đúng cha Thuyết và 4 con Đời 5; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-022-V1",
+                  "hoTen": "Nguyễn Thị Kiểm",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Toàn",
+                  "namSinh": "1954?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-025",
+                    "hoTen": "Nguyễn Văn Dũng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Toàn",
+                    "namSinh": "1975?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đối chiếu ngày mất vợ",
+                    "voChong": {
+                      "ma": "D05-025-V1",
+                      "hoTen": "Phạm Thị Quyến",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Dũng",
+                      "namSinh": "1977?",
+                      "hauSu": {
+                        "ngayGio": "12/01",
+                        "namMat": "2017?",
+                        "ngayMat": "12/01/2017?"
+                      }
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-016",
+                        "hoTen": "Nguyễn Mạnh Dũng",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Dũng",
+                        "namSinh": 1996,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh (sửa từ Hùng thành Dũng)"
+                      },
+                      {
+                        "ma": "D06-017",
+                        "hoTen": "Nguyễn Thị Thu Huyền",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Dũng",
+                        "namSinh": "1998?",
+                        "ghiChu": "Cần đối chiếu năm sinh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-026",
+                    "hoTen": "Nguyễn Thị Vân",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Toàn",
+                    "namSinh": 1977,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn"
+                  },
+                  {
+                    "ma": "D05-027",
+                    "hoTen": "Nguyễn Văn Thanh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Toàn",
+                    "namSinh": "1980?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-028",
+                    "hoTen": "Nguyễn Thị Vinh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Toàn",
+                    "namSinh": 1983,
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Toàn"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-023",
+                "hoTen": "Nguyễn Văn Tý",
+                "gioiTinh": "Nam",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Thuyết",
+                "ghiChu": "Nối đúng cha Thuyết và 7 con Đời 5",
+                "voChong": {
+                  "ma": "D04-023-V1",
+                  "hoTen": "Phạm Thị Xuân",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Tý"
+                },
+                "con": [
+                  {
+                    "ma": "D05-029",
+                    "hoTen": "Nguyễn Thị Thanh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Tý",
+                    "namSinh": "1972?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-030",
+                    "hoTen": "Nguyễn Thị Thủy",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tý",
+                    "namSinh": "1975?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-031",
+                    "hoTen": "Nguyễn Thị Thu",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Tý",
+                    "namSinh": "1977?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; không có đường nối con"
+                  },
+                  {
+                    "ma": "D05-032",
+                    "hoTen": "Nguyễn Diệu Thọ",
+                    "gioiTinh": "Nam",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tý",
+                    "namSinh": "1984?",
+                    "ghiChu": "Đã nối đúng cha Văn Tý và 2 con Đời 6 (Cẩm Ly; Bảo Yến)",
+                    "voChong": {
+                      "ma": "D05-032-V1",
+                      "hoTen": "Nguyễn Thị Chung",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Diệu Thọ",
+                      "namSinh": "1986?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-018",
+                        "hoTen": "Nguyễn Thị Cẩm Ly",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Diệu Thọ",
+                        "namSinh": "2012?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Diệu Thọ; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-019",
+                        "hoTen": "Nguyễn Thị Bảo Yến",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Diệu Thọ",
+                        "namSinh": "2014?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Diệu Thọ; đối chiếu năm sinh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-033",
+                    "hoTen": "Nguyễn Thị Thơ",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 5,
+                    "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Tý",
+                    "namSinh": "1987?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-034",
+                    "hoTen": "Nguyễn Văn Thuận",
+                    "gioiTinh": "Nam",
+                    "thuBac": 6,
+                    "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Tý",
+                    "namSinh": "1992?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-035",
+                    "hoTen": "Nguyễn Thị Thảo",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 7,
+                    "vaiVe": "Con thứ 7 (Nữ) của Nguyễn Văn Tý",
+                    "namSinh": "1995?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Tý; đối chiếu năm sinh"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-024",
+                "hoTen": "Nguyễn Thị Sửu",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Thuyết",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Thuyết"
+              }
+            ]
+          },
+          {
+            "ma": "D03-005",
+            "hoTen": "Nguyễn Văn Nghị",
+            "gioiTinh": "Nam",
+            "thuBac": 5,
+            "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Truy",
+            "hauSu": {
+              "ngayGio": "28/09",
+              "namMat": "Chưa rõ",
+              "ngayMat": "28/09/???"
+            },
+            "ghiChu": "Không có vợ/con ghi trên phả đồ"
+          },
+          {
+            "ma": "D03-006",
+            "hoTen": "Nguyễn Thị Mạn",
+            "gioiTinh": "Nữ",
+            "thuBac": 6,
+            "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Truy",
+            "hauSu": {
+              "ngayGio": "23/01",
+              "namMat": "1973?",
+              "ngayMat": "23/01/1973?"
+            },
+            "ghiChu": "Không có con ghi trên phả đồ"
+          }
+        ]
+      },
+      {
+        "ma": "D02-002",
+        "hoTen": "Nguyễn Văn Trai",
+        "gioiTinh": "Nam",
+        "thuBac": 2,
+        "chi": "Nhánh 2 - Nguyễn Văn Trai",
+        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Nhơn",
+        "hauSu": {
+          "ngayGio": "30/03",
+          "namMat": "Chưa rõ",
+          "ngayMat": "30/03/???"
+        },
+        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+        "voChong": {
+          "ma": "D02-002-V1",
+          "hoTen": "Lương Thị Hướng",
+          "gioiTinh": "Nữ",
+          "vaiVe": "Vợ của Nguyễn Văn Trai",
+          "hauSu": {
+            "ngayGio": "03/04",
+            "namMat": "Chưa rõ",
+            "ngayMat": "03/04/???"
+          }
+        },
+        "con": [
+          {
+            "ma": "D03-007",
+            "hoTen": "Nguyễn Văn Đông",
+            "gioiTinh": "Nam",
+            "thuBac": 1,
+            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Trai",
+            "hauSu": {
+              "ngayGio": "02/03",
+              "namMat": "1996?",
+              "ngayMat": "02/03/1996?"
+            },
+            "ghiChu": "1 ô 3 tên (chồng + 2 vợ); đã nối đúng 4 con Đời 4",
+            "voChong": [
+              {
+                "ma": "D03-007-V1",
+                "hoTen": "Nguyễn Thị Tần",
+                "gioiTinh": "Nữ",
+                "vaiVe": "Vợ cả của Nguyễn Văn Đông",
+                "hauSu": {
+                  "ngayGio": "05/09",
+                  "namMat": "Chưa rõ",
+                  "ngayMat": "05/09/???"
+                }
+              },
+              {
+                "ma": "D03-007-V2",
+                "hoTen": "Phạm Thị Tình",
+                "gioiTinh": "Nữ",
+                "vaiVe": "Vợ thứ 2 của Nguyễn Văn Đông",
+                "hauSu": {
+                  "ngayGio": "25/10",
+                  "namMat": "Chưa rõ",
+                  "ngayMat": "25/10/???"
+                }
+              }
+            ],
+            "con": [
+              {
+                "ma": "D04-025",
+                "hoTen": "Nguyễn Đình Vỹ",
+                "tenGoiKhac": "Ô. Tường",
+                "gioiTinh": "Nam",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Đông",
+                "namSinh": "1945?",
+                "hauSu": {
+                  "namMat": "1995?",
+                  "ngayMat": "1995?"
+                },
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông; đối chiếu năm sinh/mất",
+                "voChong": {
+                  "ma": "D04-025-V1",
+                  "hoTen": "Phạm Thị Tuần",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Đình Vỹ",
+                  "tenGoiKhac": "Bà Tường",
+                  "namSinh": "1948?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-036",
+                    "hoTen": "Nguyễn Văn Tường",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Đình Vỹ",
+                    "namSinh": "1966?",
+                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Văn Anh; Thảo; Việt; Linh)",
+                    "voChong": {
+                      "ma": "D05-036-V1",
+                      "hoTen": "Nguyễn Thị Lý",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Tường",
+                      "namSinh": "1968?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-020",
+                        "hoTen": "Nguyễn Văn Anh",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tường",
+                        "namSinh": "1986?",
+                        "ghiChu": "Đã nối đúng cha Văn Tường; đối chiếu năm sinh vợ chồng",
+                        "voChong": {
+                          "ma": "D06-020-V1",
+                          "hoTen": "Hoàng Thị Linh",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Văn Anh",
+                          "namSinh": "1990?"
+                        },
+                        "con": [
+                          {
+                            "ma": "D07-001",
+                            "hoTen": "Nguyễn Minh Quân",
+                            "gioiTinh": "Nam",
+                            "thuBac": 1,
+                            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Anh",
+                            "namSinh": "2012?",
+                            "ghiChu": "Cần đối chiếu năm sinh (2012 hay 2013)"
+                          },
+                          {
+                            "ma": "D07-002",
+                            "hoTen": "Nguyễn Khánh Chi",
+                            "gioiTinh": "Nữ",
+                            "thuBac": 2,
+                            "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Anh",
+                            "namSinh": "2015?",
+                            "ghiChu": "Cần đối chiếu năm sinh (2015 hay 2016)"
+                          }
+                        ]
+                      },
+                      {
+                        "ma": "D06-021",
+                        "hoTen": "Nguyễn Thị Thảo",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tường",
+                        "namSinh": "1987?",
+                        "hauSu": {
+                          "ngayGio": "07/04",
+                          "namMat": "2018?",
+                          "ngayMat": "07/04/2018?"
+                        },
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu ngày mất"
+                      },
+                      {
+                        "ma": "D06-022",
+                        "hoTen": "Nguyễn Văn Việt",
+                        "gioiTinh": "Nam",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Tường",
+                        "namSinh": "1987?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-023",
+                        "hoTen": "Nguyễn Văn Linh",
+                        "gioiTinh": "Nam",
+                        "thuBac": 4,
+                        "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Tường",
+                        "namSinh": "1990?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tường; đối chiếu năm sinh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-037",
+                    "hoTen": "Nguyễn Văn Dũng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Đình Vỹ",
+                    "namSinh": "1962?",
+                    "hauSu": {
+                      "ngayGio": "18/05",
+                      "namMat": "1969?",
+                      "ngayMat": "18/05/1969?"
+                    },
+                    "ghiChu": "Ô 1 tên (mất sớm; không có vợ/con); cần đối chiếu ngày mất"
+                  },
+                  {
+                    "ma": "D05-038",
+                    "hoTen": "Nguyễn Văn Minh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Đình Vỹ",
+                    "namSinh": "1965?",
+                    "ghiChu": "Đã nối đúng 4 con Đời 6 (Chung; Thủy; Hà; Đông)",
+                    "voChong": {
+                      "ma": "D05-038-V1",
+                      "hoTen": "Phạm Thị Lý",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Minh",
+                      "namSinh": "1968?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-024",
+                        "hoTen": "Nguyễn Văn Chung",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Minh",
+                        "namSinh": "1988?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-025",
+                        "hoTen": "Nguyễn Thị Thủy",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Minh",
+                        "namSinh": "1990?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-026",
+                        "hoTen": "Nguyễn Thị Hà",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Minh",
+                        "namSinh": "1993?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-027",
+                        "hoTen": "Nguyễn Văn Đông",
+                        "gioiTinh": "Nam",
+                        "thuBac": 4,
+                        "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Minh",
+                        "namSinh": "2001?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; bỏ dòng thừa Nguyễn Thị Hoa"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-039",
+                    "hoTen": "Nguyễn Văn Quang",
+                    "gioiTinh": "Nam",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Đình Vỹ",
+                    "namSinh": "1970?",
+                    "ghiChu": "Đã nối đúng 3 con Đời 6 (An; Giang; Thành)",
+                    "voChong": {
+                      "ma": "D05-039-V1",
+                      "hoTen": "Nguyễn Thị Nhàn",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Quang",
+                      "namSinh": "1972?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-028",
+                        "hoTen": "Nguyễn Thị An",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Quang",
+                        "namSinh": "1995?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-029",
+                        "hoTen": "Nguyễn Thị Giang",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Quang",
+                        "namSinh": "1999?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-030",
+                        "hoTen": "Nguyễn Văn Thành",
+                        "gioiTinh": "Nam",
+                        "thuBac": 3,
+                        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Quang",
+                        "namSinh": "2002?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Quang; đối chiếu năm sinh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-040",
+                    "hoTen": "Nguyễn Văn Tuyền",
+                    "gioiTinh": "Nam",
+                    "thuBac": 5,
+                    "vaiVe": "Con thứ 5 (Nam) của Nguyễn Đình Vỹ",
+                    "namSinh": "1974?",
+                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Đức; Hạnh)",
+                    "voChong": {
+                      "ma": "D05-040-V1",
+                      "hoTen": "Phạm Thị Loan",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Văn Tuyền",
+                      "namSinh": "1978?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-031",
+                        "hoTen": "Nguyễn Văn Đức",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tuyền",
+                        "namSinh": "2002?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-032",
+                        "hoTen": "Nguyễn Thị Hạnh",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Tuyền",
+                        "namSinh": "2006?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Tuyền; đối chiếu năm sinh"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "ma": "D04-026",
+                "hoTen": "Nguyễn Thị Tuần",
+                "gioiTinh": "Nữ",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Đông",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông"
+              },
+              {
+                "ma": "D04-027",
+                "hoTen": "Nguyễn Thị Lương",
+                "gioiTinh": "Nữ",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Đông",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông"
+              },
+              {
+                "ma": "D04-028",
+                "hoTen": "Nguyễn Thị Thanh",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Đông",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Đông"
+              }
+            ]
+          },
+          {
+            "ma": "D03-008",
+            "hoTen": "Nguyễn Thị Xin",
+            "gioiTinh": "Nữ",
+            "thuBac": 2,
+            "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trai",
+            "ghiChu": "Không có đường nối con"
+          },
+          {
+            "ma": "D03-009",
+            "hoTen": "Nguyễn Thị Liên",
+            "gioiTinh": "Nữ",
+            "thuBac": 3,
+            "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Trai",
+            "ghiChu": "Không có đường nối con"
+          }
+        ]
+      },
+      {
+        "ma": "D02-003",
+        "hoTen": "Nguyễn Văn Cận",
+        "gioiTinh": "Nam",
+        "thuBac": 3,
+        "chi": "Nhánh 3 - Nguyễn Văn Cận",
+        "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Nhơn",
+        "ghiChu": "Không ghi năm sinh/mất trên phả đồ",
+        "voChong": {
+          "ma": "D02-003-V1",
+          "hoTen": "Không rõ tên",
+          "gioiTinh": "Nữ",
+          "vaiVe": "Vợ của Nguyễn Văn Cận"
+        },
+        "con": [
+          {
+            "ma": "D03-010",
+            "hoTen": "Nguyễn Văn Kịu",
+            "tenGoiKhac": "Ô. Hòe",
+            "gioiTinh": "Nam",
+            "thuBac": 1,
+            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Cận",
+            "namSinh": 1919,
+            "ghiChu": "Đã nối đúng 8 con Đời 4; cần đối chiếu năm sinh bà Thuận",
+            "voChong": {
+              "ma": "D03-010-V1",
+              "hoTen": "Nguyễn Thị Thuận",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Văn Kịu",
+              "tenGoiKhac": "Bà Hòe",
+              "namSinh": "1926?"
+            },
+            "con": [
+              {
+                "ma": "D04-029",
+                "hoTen": "Nguyễn Thị Hòe",
+                "gioiTinh": "Nữ",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Kịu",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu"
+              },
+              {
+                "ma": "D04-030",
+                "hoTen": "Nguyễn Văn Quế",
+                "gioiTinh": "Nam",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Kịu",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu"
+              },
+              {
+                "ma": "D04-031",
+                "hoTen": "Nguyễn Đức Vinh",
+                "gioiTinh": "Nam",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Kịu",
+                "namSinh": "1954?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-031-V1",
+                  "hoTen": "Nguyễn Thị Chương",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Đức Vinh",
+                  "namSinh": "1956?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-041",
+                    "hoTen": "Nguyễn Tuấn Anh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Đức Vinh",
+                    "namSinh": "1981?",
+                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Anh Thư)",
+                    "voChong": {
+                      "ma": "D05-041-V1",
+                      "hoTen": "Võ Thị Quỳnh",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Tuấn Anh",
+                      "namSinh": "1983?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-033",
+                        "hoTen": "Nguyễn Anh Thư",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Tuấn Anh",
+                        "namSinh": 2013,
+                        "ghiChu": "Đã nối đúng cha Nguyễn Tuấn Anh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-042",
+                    "hoTen": "Nguyễn Trung Dũng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Đức Vinh",
+                    "namSinh": "1983?",
+                    "ghiChu": "Đã nối đúng 2 con Đời 6 (Phương Chi; Minh Quân)",
+                    "voChong": {
+                      "ma": "D05-042-V1",
+                      "hoTen": "Lương Thị Minh Huệ",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Trung Dũng",
+                      "namSinh": "1985?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-034",
+                        "hoTen": "Nguyễn Phương Chi",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Trung Dũng",
+                        "namSinh": "2010?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đối chiếu năm sinh"
+                      },
+                      {
+                        "ma": "D06-035",
+                        "hoTen": "Nguyễn Minh Quân",
+                        "gioiTinh": "Nam",
+                        "thuBac": 2,
+                        "vaiVe": "Con thứ 2 (Nam) của Nguyễn Trung Dũng",
+                        "namSinh": "2012?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Dũng; đối chiếu năm sinh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-043",
+                    "hoTen": "Nguyễn Đức Mạnh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Đức Vinh",
+                    "namSinh": "1985?",
+                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Đức Hưng); đối chiếu tên vợ",
+                    "voChong": {
+                      "ma": "D05-043-V1",
+                      "hoTen": "Ngô Thị Nữ",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Đức Mạnh",
+                      "namSinh": "1987?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-036",
+                        "hoTen": "Nguyễn Đức Hưng",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Đức Mạnh",
+                        "namSinh": "2013?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Đức Mạnh; đối chiếu năm sinh"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "ma": "D04-032",
+                "hoTen": "Nguyễn Thị An",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Kịu",
+                "namSinh": "1956?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-033",
+                "hoTen": "Nguyễn Viết Xuân",
+                "gioiTinh": "Nam",
+                "thuBac": 5,
+                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Kịu",
+                "namSinh": "1958?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-033-V1",
+                  "hoTen": "Nguyễn Thị Thông",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Viết Xuân",
+                  "namSinh": "1961?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-044",
+                    "hoTen": "Nguyễn Trung Hiếu",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Viết Xuân",
+                    "namSinh": "1984?",
+                    "ghiChu": "Đã nối đúng 1 con Đời 6 (Minh Nhật)",
+                    "voChong": {
+                      "ma": "D05-044-V1",
+                      "hoTen": "Đoàn Thị Lam",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Trung Hiếu",
+                      "namSinh": "1986?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-037",
+                        "hoTen": "Nguyễn Minh Nhật",
+                        "gioiTinh": "Nam",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nam) của Nguyễn Trung Hiếu",
+                        "namSinh": "2012?",
+                        "ghiChu": "Đã nối đúng cha Nguyễn Trung Hiếu; đối chiếu năm sinh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-045",
+                    "hoTen": "Nguyễn Trung Hòa",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Viết Xuân",
+                    "namSinh": "1986?",
+                    "ghiChu": "Không có đường nối con"
+                  },
+                  {
+                    "ma": "D05-046",
+                    "hoTen": "Nguyễn Thị Sương",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Viết Xuân",
+                    "namSinh": "1992?",
+                    "ghiChu": "Không có đường nối con"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-034",
+                "hoTen": "Nguyễn Thị Lan",
+                "gioiTinh": "Nữ",
+                "thuBac": 6,
+                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Kịu",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu"
+              },
+              {
+                "ma": "D04-035",
+                "hoTen": "Nguyễn Xuân Dũng",
+                "gioiTinh": "Nam",
+                "thuBac": 7,
+                "vaiVe": "Con thứ 7 (Nam) của Nguyễn Văn Kịu",
+                "namSinh": "1966?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-035-V1",
+                  "hoTen": "Trần Thị Hoa",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Xuân Dũng",
+                  "namSinh": "1968?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-047",
+                    "hoTen": "Nguyễn Anh Tuấn",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Xuân Dũng",
+                    "namSinh": "1989?",
+                    "ghiChu": "Không có đường nối con"
+                  },
+                  {
+                    "ma": "D05-048",
+                    "hoTen": "Nguyễn Anh Tú",
+                    "gioiTinh": "Không rõ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 của Nguyễn Xuân Dũng",
+                    "namSinh": "1994?",
+                    "ghiChu": "Không có đường nối con"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-036",
+                "hoTen": "Nguyễn Văn Thanh",
+                "gioiTinh": "Nam",
+                "thuBac": 8,
+                "vaiVe": "Con thứ 8 (Nam) của Nguyễn Văn Kịu",
+                "namSinh": "1973?",
+                "ghiChu": "Đã nối đúng cha Nguyễn Văn Kịu; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-036-V1",
+                  "hoTen": "Trần Thị Lĩnh",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Thanh",
+                  "namSinh": "1976?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-049",
+                    "hoTen": "Nguyễn Thành Trung",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thanh",
+                    "namSinh": "1994?",
+                    "ghiChu": "Không có đường nối con"
+                  },
+                  {
+                    "ma": "D05-050",
+                    "hoTen": "Nguyễn Thành Sơn",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thanh",
+                    "namSinh": "1998?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-051",
+                    "hoTen": "Nguyễn Thị Thu",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Thanh",
+                    "namSinh": "2005?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-052",
+                    "hoTen": "Nguyễn Thị Thảo",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Thanh",
+                    "namSinh": "2005?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "ma": "D03-011",
+            "hoTen": "Nguyễn Văn Cứng",
+            "gioiTinh": "Nam",
+            "thuBac": 2,
+            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Cận",
+            "ghiChu": "Không có đường nối con"
+          },
+          {
+            "ma": "D03-012",
+            "hoTen": "Nguyễn Văn Kỵ",
+            "gioiTinh": "Nam",
+            "thuBac": 3,
+            "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Cận",
+            "ghiChu": "Không có đường nối con"
+          },
+          {
+            "ma": "D03-013",
+            "hoTen": "Nguyễn Thị Hoe",
+            "gioiTinh": "Nữ",
+            "thuBac": 4,
+            "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Cận",
+            "ghiChu": "Không có đường nối con"
+          }
+        ]
+      },
+      {
+        "ma": "D02-004",
+        "hoTen": "Nguyễn Văn Cánh",
+        "gioiTinh": "Nam",
+        "thuBac": 4,
+        "chi": "Nhánh 4 - Nguyễn Văn Cánh",
+        "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Nhơn",
+        "ghiChu": "Không có đường nối con",
+        "voChong": {
+          "ma": "D02-004-V1",
+          "hoTen": "Nguyễn Thị Duyệt",
+          "gioiTinh": "Nữ",
+          "vaiVe": "Vợ của Nguyễn Văn Cánh"
+        }
+      },
+      {
+        "ma": "D02-005",
+        "hoTen": "Nguyễn Văn Thành",
+        "gioiTinh": "Nam",
+        "thuBac": 5,
+        "chi": "Nhánh 5 - Nguyễn Văn Thành",
+        "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Nhơn",
+        "hauSu": {
+          "ngayGio": "24/03",
+          "namMat": 1945,
+          "ngayMat": "24/03/1945"
+        },
+        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+        "voChong": {
+          "ma": "D02-005-V1",
+          "hoTen": "Nguyễn Thị Lương",
+          "gioiTinh": "Nữ",
+          "vaiVe": "Vợ của Nguyễn Văn Thành",
+          "hauSu": {
+            "ngayGio": "01/03",
+            "namMat": 1945,
+            "ngayMat": "01/03/1945"
+          }
+        },
+        "con": [
+          {
+            "ma": "D03-014",
+            "hoTen": "Nguyễn Văn Lương",
+            "gioiTinh": "Nam",
+            "thuBac": 1,
+            "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Thành",
+            "hauSu": {
+              "namMat": 1945,
+              "ngayMat": "??/??/1945"
+            },
+            "ghiChu": "Không có đường nối con; mất năm 1945"
+          },
+          {
+            "ma": "D03-015",
+            "hoTen": "Nguyễn Văn Giao",
+            "gioiTinh": "Nam",
+            "thuBac": 2,
+            "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Thành",
+            "hauSu": {
+              "ngayGio": "19/08",
+              "namMat": "2010?",
+              "ngayMat": "19/08/2010?"
+            },
+            "ghiChu": "Cần đối chiếu tháng mất (06 hay 08)",
+            "voChong": {
+              "ma": "D03-015-V1",
+              "hoTen": "Nguyễn Thị Rớt",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Văn Giao",
+              "tenGoiKhac": "Bà Giao"
+            },
+            "con": [
+              {
+                "ma": "D04-037",
+                "hoTen": "Nguyễn Văn Hồng",
+                "gioiTinh": "Nam",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Giao",
+                "namSinh": "1962?",
+                "ghiChu": "Cần đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-037-V1",
+                  "hoTen": "Phạm Thị Dung",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Hồng",
+                  "namSinh": "1963?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-053",
+                    "hoTen": "Nguyễn Văn Cường",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Hồng",
+                    "namSinh": 1985,
+                    "hauSu": {
+                      "namMat": 1985,
+                      "ngayMat": "1985"
+                    },
+                    "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                  },
+                  {
+                    "ma": "D05-054",
+                    "hoTen": "Nguyễn Ánh Minh",
+                    "gioiTinh": "Không rõ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 của Nguyễn Văn Hồng",
+                    "namSinh": 1987,
+                    "ghiChu": "Không có đường nối con; đối chiếu giới tính"
+                  },
+                  {
+                    "ma": "D05-055",
+                    "hoTen": "Nguyễn Thị Hoa",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Hồng",
+                    "namSinh": "1990?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-056",
+                    "hoTen": "Nguyễn Văn Sáng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Hồng",
+                    "namSinh": "1993?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-038",
+                "hoTen": "Nguyễn Thị Hiền",
+                "gioiTinh": "Nữ",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Giao",
+                "namSinh": "1964?",
+                "ghiChu": "Cần đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-039",
+                "hoTen": "Nguyễn Văn Hiển",
+                "gioiTinh": "Nam",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Giao",
+                "namSinh": "1969?",
+                "ghiChu": "Cần đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-039-V1",
+                  "hoTen": "Phạm Thị Toàn",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Hiển",
+                  "namSinh": "1973?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-057",
+                    "hoTen": "Nguyễn Thị Thu",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hiển",
+                    "namSinh": "1994?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-058",
+                    "hoTen": "Nguyễn Văn Thắng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Hiển",
+                    "namSinh": "1998?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-059",
+                    "hoTen": "Nguyễn Văn Chiến",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Hiển",
+                    "namSinh": "2000?",
+                    "ghiChu": "Cần đối chiếu năm sinh"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-040",
+                "hoTen": "Nguyễn Thị Vân",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Giao",
+                "namSinh": "1971?",
+                "ghiChu": "Cần đối chiếu năm sinh (1971 hay 1972)"
+              },
+              {
+                "ma": "D04-041",
+                "hoTen": "Nguyễn Văn Hải",
+                "gioiTinh": "Nam",
+                "thuBac": 5,
+                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Văn Giao",
+                "namSinh": "1973?",
+                "ghiChu": "Đã nối đúng 2 con Đời 5; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-041-V1",
+                  "hoTen": "Phạm Thị Bình",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Hải",
+                  "namSinh": "1982?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-060",
+                    "hoTen": "Nguyễn Thị Kim Nhung",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Hải",
+                    "namSinh": "2004?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đối chiếu năm sinh"
+                  },
+                  {
+                    "ma": "D05-061",
+                    "hoTen": "Nguyễn Trung Nguyên",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Hải",
+                    "namSinh": "2006?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Hải; đối chiếu năm sinh"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-042",
+                "hoTen": "Nguyễn Thị Tuyết",
+                "gioiTinh": "Nữ",
+                "thuBac": 6,
+                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Văn Giao",
+                "namSinh": "1977?",
+                "ghiChu": "Cần đối chiếu năm sinh"
+              }
+            ]
+          },
+          {
+            "ma": "D03-016",
+            "hoTen": "8 người khác",
+            "gioiTinh": "Không rõ",
+            "thuBac": 3,
+            "vaiVe": "Các con khác của Nguyễn Văn Thành",
+            "hauSu": {
+              "namMat": 1945,
+              "ngayMat": "1945"
+            },
+            "ghiChu": "Ghi chú trên phả đồ gốc: 8 người khác mất năm 1945"
+          }
+        ]
+      },
+      {
+        "ma": "D02-006",
+        "hoTen": "Nguyễn Văn Công",
+        "gioiTinh": "Nam",
+        "thuBac": 6,
+        "chi": "Nhánh 6 - Nguyễn Văn Công",
+        "vaiVe": "Con thứ 6 (Nam) của Nguyễn Văn Nhơn",
+        "hauSu": {
+          "ngayGio": "20/10",
+          "namMat": 1945,
+          "ngayMat": "20/10/1945"
+        },
+        "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+        "voChong": {
+          "ma": "D02-006-V1",
+          "hoTen": "Nguyễn Thị Cưu",
+          "gioiTinh": "Nữ",
+          "vaiVe": "Vợ của Nguyễn Văn Công",
+          "hauSu": {
+            "ngayGio": "19/04",
+            "namMat": 1945,
+            "ngayMat": "19/04/1945"
+          }
+        },
+        "con": [
+          {
+            "ma": "D03-017",
+            "hoTen": "Nguyễn Thị Châu",
+            "gioiTinh": "Nữ",
+            "thuBac": 1,
+            "vaiVe": "Con trưởng (Nữ) của Nguyễn Văn Công",
+            "namSinh": 1928,
+            "ghiChu": "Không có đường nối con"
+          },
+          {
+            "ma": "D03-018",
+            "hoTen": "Nguyễn Thị Chất",
+            "gioiTinh": "Nữ",
+            "thuBac": 2,
+            "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Công",
+            "namSinh": 1932,
+            "ghiChu": "Không có đường nối con"
+          },
+          {
+            "ma": "D03-019",
+            "hoTen": "Nguyễn Xuân Dung",
+            "tenGoiKhac": "Ô. Thung",
+            "gioiTinh": "Nam",
+            "thuBac": 3,
+            "vaiVe": "Con thứ 3 (Nam) của Nguyễn Văn Công",
+            "namSinh": 1933,
+            "hauSu": {
+              "ngayGio": "16/06",
+              "namMat": 1997,
+              "ngayMat": "16/06/1997"
+            },
+            "ghiChu": "Đọc rõ từ ảnh cận cảnh",
+            "voChong": {
+              "ma": "D03-019-V1",
+              "hoTen": "Lương Thị Thư",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Xuân Dung",
+              "namSinh": 1934,
+              "hauSu": {
+                "ngayGio": "18/02",
+                "namMat": 2004,
+                "ngayMat": "18/02/2004"
+              }
+            },
+            "con": [
+              {
+                "ma": "D04-043",
+                "hoTen": "Nguyễn Thị Thung",
+                "gioiTinh": "Nữ",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nữ) của Nguyễn Xuân Dung",
+                "namSinh": "1958?",
+                "ghiChu": "Cần đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-044",
+                "hoTen": "Nguyễn Thị Xuân",
+                "gioiTinh": "Nữ",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Xuân Dung",
+                "namSinh": "1959?",
+                "ghiChu": "Cần đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-045",
+                "hoTen": "Nguyễn Tiến Châu",
+                "gioiTinh": "Nam",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nam) của Nguyễn Xuân Dung",
+                "namSinh": "1963?",
+                "ghiChu": "Đã nối đúng 4 con Đời 5; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-045-V1",
+                  "hoTen": "Nguyễn Thị Nhì",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Tiến Châu",
+                  "namSinh": "1964?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-062",
+                    "hoTen": "Nguyễn Mạnh Hùng",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Tiến Châu",
+                    "namSinh": "1986?",
+                    "ghiChu": "Đã nối đúng cha Tiến Châu và 1 con Đời 6 (Trà My)",
+                    "voChong": {
+                      "ma": "D05-062-V1",
+                      "hoTen": "Phạm Xuân Thúy",
+                      "gioiTinh": "Nữ",
+                      "vaiVe": "Vợ của Nguyễn Mạnh Hùng",
+                      "namSinh": "1989?"
+                    },
+                    "con": [
+                      {
+                        "ma": "D06-038",
+                        "hoTen": "Nguyễn Thị Trà My",
+                        "gioiTinh": "Nữ",
+                        "thuBac": 1,
+                        "vaiVe": "Con trưởng (Nữ) của Nguyễn Mạnh Hùng",
+                        "namSinh": 2012,
+                        "ghiChu": "Đọc rõ từ ảnh cận cảnh"
+                      }
+                    ]
+                  },
+                  {
+                    "ma": "D05-063",
+                    "hoTen": "Nguyễn Quang Khánh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Tiến Châu",
+                    "namSinh": "1987?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
+                  },
+                  {
+                    "ma": "D05-064",
+                    "hoTen": "Nguyễn Thị Diệu Linh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Tiến Châu",
+                    "namSinh": "1990?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
+                  },
+                  {
+                    "ma": "D05-065",
+                    "hoTen": "Nguyễn Thị Minh Kiều",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 4,
+                    "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Tiến Châu",
+                    "namSinh": "1996?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Tiến Châu"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-046",
+                "hoTen": "Nguyễn Hồng Chương",
+                "gioiTinh": "Nam",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nam) của Nguyễn Xuân Dung",
+                "namSinh": "1966?",
+                "hauSu": {
+                  "ngayGio": "28/08",
+                  "namMat": "2013?",
+                  "ngayMat": "28/08/2013?"
+                },
+                "ghiChu": "Đã nối đúng 3 con Đời 5; đối chiếu ngày mất",
+                "voChong": {
+                  "ma": "D04-046-V1",
+                  "hoTen": "Phạm Thị Sỹ",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Hồng Chương",
+                  "namSinh": "1971?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-066",
+                    "hoTen": "Nguyễn Thị Phương Hiền",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Hồng Chương",
+                    "namSinh": "1992?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
+                  },
+                  {
+                    "ma": "D05-067",
+                    "hoTen": "Nguyễn Hoàng Hải",
+                    "gioiTinh": "Nam",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nam) của Nguyễn Hồng Chương",
+                    "namSinh": "1995?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
+                  },
+                  {
+                    "ma": "D05-068",
+                    "hoTen": "Nguyễn Thị Mai Hiền",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Hồng Chương",
+                    "namSinh": "2001?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Hồng Chương"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-047",
+                "hoTen": "Nguyễn Ngọc Hiển",
+                "gioiTinh": "Nam",
+                "thuBac": 5,
+                "vaiVe": "Con thứ 5 (Nam) của Nguyễn Xuân Dung",
+                "namSinh": "1969?",
+                "ghiChu": "Đã nối đúng 3 con Đời 5 (có Nguyễn Phan Trường Tú)",
+                "voChong": {
+                  "ma": "D04-047-V1",
+                  "hoTen": "Phan Thị Kỳ",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Ngọc Hiển",
+                  "namSinh": "1970?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-069",
+                    "hoTen": "Nguyễn Thị Hồng Lê",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nữ) của Nguyễn Ngọc Hiển",
+                    "namSinh": "1993?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển"
+                  },
+                  {
+                    "ma": "D05-070",
+                    "hoTen": "Nguyễn Thị Ngọc Anh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Ngọc Hiển",
+                    "namSinh": "1996?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển"
+                  },
+                  {
+                    "ma": "D05-071",
+                    "hoTen": "Nguyễn Phan Trường Tú",
+                    "gioiTinh": "Nam",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nam) của Nguyễn Ngọc Hiển",
+                    "namSinh": "2004?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Ngọc Hiển (mẹ Phan Thị Kỳ)"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-048",
+                "hoTen": "Nguyễn Thị Lan",
+                "gioiTinh": "Nữ",
+                "thuBac": 6,
+                "vaiVe": "Con thứ 6 (Nữ) của Nguyễn Xuân Dung",
+                "namSinh": "1972?",
+                "ghiChu": "Cần đối chiếu năm sinh"
+              },
+              {
+                "ma": "D04-049",
+                "hoTen": "Nguyễn Thị Hường",
+                "gioiTinh": "Nữ",
+                "thuBac": 7,
+                "vaiVe": "Con thứ 7 (Nữ) của Nguyễn Xuân Dung",
+                "namSinh": "1975?",
+                "ghiChu": "Cần đối chiếu năm sinh"
+              }
+            ]
+          },
+          {
+            "ma": "D03-020",
+            "hoTen": "Nguyễn Văn Tân",
+            "gioiTinh": "Nam",
+            "thuBac": 4,
+            "vaiVe": "Con thứ 4 (Nam) của Nguyễn Văn Công",
+            "namSinh": 1938,
+            "hauSu": {
+              "ngayGio": "26/05",
+              "namMat": "2001?",
+              "ngayMat": "26/05/2001?"
+            },
+            "ghiChu": "Cần đối chiếu tháng mất (05 hay 09)",
+            "voChong": {
+              "ma": "D03-020-V1",
+              "hoTen": "Nguyễn Thị Thu",
+              "gioiTinh": "Nữ",
+              "vaiVe": "Vợ của Nguyễn Văn Tân",
+              "tenGoiKhac": "Bà Trung",
+              "namSinh": 1938
+            },
+            "con": [
+              {
+                "ma": "D04-050",
+                "hoTen": "Nguyễn Văn Trung",
+                "gioiTinh": "Nam",
+                "thuBac": 1,
+                "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Tân",
+                "namSinh": "1960?",
+                "ghiChu": "Đã nối đúng 2 con Đời 5; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-050-V1",
+                  "hoTen": "Nguyễn Thị Đào",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Trung",
+                  "namSinh": "1962?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-072",
+                    "hoTen": "Nguyễn Văn Thanh",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Trung",
+                    "namSinh": "1988?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung"
+                  },
+                  {
+                    "ma": "D05-073",
+                    "hoTen": "Nguyễn Thị Thương",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Trung",
+                    "namSinh": "1991?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Trung"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-051",
+                "hoTen": "Nguyễn Văn Bình",
+                "gioiTinh": "Nam",
+                "thuBac": 2,
+                "vaiVe": "Con thứ 2 (Nam) của Nguyễn Văn Tân",
+                "namSinh": "1964?",
+                "ghiChu": "Đã nối đúng 3 con Đời 5; đối chiếu năm sinh",
+                "voChong": {
+                  "ma": "D04-051-V1",
+                  "hoTen": "Phạm Thị Huy",
+                  "gioiTinh": "Nữ",
+                  "vaiVe": "Vợ của Nguyễn Văn Bình",
+                  "namSinh": "1965?"
+                },
+                "con": [
+                  {
+                    "ma": "D05-074",
+                    "hoTen": "Nguyễn Đức Phương",
+                    "gioiTinh": "Nam",
+                    "thuBac": 1,
+                    "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Bình",
+                    "namSinh": "1987?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
+                  },
+                  {
+                    "ma": "D05-075",
+                    "hoTen": "Nguyễn Thị Hà",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 2,
+                    "vaiVe": "Con thứ 2 (Nữ) của Nguyễn Văn Bình",
+                    "namSinh": "1990?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
+                  },
+                  {
+                    "ma": "D05-076",
+                    "hoTen": "Nguyễn Thị Hồng Hạnh",
+                    "gioiTinh": "Nữ",
+                    "thuBac": 3,
+                    "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Bình",
+                    "namSinh": "1992?",
+                    "ghiChu": "Đã nối đúng cha Nguyễn Văn Bình"
+                  }
+                ]
+              },
+              {
+                "ma": "D04-052",
+                "hoTen": "Nguyễn Thị Hoa",
+                "gioiTinh": "Nữ",
+                "thuBac": 3,
+                "vaiVe": "Con thứ 3 (Nữ) của Nguyễn Văn Tân",
+                "namSinh": "1967?",
+                "ghiChu": "Không có đường nối con"
+              },
+              {
+                "ma": "D04-053",
+                "hoTen": "Nguyễn Thị Mai",
+                "gioiTinh": "Nữ",
+                "thuBac": 4,
+                "vaiVe": "Con thứ 4 (Nữ) của Nguyễn Văn Tân",
+                "namSinh": "1973?",
+                "ghiChu": "Cần đối chiếu năm sinh (1973 hay 1975)"
+              },
+              {
+                "ma": "D04-054",
+                "hoTen": "Nguyễn Thị Lam",
+                "gioiTinh": "Nữ",
+                "thuBac": 5,
+                "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Tân",
+                "namSinh": "1974?",
+                "ghiChu": "Cần đối chiếu năm sinh (1974 hay 1979)"
+              }
+            ]
+          },
+          {
+            "ma": "D03-021",
+            "hoTen": "Nguyễn Thị Kỳ",
+            "gioiTinh": "Nữ",
+            "thuBac": 5,
+            "vaiVe": "Con thứ 5 (Nữ) của Nguyễn Văn Công",
+            "namSinh": 1940,
+            "hauSu": {
+              "namMat": 2010,
+              "ngayMat": "2010"
+            },
+            "ghiChu": "Không có đường nối con"
+          }
+        ]
+      }
+    ]
+  }
+}
