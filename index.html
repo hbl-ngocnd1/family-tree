@@ -6,6 +6,8 @@
   <script src="lib/react.production.min.js"></script>
   <script src="lib/react-dom.production.min.js"></script>
   <script src="ma-thanh-vien.js"></script>
+  <script src="cau-hinh.js"></script>
+  <script src="dong-bo-sheet.js"></script>
   <script src="app.js"></script>
   <script src="lib/dc-runtime.js"></script>
 </head>
@@ -631,8 +633,6 @@
     </sc-for>
   </nav>
 
-  <!-- Input file ẩn dùng chung cho Nhập JSON & màn hình chọn file -->
-  <input ref="{{ fileInputRef }}" type="file" accept=".json,application/json" onchange="{{ onImportJson }}" style="display: none">
 
   <!-- ============ MÀN 1: CÂY GIA PHẢ ============ -->
   <sc-if value="{{ isTree }}" hint-placeholder-val="{{ true }}">
@@ -685,14 +685,30 @@
             <span style="font-size: 12px; font-weight: 700; color: #6C757D">Dữ liệu:</span>
             <button onclick="{{ exportPdf }}" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #D4AF37; background: #FDF6E3; color: #8A6D1F; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #D4AF37; color: #FFFFFF">In / Xuất PDF</button>
             <button onclick="{{ goSvgTab }}" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #8B0000; background: #FFF8EC; color: #8B0000; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #8B0000; color: #FFFFFF">Phả đồ SVG in ấn</button>
-            <button onclick="{{ exportJson }}" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #E5DED2; background: #FFFFFF; color: #2B2D42; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="border-color: #8B0000; color: #8B0000">Xuất JSON</button>
             <sc-if value="{{ canEditTree }}" hint-placeholder-val="{{ true }}">
-              <button onclick="{{ triggerImportJson }}" style="min-height: 38px; border-radius: 10px; border: none; background: #8B0000; color: #FFFFFF; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Nhập JSON</button>
               <sc-if value="{{ isCustomData }}" hint-placeholder-val="{{ false }}">
-                <button onclick="{{ resetFamilyData }}" title="Xóa bản lưu trình duyệt và tải lại từ gia-pha.json" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #E5DED2; background: #F5F1E8; color: #6C757D; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="border-color: #8B0000; color: #8B0000">Tải lại gia-pha.json</button>
+                <button onclick="{{ resetFamilyData }}" title="Xóa bản lưu trên trình duyệt này và tải lại dữ liệu gốc" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #E5DED2; background: #F5F1E8; color: #6C757D; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="border-color: #8B0000; color: #8B0000">Tải lại gia-pha.json</button>
               </sc-if>
             </sc-if>
           </div>
+
+          <!-- Google Sheet: trạng thái đồng bộ + thao tác (chỉ hiện khi cau-hinh.js có sheetUrl) -->
+          <sc-if value="{{ hasSheet }}" hint-placeholder-val="{{ false }}">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+              <span style="font-size: 12px; font-weight: 700; color: #6C757D">Google Sheet:</span>
+              <sc-if value="{{ canEditTree }}" hint-placeholder-val="{{ true }}">
+                <button onclick="{{ luuLenSheet }}" style="min-height: 38px; border-radius: 10px; font-size: 12.5px; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif; border: none; background: #2E5E1E; color: #FFFFFF; font-weight: 600">Lưu lên Google Sheet</button>
+                <button onclick="{{ taiLaiTuSheet }}" style="min-height: 38px; border-radius: 10px; font-size: 12.5px; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif; border: 1.5px solid #7BA05B; background: #FFFFFF; color: #2E5E1E; font-weight: 600">Tải lại từ Google Sheet</button>
+                <sc-if value="{{ coXungDotSheet }}" hint-placeholder-val="{{ false }}">
+                  <button onclick="{{ ghiDeLenSheet }}" style="min-height: 38px; border-radius: 10px; font-size: 12.5px; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif; border: 1.5px solid #8B0000; background: #FDECEC; color: #8B0000; font-weight: 700">Ghi đè lên Sheet</button>
+                </sc-if>
+                <button onclick="{{ nhapKhoaGhi }}" style="min-height: 38px; border-radius: 10px; font-size: 12.5px; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif; border: 1.5px solid #E5DED2; background: #F5F1E8; color: #6C757D; font-weight: 600">{{ nhapKhoaGhiLabel }}</button>
+              </sc-if>
+            </div>
+            <sc-if value="{{ hasSheetStatus }}" hint-placeholder-val="{{ false }}">
+              <div style="font-size: 12.5px; line-height: 1.5; padding: 8px 12px; border-radius: 10px; background: {{ sheetStatusBg }}; color: {{ sheetStatusColor }}">{{ sheetStatusText }}</div>
+            </sc-if>
+          </sc-if>
 
           <!-- Legend -->
           <div style="display: flex; gap: 14px; flex-wrap: wrap; padding-top: 8px; border-top: 1px solid #F0EBE0; font-size: 12px; color: #6C757D; align-items: center">

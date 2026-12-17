@@ -24,10 +24,16 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       super(props);
       this.treeRef = React.createRef();
       this.svgRef = React.createRef();
-      this.fileInputRef = React.createRef();
       this._svgCache = { giaPha: null, key: null, result: null };
       this.STORAGE_KEY = 'gia_pha_so_nguyen_c1_n2_v2';
       this.DATA_URL = (typeof window !== 'undefined' && window.GIA_PHA_JSON_URL) || 'gia-pha.json';
+      // Google Sheet (cau-hinh.js): có link thì Sheet là dữ liệu gốc, gia-pha.json chỉ dùng khi Sheet còn trống
+      const cauHinh = (typeof window !== 'undefined' && window.GIA_PHA_CONFIG) || {};
+      this.SHEET_URL = String(cauHinh.sheetUrl || '').trim();
+      this._hengioDongBo = null;
+      this._duLieuChoDongBo = null;
+      this._phienBanXungDot = null;
+      this._xacNhanTaiLaiDen = 0;
 
       // Trạng thái kéo chuột cuộn sơ đồ & chụm 2 ngón phóng to/thu nhỏ trên điện thoại
       this._pan = { active: false, target: 'tree', startX: 0, startY: 0, scrollLeft: 0, scrollTop: 0, moved: false };
@@ -126,7 +132,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         lastApproved: null,
         readIds: {},
         likedIds: {},
-        condText: ''
+        condText: '',
+        sheetTrangThai: null // { loai: 'ok' | 'dang' | 'cho' | 'loi' | 'xungDot', text }
       };
     }
 
@@ -135,7 +142,11 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       window.addEventListener('mouseup', this._onWindowMouseUp);
       window.addEventListener('hashchange', this._onHashChange);
       this.syncTreeTouchListeners();
-      if (!this.state.giaPha) {
+      if (this.SHEET_URL && this.state.giaPha && this.coThayDoiChuaDongBo()) {
+        // Lần trước còn thay đổi chưa lên được Sheet → đẩy lên trước, không tải đè
+        this.scheduleCenterRoot();
+        this.dayLenSheet(this.state.giaPha, true);
+      } else if (this.SHEET_URL || !this.state.giaPha) {
         this.fetchFamilyJson(false);
       } else {
         this.scheduleCenterRoot();
@@ -354,10 +365,138 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       return n.toLocaleString('vi-VN') + ' \u20ab';
     }
 
+    // Người dùng vừa thay đổi dữ liệu (thêm/sửa/xóa): lưu trên máy + đồng bộ lên Google Sheet
     persistGiaPha(data) {
+      this.luuBoNhoMay(data);
+      this.dayLenSheet(data);
+    }
+
+    luuBoNhoMay(data) {
       try {
         if (window.localStorage) window.localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
       } catch (e) {}
+    }
+
+    // ===== ĐỒNG BỘ GOOGLE SHEET (chuyển đổi & gọi mạng: dong-bo-sheet.js; phía Sheet: google-apps-script/Code.gs) =====
+    boNho(khoa, giaTri) {
+      try {
+        if (!window.localStorage) return null;
+        const k = this.STORAGE_KEY + '_sheet_' + khoa;
+        if (giaTri === undefined) return window.localStorage.getItem(k);
+        if (giaTri === null) window.localStorage.removeItem(k);
+        else window.localStorage.setItem(k, String(giaTri));
+      } catch (e) {}
+      return null;
+    }
+
+    docPhienBanSheet() { return Number(this.boNho('phienBan') || 0); }
+    luuPhienBanSheet(pb) { this.boNho('phienBan', Number(pb) || 0); }
+    coThayDoiChuaDongBo() { return this.boNho('chuaDongBo') === '1'; }
+    docKhoaGhi() { return this.boNho('khoa') || ''; }
+
+    gioPhut() {
+      const d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    }
+
+    // Đẩy toàn bộ dữ liệu lên Sheet (gom các lần sửa liên tiếp trong 0,8 giây thành 1 lần gửi)
+    dayLenSheet(data, ngay) {
+      if (!this.SHEET_URL || !data) return;
+      this._duLieuChoDongBo = data;
+      this.boNho('chuaDongBo', '1');
+      clearTimeout(this._hengioDongBo);
+      const khoa = this.docKhoaGhi();
+      if (!khoa) {
+        this.setState({ sheetTrangThai: { loai: 'cho', text: 'Thay đổi mới chỉ lưu trên máy này. Bấm "Nhập khóa ghi" để đồng bộ lên Google Sheet.' } });
+        return;
+      }
+      this.setState({ sheetTrangThai: { loai: 'dang', text: 'Đang lưu lên Google Sheet…' } });
+      this._hengioDongBo = setTimeout(() => {
+        const guiDi = this._duLieuChoDongBo;
+        window.GiaPhaSheet.ghiLenSheet(this.SHEET_URL, khoa, this.docPhienBanSheet(), guiDi)
+          .then(kq => {
+            if (kq && kq.ok) {
+              this.luuPhienBanSheet(kq.phienBan);
+              if (this._duLieuChoDongBo === guiDi) this.boNho('chuaDongBo', null);
+              this._phienBanXungDot = null;
+              this.setState({ sheetTrangThai: { loai: 'ok', text: 'Đã lưu lên Google Sheet lúc ' + this.gioPhut() + ' (phiên bản ' + kq.phienBan + ').' } });
+            } else if (kq && kq.loi === 'XUNG_DOT') {
+              this._phienBanXungDot = kq.phienBan;
+              this.setState({ sheetTrangThai: { loai: 'xungDot', text: 'Google Sheet vừa được sửa ở nơi khác. Thay đổi của bạn vẫn lưu trên máy này. Bấm "Tải lại từ Google Sheet" để lấy bản mới (bỏ thay đổi trên máy), hoặc "Ghi đè lên Sheet" để giữ bản của bạn.' } });
+            } else if (kq && kq.loi === 'SAI_KHOA') {
+              this.boNho('khoa', null);
+              this.setState({ sheetTrangThai: { loai: 'loi', text: 'Khóa ghi không đúng. Bấm "Nhập khóa ghi" để nhập lại; thay đổi vẫn lưu trên máy này.' } });
+            } else {
+              this.setState({ sheetTrangThai: { loai: 'loi', text: 'Google Sheet từ chối lưu: ' + ((kq && (kq.thongBao || kq.loi)) || 'không rõ lý do') + '.' } });
+            }
+          })
+          .catch(err => {
+            this.setState({ sheetTrangThai: { loai: 'loi', text: 'Không kết nối được Google Sheet (' + (err && err.message ? err.message : String(err)) + '). Thay đổi vẫn lưu trên máy này; bấm "Lưu lên Google Sheet" để thử lại.' } });
+          });
+      }, ngay ? 0 : 800);
+    }
+
+    luuLenSheetNgay() {
+      if (this.state.giaPha) this.dayLenSheet(this.state.giaPha, true);
+    }
+
+    ghiDeLenSheet() {
+      if (this._phienBanXungDot === null || !this.state.giaPha) return;
+      this.luuPhienBanSheet(this._phienBanXungDot);
+      this.dayLenSheet(this.state.giaPha, true);
+    }
+
+    taiLaiTuSheet() {
+      // Còn thay đổi chưa lên Sheet → bấm lần 2 trong 6 giây mới bỏ thay đổi và tải lại
+      if (this.coThayDoiChuaDongBo() && Date.now() > this._xacNhanTaiLaiDen) {
+        this._xacNhanTaiLaiDen = Date.now() + 6000;
+        this.setState({ sheetTrangThai: { loai: 'xungDot', text: 'Trên máy này còn thay đổi chưa lưu lên Google Sheet. Bấm "Tải lại từ Google Sheet" lần nữa để bỏ các thay đổi đó.' } });
+        return;
+      }
+      this._xacNhanTaiLaiDen = 0;
+      this.boNho('chuaDongBo', null);
+      this._phienBanXungDot = null;
+      this.fetchFamilyJson(true);
+    }
+
+    nhapKhoaGhi() {
+      if (typeof window === 'undefined' || !window.prompt) return;
+      const khoa = window.prompt('Nhập khóa ghi Google Sheet (do quản trị cấp; chỉ lưu trên trình duyệt này). Để trống để xóa khóa.', '');
+      if (khoa === null) return;
+      this.boNho('khoa', khoa.trim() || null);
+      if (!khoa.trim()) {
+        this.setState({ sheetTrangThai: { loai: 'cho', text: 'Đã xóa khóa ghi trên máy này. Thay đổi mới sẽ chỉ lưu trên máy.' } });
+      } else if (this.coThayDoiChuaDongBo() && this.state.giaPha) {
+        this.dayLenSheet(this.state.giaPha, true);
+      } else {
+        this.setState({ sheetTrangThai: { loai: 'ok', text: 'Đã lưu khóa ghi. Từ giờ mọi thay đổi sẽ tự đồng bộ lên Google Sheet.' } });
+      }
+    }
+
+    // Nguồn dữ liệu khi tải: Google Sheet nếu có cấu hình (Sheet trống → gia-pha.json để đẩy lên lần đầu)
+    taiNguonDuLieu() {
+      const taiJson = () => fetch(this.DATA_URL, { cache: 'no-store' }).then(res => {
+        if (!res.ok) throw new Error('HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
+        return res.json();
+      });
+      if (!this.SHEET_URL) return taiJson();
+      return window.GiaPhaSheet.docTuSheet(this.SHEET_URL).then(kq => {
+        this.luuPhienBanSheet(kq.phienBan);
+        if (kq.rong) {
+          this.setState({ sheetTrangThai: { loai: 'cho', text: 'Google Sheet đang trống. Đang dùng "' + this.DATA_URL + '"; bấm "Lưu lên Google Sheet" để đẩy dữ liệu lên lần đầu.' } });
+          return taiJson();
+        }
+        if (kq.canhBao.length) console.warn('[Google Sheet] ' + kq.canhBao.join('\n'));
+        this.setState({
+          sheetTrangThai: {
+            loai: kq.canhBao.length ? 'loi' : 'ok',
+            text: 'Đã tải từ Google Sheet lúc ' + this.gioPhut() + ' (phiên bản ' + kq.phienBan + ')' +
+              (kq.canhBao.length ? '. ' + kq.canhBao.length + ' dòng bị bỏ qua: ' + kq.canhBao.slice(0, 3).join(' ') : '.')
+          }
+        });
+        this.luuBoNhoMay(kq.giaPha);
+        return kq.giaPha;
+      });
     }
 
     validateGiaPha(data) {
@@ -411,18 +550,15 @@ window.createGiaPhaComponent = function (DCLogic, React) {
 
     // Đọc dữ liệu trực tiếp từ file gia-pha.json
     fetchFamilyJson(showNotice) {
-      this.setState({ loadingFamily: true, loadError: null });
-      fetch(this.DATA_URL, { cache: 'no-store' })
-        .then(res => {
-          if (!res.ok) throw new Error('HTTP ' + res.status + (res.statusText ? ' ' + res.statusText : ''));
-          return res.json();
-        })
+      this.setState({ loadingFamily: !this.state.giaPha || !!showNotice, loadError: null });
+      const nguon = this.SHEET_URL ? 'Google Sheet' : '"' + this.DATA_URL + '"';
+      this.taiNguonDuLieu()
         .then(parsed => {
           const err = this.validateGiaPha(parsed);
           if (err) {
             this.setState({
               loadingFamily: false,
-              loadError: 'Dữ liệu trong "' + this.DATA_URL + '" không hợp lệ: ' + err
+              loadError: 'Dữ liệu trong ' + nguon + ' không hợp lệ: ' + err
             });
             return;
           }
@@ -443,88 +579,27 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             selKey: (route && route.ma) || (parsed.cuTo && parsed.cuTo.ma) || 'root',
             drawerOpen: false,
             importNotice: showNotice
-              ? { type: 'ok', text: 'Đã tải lại dữ liệu gốc từ "' + this.DATA_URL + '" (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên).' }
+              ? { type: 'ok', text: 'Đã tải lại dữ liệu từ ' + nguon + ' (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên).' }
               : null
           }, () => this.scheduleCenterRoot());
         })
         .catch(err => {
-          const isFileProto = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
-          const msg = isFileProto
-            ? 'Trình duyệt chặn tự động đọc file "' + this.DATA_URL + '" khi mở trực tiếp bằng file:// (chính sách bảo mật CORS). Bạn hãy bấm "Chọn file gia-pha.json" bên dưới (chỉ cần chọn 1 lần, trình duyệt sẽ tự lưu), hoặc mở trang qua local server (VD: VS Code Live Server hoặc python -m http.server).'
-            : 'Không tải được file "' + this.DATA_URL + '" (' + (err && err.message ? err.message : String(err)) + '). Hãy kiểm tra file gia-pha.json nằm cùng thư mục với index.html hoặc bấm "Chọn file gia-pha.json".';
-          this.setState({ loadingFamily: false, loadError: msg });
-        });
-    }
-
-    exportJson() {
-      if (!this.state.giaPha) {
-        this.setState({ importNotice: { type: 'err', text: 'Chưa có dữ liệu gia phả để xuất.' } });
-        return;
-      }
-      const jsonText = JSON.stringify(this.state.giaPha, null, 2);
-      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'gia-pha.json';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      this.setState({
-        importNotice: {
-          type: 'ok',
-          text: 'Đã tải xuống file gia-pha.json. Bạn có thể ghi đè file gia-pha.json trong thư mục hoặc chia sẻ để mọi người nhập lại bằng nút "Nhập JSON".'
-        }
-      });
-    }
-
-    onImportJson(e) {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = '';
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(String(reader.result || ''));
-          const err = this.validateGiaPha(parsed);
-          if (err) {
-            this.setState({ importNotice: { type: 'err', text: 'Không thể nhập file: ' + err } });
+          if (this.SHEET_URL) {
+            const loiSheet = 'Không tải được dữ liệu từ Google Sheet (' + (err && err.message ? err.message : String(err)) + ').';
+            if (this.state.giaPha) {
+              // Vẫn còn bản lưu trên máy → tiếp tục dùng, chỉ báo lỗi đồng bộ
+              this.setState({ loadingFamily: false, sheetTrangThai: { loai: 'loi', text: loiSheet + ' Đang hiển thị bản lưu trên máy này.' } });
+            } else {
+              this.setState({ loadingFamily: false, loadError: loiSheet + ' Kiểm tra link Web App trong cau-hinh.js và quyền truy cập "Bất kỳ ai".' });
+            }
             return;
           }
-          this.chuanHoaMa(parsed);
-          this.persistGiaPha(parsed);
-
-          const ds = this.flattenFamily(parsed.cuTo);
-          let maxGen = 0;
-          ds.forEach(x => { if (x.gen > maxGen) maxGen = x.gen; });
-
-          this.setState({
-            giaPha: parsed,
-            isCustomData: true,
-            loadingFamily: false,
-            loadError: null,
-            activeBranch: 'ALL',
-            collapsedMap: {},
-            memberModal: null,
-            selKey: (parsed.cuTo && parsed.cuTo.ma) || 'root',
-            drawerOpen: false,
-            importNotice: {
-              type: 'ok',
-              text: 'Đã nạp cây gia phả từ "' + file.name + '" (' + maxGen + ' đời · ' + ds.length + ' thẻ thành viên) và tự động lưu trên trình duyệt.'
-            }
-          });
-        } catch (parseErr) {
-          this.setState({
-            importNotice: { type: 'err', text: 'File JSON bị lỗi cú pháp (kiểm tra dấu phẩy hoặc ngoặc kép): ' + parseErr.message }
-          });
-        }
-      };
-      reader.onerror = () => {
-        this.setState({ importNotice: { type: 'err', text: 'Không đọc được file từ máy.' } });
-      };
-      reader.readAsText(file, 'utf-8');
+          const isFileProto = typeof window !== 'undefined' && window.location && window.location.protocol === 'file:';
+          const msg = isFileProto
+            ? 'Trình duyệt chặn tự động đọc file "' + this.DATA_URL + '" khi mở trực tiếp bằng file:// (chính sách bảo mật CORS). Hãy mở trang qua local server (VD: VS Code Live Server hoặc python -m http.server).'
+            : 'Không tải được file "' + this.DATA_URL + '" (' + (err && err.message ? err.message : String(err)) + '). Hãy kiểm tra file gia-pha.json nằm cùng thư mục với index.html.';
+          this.setState({ loadingFamily: false, loadError: msg });
+        });
     }
 
     resetFamilyData() {
@@ -855,7 +930,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         if (!targetInfo.isSpouse && targetInfo.parentNode && Array.isArray(targetInfo.parentNode.con)) {
           targetInfo.parentNode.con.sort((a, b) => (a.thuBac || 999) - (b.thuBac || 999));
         }
-        noticeMsg = 'Đã cập nhật thông tin "' + hoTen + '" và tự động lưu trên trình duyệt. Bấm "Xuất JSON" nếu muốn tải file sao lưu.';
+        noticeMsg = 'Đã cập nhật thông tin "' + hoTen + '" và tự động lưu trên trình duyệt.';
       } else if (modal.mode === 'addChild') {
         const newMa = '__moi__'; // mã tạm, chuanHoaMa() bên dưới sẽ gán mã đúng quy tắc
         const childObj = { ma: newMa };
@@ -2547,17 +2622,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         }, 'Chưa nạp được tệp dữ liệu gia-pha.json'),
         h('p', {
           style: { margin: '10px 0 0', fontSize: 13.5, lineHeight: 1.65, color: '#2B2D42' }
-        }, errorMsg || 'Vui lòng chọn file gia-pha.json từ máy để hiển thị sơ đồ cây gia phả.'),
+        }, errorMsg || 'Chưa có dữ liệu gia phả để hiển thị.'),
         h('div', { style: { display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap', marginTop: 18 } },
-          h('button', {
-            type: 'button',
-            onClick: () => { if (this.fileInputRef.current) this.fileInputRef.current.click(); },
-            style: {
-              minHeight: 46, padding: '0 20px', borderRadius: 10,
-              border: '2px solid #D4AF37', background: '#8B0000', color: '#FFFFFF',
-              fontSize: 14, fontWeight: 700, cursor: 'pointer', fontFamily: "'Be Vietnam Pro', sans-serif"
-            }
-          }, 'Chọn file gia-pha.json'),
           h('button', {
             type: 'button',
             onClick: () => this.fetchFamilyJson(false),
@@ -3080,10 +3146,17 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         openAddSpouseSelected: () => this.openMemberModal('addSpouse', sel.k),
         memberModal: s.memberModal ? this.renderMemberModal() : null,
         isCustomData: s.isCustomData,
-        fileInputRef: this.fileInputRef,
-        exportJson: () => this.exportJson(),
-        triggerImportJson: () => { if (this.fileInputRef.current) this.fileInputRef.current.click(); },
-        onImportJson: e => this.onImportJson(e),
+        hasSheet: !!this.SHEET_URL,
+        hasSheetStatus: !!(this.SHEET_URL && s.sheetTrangThai),
+        sheetStatusText: s.sheetTrangThai ? s.sheetTrangThai.text : '',
+        sheetStatusColor: s.sheetTrangThai ? ({ ok: '#2E5E1E', dang: '#8A6D1F', cho: '#8A6D1F', loi: '#8B0000', xungDot: '#8B0000' })[s.sheetTrangThai.loai] : '#6C757D',
+        sheetStatusBg: s.sheetTrangThai ? ({ ok: '#EAF3E3', dang: '#FDF6E3', cho: '#FDF6E3', loi: '#FDECEC', xungDot: '#FDECEC' })[s.sheetTrangThai.loai] : '#F5F1E8',
+        coXungDotSheet: !!(s.sheetTrangThai && s.sheetTrangThai.loai === 'xungDot' && this._phienBanXungDot !== null),
+        nhapKhoaGhiLabel: this.SHEET_URL && this.docKhoaGhi() ? 'Đổi khóa ghi' : 'Nhập khóa ghi',
+        luuLenSheet: () => this.luuLenSheetNgay(),
+        taiLaiTuSheet: () => this.taiLaiTuSheet(),
+        ghiDeLenSheet: () => this.ghiDeLenSheet(),
+        nhapKhoaGhi: () => this.nhapKhoaGhi(),
         resetFamilyData: () => this.resetFamilyData(),
         hasNotice: !!notice,
         noticeText: notice ? notice.text : '',
