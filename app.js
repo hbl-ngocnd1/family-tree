@@ -341,11 +341,15 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         const saved = window.localStorage && window.localStorage.getItem(this.STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (!this.validateGiaPha(parsed)) return { data: parsed, isCustom: true };
+          if (!this.validateGiaPha(parsed)) {
+            this.chuanHoaMa(parsed);
+            return { data: parsed, isCustom: true };
+          }
         }
       } catch (e) {}
 
       if (window.GIA_PHA_DATA && !this.validateGiaPha(window.GIA_PHA_DATA)) {
+        this.chuanHoaMa(window.GIA_PHA_DATA);
         return { data: window.GIA_PHA_DATA, isCustom: false };
       }
       return { data: null, isCustom: false };
@@ -368,6 +372,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             });
             return;
           }
+          this.chuanHoaMa(parsed);
           const ds = this.flattenFamily(parsed.cuTo);
           let maxGen = 0;
           ds.forEach(x => { if (x.gen > maxGen) maxGen = x.gen; });
@@ -433,6 +438,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             this.setState({ importNotice: { type: 'err', text: 'Không thể nhập file: ' + err } });
             return;
           }
+          this.chuanHoaMa(parsed);
           this.persistGiaPha(parsed);
 
           const ds = this.flattenFamily(parsed.cuTo);
@@ -515,47 +521,21 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       return found;
     }
 
-    collectAllIds(cuTo) {
-      const ids = new Set();
-      const walk = (nguoi, path) => {
-        ids.add(nguoi.ma || path);
-        this.layDanhSachVoChong(nguoi).forEach((vc, i) => ids.add(vc.ma || (path + '_vc_' + i)));
-        (nguoi.con || []).forEach((c, i) => walk(c, path + '_' + i));
-      };
-      walk(cuTo, 'root');
-      return ids;
+    // ===== MÃ THÀNH VIÊN: quy tắc duy nhất nằm ở ma-thanh-vien.js (window.GiaPhaMa) =====
+    // Đánh lại mã cả cây theo vị trí; trả về bảng { maCu: maMoi } để cập nhật khóa trong state.
+    chuanHoaMa(giaPha) {
+      return giaPha && giaPha.cuTo ? window.GiaPhaMa.chuanHoaMa(giaPha.cuTo) : {};
     }
 
-    generateChildId(cuTo, targetGen) {
-      const ids = this.collectAllIds(cuTo);
-      const prefix = 'D' + String(targetGen).padStart(2, '0') + '-';
-      let maxNum = 0;
-      ids.forEach(id => {
-        if (typeof id === 'string' && id.indexOf(prefix) === 0) {
-          const m = id.slice(prefix.length).match(/^(\d+)$/);
-          if (m) {
-            const num = parseInt(m[1], 10);
-            if (num > maxNum) maxNum = num;
-          }
-        }
-      });
-      let candidate = prefix + String(maxNum + 1).padStart(3, '0');
-      while (ids.has(candidate)) {
-        maxNum++;
-        candidate = prefix + String(maxNum + 1).padStart(3, '0');
-      }
-      return candidate;
+    // Đổi các khóa theo mã (selKey, collapsedMap, activeBranch…) sang mã mới sau khi chuẩn hóa.
+    doiKhoaTheoMa(bangDoi, key) {
+      return (key && bangDoi[key]) || key;
     }
 
-    generateSpouseId(cuTo, parentMa) {
-      const ids = this.collectAllIds(cuTo);
-      let idx = 1;
-      let candidate = parentMa + '-V' + idx;
-      while (ids.has(candidate)) {
-        idx++;
-        candidate = parentMa + '-V' + idx;
-      }
-      return candidate;
+    doiMapTheoMa(bangDoi, map) {
+      const kq = {};
+      Object.keys(map || {}).forEach(k => { kq[this.doiKhoaTheoMa(bangDoi, k)] = map[k]; });
+      return kq;
     }
 
     parseBirthInput(val) {
@@ -822,7 +802,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         }
         noticeMsg = 'Đã cập nhật thông tin "' + hoTen + '" và tự động lưu trên trình duyệt. Bấm "Xuất JSON" nếu muốn tải file sao lưu.';
       } else if (modal.mode === 'addChild') {
-        const newMa = this.generateChildId(cloned.cuTo, targetInfo.doi + 1);
+        const newMa = '__moi__'; // mã tạm, chuanHoaMa() bên dưới sẽ gán mã đúng quy tắc
         const childObj = { ma: newMa };
         applyFields(childObj, false);
         if (!Array.isArray(targetInfo.node.con)) targetInfo.node.con = [];
@@ -830,24 +810,30 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         targetInfo.node.con.sort((a, b) => (a.thuBac || 999) - (b.thuBac || 999));
         delete nextCollapsed[modal.targetMa];
         newSelKey = newMa;
-        noticeMsg = 'Đã thêm con "' + hoTen + '" (' + newMa + ') dưới nhánh ' + targetInfo.node.hoTen + ' và tự động lưu.';
+        noticeMsg = 'Đã thêm con "' + hoTen + '" ({ma}) dưới nhánh ' + targetInfo.node.hoTen + ' và tự động lưu.';
       } else if (modal.mode === 'addSpouse') {
-        const newMa = this.generateSpouseId(cloned.cuTo, targetInfo.node.ma || modal.targetMa);
+        const newMa = '__moi__'; // mã tạm, chuanHoaMa() bên dưới sẽ gán mã đúng quy tắc
         const spouseObj = { ma: newMa };
         applyFields(spouseObj, true);
         const curSpouses = this.layDanhSachVoChong(targetInfo.node);
         curSpouses.push(spouseObj);
         targetInfo.node.voChong = curSpouses.length === 1 ? curSpouses[0] : curSpouses;
         newSelKey = newMa;
-        noticeMsg = 'Đã thêm vợ/chồng "' + hoTen + '" cho ' + targetInfo.node.hoTen + ' và tự động lưu.';
+        noticeMsg = 'Đã thêm vợ/chồng "' + hoTen + '" ({ma}) cho ' + targetInfo.node.hoTen + ' và tự động lưu.';
       }
+
+      // Thêm / đổi thứ bậc làm đổi vị trí trong cây → đánh lại mã và đổi theo các khóa trong state
+      const bangDoi = this.chuanHoaMa(cloned);
+      newSelKey = this.doiKhoaTheoMa(bangDoi, newSelKey);
+      noticeMsg = noticeMsg.replace('{ma}', newSelKey);
 
       this.persistGiaPha(cloned);
       this.setState({
         giaPha: cloned,
         isCustomData: true,
         selKey: newSelKey,
-        collapsedMap: nextCollapsed,
+        collapsedMap: this.doiMapTheoMa(bangDoi, nextCollapsed),
+        activeBranch: this.doiKhoaTheoMa(bangDoi, this.state.activeBranch),
         memberModal: null,
         importNotice: { type: 'ok', text: noticeMsg }
       });
@@ -874,13 +860,18 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         if (targetInfo.parentNode.con.length === 0) delete targetInfo.parentNode.con;
       }
 
+      // Xóa làm dồn vị trí anh em phía sau → đánh lại mã và đổi theo các khóa trong state
+      const bangDoi = this.chuanHoaMa(cloned);
+      const activeBranch = this.state.activeBranch === modal.targetMa ? 'ALL' : this.state.activeBranch;
+
       this.persistGiaPha(cloned);
       this.setState({
         giaPha: cloned,
         isCustomData: true,
-        selKey: parentMa,
+        selKey: this.doiKhoaTheoMa(bangDoi, parentMa),
         drawerOpen: false,
-        activeBranch: this.state.activeBranch === modal.targetMa ? 'ALL' : this.state.activeBranch,
+        collapsedMap: this.doiMapTheoMa(bangDoi, this.state.collapsedMap),
+        activeBranch: this.doiKhoaTheoMa(bangDoi, activeBranch),
         memberModal: null,
         importNotice: {
           type: 'ok',
