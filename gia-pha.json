@@ -1369,7 +1369,14 @@
                         "thuBac": 1,
                         "vaiVe": "Con trưởng (Nam) của Nguyễn Văn Minh",
                         "namSinh": "1988?",
-                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh"
+                        "ghiChu": "Đã nối đúng cha Nguyễn Văn Minh; đối chiếu năm sinh",
+                        "voChong":{
+                          "ma": "D06-024-V1",
+                          "hoTen": "Phạm Thị Lê",
+                          "gioiTinh": "Nữ",
+                          "vaiVe": "Vợ của Nguyễn Văn Chung",
+                          "namSinh": "1994"                          
+                        }
                       },
                       {
                         "ma": "D06-025",
