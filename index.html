@@ -627,7 +627,7 @@
   <!-- ===== Sticky Nav tabs ===== -->
   <nav class="gp-nav gp-scroll-x">
     <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="5">
-      <button onclick="{{ t.go }}" style="{{ t.style }}">{{ t.label }}</button>
+      <a href="{{ t.href }}" style="{{ t.style }}">{{ t.label }}</a>
     </sc-for>
   </nav>
 

@@ -26,3 +26,15 @@ Mã theo **đường dẫn phả hệ**. Nguồn quy tắc duy nhất: `ma-thanh
 
 ## Chạy thử
 `python3 -m http.server` trong thư mục dự án, rồi mở `http://localhost:8000/`. Khi mở bằng `file://`, trình duyệt chặn `fetch` gia-pha.json.
+
+## Link các tab
+- Danh sách tab nằm ở hằng `TABS` đầu `app.js`: `id`, `label`, `duongDan`. Thêm tab mới thì chỉ thêm vào đây.
+- Địa chỉ: `index.html#/<duongDan>`. Riêng tab Hồ sơ: `#/ho-so/<mã thành viên>`, ví dụ `#/ho-so/1.2.1`.
+- `state.screen` là gốc. Đổi tab trong code thì chỉ cần `setState({ screen })`, địa chỉ tự cập nhật qua `capNhatDuongDan`. Mở link hoặc bấm Back thì `apDungDuongDan` chuyển tab theo địa chỉ.
+
+## Cỡ chữ & ô trong phả đồ SVG
+- Một quy tắc duy nhất trong `getTraditionalGenCfg`:
+  - Cỡ chữ tên Đời 1 = 28, Đời 2 = 21, Đời 3 = 15. Từ Đời 3 trở xuống, mỗi đời bằng đời trên × `SVG_TI_LE_DOI` (0.9).
+  - Chữ vợ/chồng và chữ năm sinh–mất là tỷ lệ cố định của cỡ chữ tên.
+  - Ô dọc rộng vừa dòng tên và dòng năm, cao vừa tên dài nhất của đời đó, và không cao hơn ô đời trên.
+- Muốn chỉnh to/nhỏ thì sửa các hằng số trong hàm này, không sửa rải rác trong `buildTraditionalSvg`.
