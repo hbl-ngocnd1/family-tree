@@ -2527,18 +2527,36 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         onToggle: () => this.toggleCollapse(ma)
       });
 
-      const coupleItems = [mainCard];
+      // Thẻ người trong họ luôn nằm CHÍNH GIỮA cụm vợ/chồng (lưới 1fr | auto | 1fr) để mọi đường nối
+      // (từ cha mẹ xuống và xuống các con) đều đi vào đúng thẻ đó. Vợ/chồng thứ 1, 3… bên phải; thứ 2, 4… bên trái.
+      const leftSpouses = [];
+      const rightSpouses = [];
       dsVoChong.forEach((vc, idx) => {
         const maVc = vc.ma || (path + '_vc_' + idx);
-        coupleItems.push(
-          h('div', { key: 'link_' + maVc, style: { width: linkWidth, height: 2, background: '#C9B896', alignSelf: 'center' } }),
-          this.renderMemberCard(ms[maVc], { isVertical, hasChildren: false })
-        );
+        const link = h('div', { key: 'link_' + maVc, style: { width: linkWidth, height: 2, background: '#C9B896', alignSelf: 'center', flexShrink: 0 } });
+        const card = this.renderMemberCard(ms[maVc], { isVertical, hasChildren: false });
+        if (idx % 2 === 0) rightSpouses.push(link, card);
+        else leftSpouses.unshift(card, link);
       });
 
+      const spouseCell = (items, side) => h('div', {
+        key: 'spouses_' + side,
+        style: {
+          display: 'flex',
+          justifyContent: side === 'left' ? 'flex-end' : 'flex-start',
+          alignItems: isVertical ? 'stretch' : 'center'
+        }
+      }, items);
+
       const coupleRow = dsVoChong.length > 0
-        ? h('div', { style: { display: 'flex', alignItems: isVertical ? 'stretch' : 'center' } }, coupleItems)
-        : coupleItems[0];
+        ? h('div', {
+            style: {
+              display: 'grid',
+              gridTemplateColumns: '1fr auto 1fr',
+              alignItems: isVertical ? 'stretch' : 'center'
+            }
+          }, spouseCell(leftSpouses, 'left'), mainCard, spouseCell(rightSpouses, 'right'))
+        : mainCard;
 
       if (!hasChildren || isCollapsed) return coupleRow;
 
