@@ -271,10 +271,13 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     // Đọc địa chỉ "#/ho-so/1.2.3" → { screen: 'profile', ma: '1.2.3' }; null nếu không khớp tab nào.
     docDuongDan() {
       if (typeof window === 'undefined' || !window.location) return null;
+      // Link có ký tự % sai định dạng → bỏ qua thay vì làm sập trang
+      const giaiMa = x => { try { return decodeURIComponent(x || ''); } catch (e) { return ''; } };
       const parts = (window.location.hash || '').replace(/^#\/?/, '').split('/');
-      const tab = TABS.find(t => t.duongDan === decodeURIComponent(parts[0] || ''));
+      const tab = TABS.find(t => t.duongDan === giaiMa(parts[0]));
       if (!tab) return null;
-      return { screen: tab.id, ma: tab.id === 'profile' && parts[1] ? decodeURIComponent(parts[1]) : null };
+      const ma = tab.id === 'profile' ? giaiMa(parts[1]) : '';
+      return { screen: tab.id, ma: window.GiaPhaMa && window.GiaPhaMa.laMaHopLe(ma) ? ma : null };
     }
 
     taoDuongDan(screen, ma) {

@@ -47,11 +47,18 @@
     return kq;
   }
 
+  // Tên cột lấy từ Sheet: chặn các khóa đặc biệt để không ghi được vào Object.prototype (prototype pollution)
+  const KHOA_CAM_LIST = ['__proto__', 'constructor', 'prototype'];
+  function cotHopLe(duongDan) {
+    return duongDan.split('.').every(p => p !== '' && KHOA_CAM_LIST.indexOf(p) < 0);
+  }
+
   function datGiaTri(obj, duongDan, chuoi) {
+    if (!cotHopLe(duongDan)) return;
     const parts = duongDan.split('.');
     let cur = obj;
     for (let i = 0; i < parts.length - 1; i++) {
-      if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
+      if (!Object.prototype.hasOwnProperty.call(cur, parts[i]) || !cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
       cur = cur[parts[i]];
     }
     let v = chuoi;
@@ -129,7 +136,7 @@
 
     const giaPha = {};
     Object.keys(bang.thongTin || {}).forEach(k => {
-      if (!THONG_TIN_HE_THONG[k] && bang.thongTin[k] !== '') giaPha[k] = bang.thongTin[k];
+      if (!THONG_TIN_HE_THONG[k] && cotHopLe(k) && k !== 'cuTo' && bang.thongTin[k] !== '') giaPha[k] = bang.thongTin[k];
     });
     giaPha.cuTo = nguoi['1'];
     return { giaPha, canhBao };
