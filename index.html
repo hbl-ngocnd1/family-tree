@@ -12,7 +12,37 @@
 <x-dc>
 <helmet>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <style>/* vietnamese */
+  <style>/* tex-gyre-termes (Times New Roman metric-compatible full-Vietnamese fallback) */
+@font-face {
+  font-family: 'TeX Gyre Termes';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/tex-gyre-termes-regular.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'TeX Gyre Termes';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("fonts/tex-gyre-termes-bold.woff2") format('woff2');
+}
+@font-face {
+  font-family: 'TeX Gyre Termes';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/tex-gyre-termes-italic.woff2") format('woff2');
+}
+/* noto-serif-condensed-black (Cuon thu) */
+@font-face {
+  font-family: 'Noto Serif Condensed';
+  font-style: normal;
+  font-weight: 900;
+  font-display: swap;
+  src: url("fonts/noto-serif-condensed-black.woff2") format('woff2');
+}
+/* vietnamese */
 @font-face {
   font-family: 'Be Vietnam Pro';
   font-style: normal;
@@ -600,6 +630,9 @@
     </sc-for>
   </nav>
 
+  <!-- Input file ẩn dùng chung cho Nhập JSON & màn hình chọn file -->
+  <input ref="{{ fileInputRef }}" type="file" accept=".json,application/json" onchange="{{ onImportJson }}" style="display: none">
+
   <!-- ============ MÀN 1: CÂY GIA PHẢ ============ -->
   <sc-if value="{{ isTree }}" hint-placeholder-val="{{ true }}">
     <section class="gp-section" data-screen-label="Cây gia phả">
@@ -626,9 +659,6 @@
         </div>
       </div>
 
-      <!-- Input file ẩn dùng chung cho Nhập JSON & màn hình chọn file -->
-      <input ref="{{ fileInputRef }}" type="file" accept=".json,application/json" onchange="{{ onImportJson }}" style="display: none">
-
       <!-- Lọc nhánh Đời 2 (1 hàng cuộn ngang gọn trên điện thoại) -->
       <sc-if value="{{ hasBranchButtons }}" hint-placeholder-val="{{ true }}">
         <div class="gp-scroll-x" style="display: flex; gap: 7px; flex-wrap: nowrap; margin-top: 12px; padding-bottom: 2px; align-items: center">
@@ -653,6 +683,7 @@
           <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
             <span style="font-size: 12px; font-weight: 700; color: #6C757D">Dữ liệu:</span>
             <button onclick="{{ exportPdf }}" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #D4AF37; background: #FDF6E3; color: #8A6D1F; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #D4AF37; color: #FFFFFF">In / Xuất PDF</button>
+            <button onclick="{{ goSvgTab }}" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #8B0000; background: #FFF8EC; color: #8B0000; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #8B0000; color: #FFFFFF">Phả đồ SVG in ấn</button>
             <button onclick="{{ exportJson }}" style="min-height: 38px; border-radius: 10px; border: 1.5px solid #E5DED2; background: #FFFFFF; color: #2B2D42; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="border-color: #8B0000; color: #8B0000">Xuất JSON</button>
             <sc-if value="{{ canEditTree }}" hint-placeholder-val="{{ true }}">
               <button onclick="{{ triggerImportJson }}" style="min-height: 38px; border-radius: 10px; border: none; background: #8B0000; color: #FFFFFF; font-size: 12.5px; font-weight: 600; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Nhập JSON</button>
@@ -781,6 +812,77 @@
         </sc-if>
       </aside>
     </sc-if>
+  </sc-if>
+
+  <!-- ============ MÀN 1B: PHẢ ĐỒ SVG CỔ TRUYỀN (XEM & XUẤT IN ẤN) ============ -->
+  <sc-if value="{{ isSvg }}" hint-placeholder-val="{{ false }}">
+    <section class="gp-section" data-screen-label="Phả đồ SVG">
+      <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+        <div>
+          <h1 class="gp-h1">Phả đồ Cổ truyền (SVG In ấn)</h1>
+          <p style="margin: 4px 0 0; color: #6C757D; font-size: 13px">{{ svgMetaLabel }}</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <button onclick="{{ downloadTraditionalSvg }}" style="min-height: 44px; border-radius: 10px; border: 2px solid #D4AF37; background: #8B0000; color: #FFFFFF; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">⬇ Tải file SVG (.svg)</button>
+          <button onclick="{{ printTraditionalSvg }}" style="min-height: 44px; border-radius: 10px; border: 1.5px solid #D4AF37; background: #FDF6E3; color: #8A6D1F; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 16px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #D4AF37; color: #FFFFFF">In trực tiếp</button>
+        </div>
+      </div>
+
+      <!-- Thanh tùy chọn định dạng khổ in & chi tiết trang trí -->
+      <div class="gp-tools-panel" style="margin-top: 12px">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+          <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: #6C757D">
+            <span>Khổ in chuẩn:</span>
+            <select value="{{ svgPrintWidthMm }}" onchange="{{ onSvgPrintSizeChange }}" style="min-height: 36px; border-radius: 8px; border: 1.5px solid #E5DED2; padding: 0 10px; font-size: 12.5px; font-weight: 600; color: #2B2D42; background: #FFFFFF; font-family: 'Be Vietnam Pro', sans-serif">
+              <option value="1189">A0 ngang (119 × 84 cm — mặc định)</option>
+              <option value="1600">160 × 113 cm (khổ lớn treo nhà thờ)</option>
+              <option value="2000">200 × 141 cm (cỡ đại)</option>
+              <option value="841">A1 ngang (84 × 59 cm)</option>
+            </select>
+          </label>
+          <button onclick="{{ toggleSvgOrnaments }}" style="{{ svgOrnamentsStyle }}">{{ svgOrnamentsLabel }}</button>
+          <button onclick="{{ toggleSvgCouplets }}" style="{{ svgCoupletsStyle }}">{{ svgCoupletsLabel }}</button>
+        </div>
+      </div>
+
+      <!-- Thông báo tải xuống -->
+      <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
+        <div style="margin-top: 12px; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: {{ noticeBg }}; border: 1px solid {{ noticeBorder }}; color: {{ noticeColor }}">
+          <span>{{ noticeText }}</span>
+          <button onclick="{{ dismissNotice }}" style="border: none; background: none; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; padding: 2px 6px; flex-shrink: 0">✕</button>
+        </div>
+      </sc-if>
+
+      <!-- Khung xem trực tiếp Phả đồ SVG (kéo chuột / chụm 2 ngón phóng to sắc nét vô hạn) -->
+      <div class="{{ svgShellClass }}">
+        <sc-if value="{{ svgFullscreen }}" hint-placeholder-val="{{ false }}">
+          <div style="background: #8B0000; color: #FFFFFF; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #D4AF37">
+            <span style="font-family: 'Playfair Display', serif; font-weight: 700; font-size: 15px">Phả đồ SVG Cổ truyền · {{ svgZoomLabel }}</span>
+            <div style="display: flex; gap: 8px; align-items: center">
+              <button onclick="{{ downloadTraditionalSvg }}" style="min-height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #D4AF37; background: #D4AF37; color: #4A3604; font-size: 12.5px; font-weight: 700; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif">⬇ Tải SVG</button>
+              <button onclick="{{ toggleSvgFullscreen }}" style="min-height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid #D4AF37; background: rgba(255,255,255,0.14); color: #FFFFFF; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif">✕ Thoát</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <div ref="{{ svgRef }}" class="gp-tree-scroll" onmousedown="{{ onSvgMouseDown }}" style="background: #D8CCA8; padding: 12px 12px 68px">
+          {{ svgCanvasEl }}
+        </div>
+
+        <div class="gp-floating-controls">
+          <button class="gp-fab-btn" onclick="{{ svgZoomOut }}" title="Thu nhỏ" style="font-size: 18px">−</button>
+          <span style="font-size: 12px; font-weight: 700; color: #8B0000; min-width: 44px; text-align: center">{{ svgZoomLabel }}</span>
+          <button class="gp-fab-btn" onclick="{{ svgZoomIn }}" title="Phóng to đọc chi tiết" style="font-size: 18px">+</button>
+          <span style="width: 1px; height: 20px; background: #E5DED2"></span>
+          <button class="gp-fab-btn" onclick="{{ svgZoomReset }}" title="Thu vừa khung hình">Vừa khung</button>
+          <button class="gp-fab-btn" onclick="{{ toggleSvgFullscreen }}" title="Toàn màn hình">{{ svgFullscreenLabel }}</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 8px; font-size: 12px; color: #6C757D; text-align: center; line-height: 1.6">
+        Bấm <strong>+</strong> hoặc chụm 2 ngón tay để phóng to đọc rõ từng tên — Tỷ lệ chuẩn A0 ngang (119 × 84 cm) nhờ đóng gói nhánh tối ưu, giãn cách các đời hài hòa, khung thoáng có padding, độ rộng &amp; cỡ chữ giảm dần, phông Times New Roman (V13). Tệp tải về mở trực tiếp trên Adobe Illustrator, CorelDRAW hoặc Inkscape để gửi nhà in.
+      </div>
+    </section>
   </sc-if>
 
   <!-- ============ MÀN 2: HỒ SƠ CHI TIẾT ============ -->
