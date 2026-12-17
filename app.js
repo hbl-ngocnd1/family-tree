@@ -1,6 +1,6 @@
 // =============================================================================
 // DỮ LIỆU CÂY GIA PHẢ MẶC ĐỊNH — DÒNG HỌ NGUYỄN (CHI I - NHÁNH II)
-// Được xây dựng tự động từ file CSV phả đồ gốc (7 đời · 198 thành viên trực hệ · 56 vợ/chồng)
+// Được xây dựng từ file CSV phả đồ gốc (7 đời · 198 thành viên trực hệ · 56 vợ/chồng)
 // - Các đời sau tự động tăng +1 theo cấp lồng nhau trong mảng `con`
 // - Thành viên mới tự kế thừa `chi` từ đời cha nếu không ghi đè
 // - Trường `ma` có thể bỏ trống khi thêm người mới, hệ thống tự sinh mã
@@ -2488,7 +2488,9 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         fontBoost: false,
         q: '',
         activeBranch: 'ALL',
-        treeZoom: 0.85,
+        verticalFromGen3: true,
+        collapsedMap: {},
+        treeZoom: 1,
         giaPha: loaded.data,
         isCustomData: loaded.isCustom,
         importNotice: null,
@@ -2645,6 +2647,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             giaPha: parsed,
             isCustomData: true,
             activeBranch: 'ALL',
+            collapsedMap: {},
             selKey: (parsed.cuTo && parsed.cuTo.ma) || 'root',
             drawerOpen: false,
             importNotice: {
@@ -2673,6 +2676,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         giaPha: def,
         isCustomData: false,
         activeBranch: 'ALL',
+        collapsedMap: {},
         selKey: (def.cuTo && def.cuTo.ma) || 'root',
         drawerOpen: false,
         importNotice: { type: 'ok', text: 'Đã khôi phục dữ liệu gia phả mặc định.' }
@@ -2682,6 +2686,41 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     layDanhSachVoChong(nguoi) {
       if (!nguoi.voChong) return [];
       return Array.isArray(nguoi.voChong) ? nguoi.voChong : [nguoi.voChong];
+    }
+
+    // Tính trước bản đồ cha-con, số hậu duệ từng nhánh và nhánh Đời 2 tương ứng
+    buildTreeMeta(cuTo) {
+      const descCounts = {};
+      const parentMap = {};
+      const branchMap = {};
+      const genMap = {};
+
+      const walk = (nguoi, doi, path, parentId, branchId) => {
+        const ma = nguoi.ma || path;
+        const curBranch = doi === 2 ? ma : branchId;
+        parentMap[ma] = parentId;
+        branchMap[ma] = curBranch;
+        genMap[ma] = doi;
+
+        this.layDanhSachVoChong(nguoi).forEach((vc, idx) => {
+          const maVc = vc.ma || (path + '_vc_' + idx);
+          parentMap[maVc] = ma;
+          branchMap[maVc] = curBranch;
+          genMap[maVc] = doi;
+        });
+
+        const dsCon = nguoi.con || [];
+        let totalDesc = 0;
+        dsCon.forEach((con, idx) => {
+          totalDesc += 1 + walk(con, doi + 1, path + '_' + idx, ma, curBranch);
+        });
+
+        descCounts[ma] = { direct: dsCon.length, total: totalDesc };
+        return totalDesc;
+      };
+
+      walk(cuTo, 1, 'root', null, 'ALL');
+      return { descCounts, parentMap, branchMap, genMap };
     }
 
     flattenFamily(cuTo) {
@@ -2768,12 +2807,14 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       return Object.assign({}, r, {
         deceased,
         hit,
+        lifeSub,
         initials: this.getInitials(r.name),
         borderColor: hit ? '#D4AF37' : (deceased ? '#6C757D' : (r.isSpouse ? '#C9B896' : '#7BA05B')),
         avatarBg: deceased ? '#6C757D' : (r.isSpouse ? '#9A6B2F' : '#8B0000'),
         avatarFilter: deceased ? 'grayscale(1)' : 'none',
         candle: !!(showCandles && r.candle),
         sub: 'Đời ' + r.gen + ' · ' + lifeSub,
+        verticalSub: 'Đ' + r.gen + (lifeSub && lifeSub !== 'Chưa rõ SN' ? ' · ' + lifeSub : ''),
         genChi: 'Đời thứ ' + r.gen + (r.chi ? ' · ' + r.chi : ''),
         statusLabel,
         statusBg: deceased ? '#EDEDED' : '#EAF3E3',
@@ -2782,8 +2823,190 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       });
     }
 
-    renderMemberCard(m) {
+    toggleCollapse(ma) {
+      this.setState(st => {
+        const next = Object.assign({}, st.collapsedMap);
+        if (next[ma]) delete next[ma];
+        else next[ma] = true;
+        return { collapsedMap: next };
+      });
+    }
+
+    collapseFromGen(minGen) {
+      const meta = this.buildTreeMeta(this.state.giaPha.cuTo);
+      const next = {};
+      Object.keys(meta.descCounts).forEach(ma => {
+        if (meta.genMap[ma] >= minGen && meta.descCounts[ma].direct > 0) {
+          next[ma] = true;
+        }
+      });
+      this.setState({ collapsedMap: next });
+    }
+
+    expandAll() {
+      this.setState({ collapsedMap: {} });
+    }
+
+    openFromSearch(ma, meta) {
+      this.setState(st => {
+        const nextCollapsed = Object.assign({}, st.collapsedMap);
+        let cur = meta.parentMap[ma];
+        while (cur) {
+          delete nextCollapsed[cur];
+          cur = meta.parentMap[cur];
+        }
+        const targetBranch = meta.branchMap[ma];
+        const nextBranch = (st.activeBranch !== 'ALL' && targetBranch && targetBranch !== 'ALL' && st.activeBranch !== targetBranch)
+          ? targetBranch
+          : st.activeBranch;
+        return {
+          collapsedMap: nextCollapsed,
+          activeBranch: nextBranch,
+          selKey: ma,
+          drawerOpen: true
+        };
+      });
+    }
+
+    renderToggleBtn(opts) {
       const h = React.createElement;
+      if (!opts || !opts.hasChildren) return null;
+      const collapsed = !!opts.isCollapsed;
+      const tip = collapsed
+        ? 'Mở rộng nhánh con (' + opts.directCount + ' con, ' + opts.descCount + ' hậu duệ)'
+        : 'Thu gọn nhánh con (' + opts.descCount + ' hậu duệ)';
+      return h('button', {
+        type: 'button',
+        className: 'gp-toggle-btn',
+        title: tip,
+        onClick: e => { e.stopPropagation(); opts.onToggle(); },
+        style: {
+          position: 'absolute',
+          bottom: -12,
+          left: '50%',
+          transform: 'translateX(-50%)',
+          zIndex: 4,
+          height: 22,
+          minWidth: collapsed ? 32 : 22,
+          padding: collapsed ? '0 7px' : '0 5px',
+          borderRadius: 999,
+          border: collapsed ? '1.5px solid #D4AF37' : '1.5px solid #C9B896',
+          background: collapsed ? '#8B0000' : '#FFFFFF',
+          color: collapsed ? '#FFFFFF' : '#8B0000',
+          fontSize: 11,
+          fontWeight: 700,
+          lineHeight: 1,
+          cursor: 'pointer',
+          display: 'inline-flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: collapsed ? '0 2px 6px rgba(139,0,0,0.3)' : '0 1px 3px rgba(43,45,66,0.14)',
+          fontFamily: "'Be Vietnam Pro', sans-serif"
+        }
+      }, collapsed ? '+' + opts.descCount : '−');
+    }
+
+    renderCandleBadge(m, isVertical) {
+      const h = React.createElement;
+      if (!m.candle) return null;
+      return h('div', {
+        title: 'Hôm nay là ngày giỗ (theo lịch Âm)',
+        style: {
+          position: 'absolute',
+          top: isVertical ? -9 : -11,
+          right: isVertical ? -7 : -9,
+          width: isVertical ? 22 : 26,
+          height: isVertical ? 22 : 26,
+          background: '#FFF8E7',
+          border: '1px solid #D4AF37',
+          borderRadius: '50%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          boxShadow: '0 1px 5px rgba(212,175,55,0.55)',
+          zIndex: 3
+        }
+      },
+        h('svg', { width: isVertical ? 10 : 12, height: isVertical ? 13 : 15, viewBox: '0 0 12 15' },
+          h('path', {
+            d: 'M6 0 C7.5 2.2 9 3.6 9 5.6 A3 3 0 0 1 3 5.6 C3 3.6 4.5 2.2 6 0 Z',
+            fill: '#D4AF37',
+            style: { animation: 'flicker 1.4s ease-in-out infinite', transformOrigin: '6px 8px' }
+          }),
+          h('rect', { x: 5, y: 9.5, width: 2, height: 5, rx: 1, fill: '#8B0000' })
+        )
+      );
+    }
+
+    renderMemberCard(m, opts) {
+      const h = React.createElement;
+      const isVertical = !!(opts && opts.isVertical);
+      const hasChildren = !!(opts && opts.hasChildren);
+
+      // ===== THẺ CHỮ DỌC (TỪ ĐỜI 3 TRỞ ĐI) =====
+      if (isVertical) {
+        return h('div', {
+          key: m.k,
+          className: 'gp-member-card',
+          onClick: () => this.openMember(m.k),
+          style: {
+            cursor: 'pointer',
+            width: 'auto',
+            minWidth: 46,
+            minHeight: 156,
+            boxSizing: 'border-box',
+            background: m.hit ? '#FFFDF5' : '#FFFFFF',
+            border: (m.hit ? '2.5px' : '2px') + ' solid ' + m.borderColor,
+            borderRadius: 10,
+            padding: hasChildren ? '8px 6px 20px' : '8px 6px 10px',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            gap: 6,
+            boxShadow: m.hit ? '0 0 0 3px rgba(212,175,55,0.28)' : '0 2px 6px rgba(43,45,66,0.08)',
+            position: 'relative',
+            fontFamily: "'Be Vietnam Pro', sans-serif"
+          }
+        },
+          h('div', {
+            style: {
+              width: 24, height: 24, borderRadius: '50%', background: m.avatarBg, color: '#FFFFFF',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontWeight: 700, fontSize: 9.5, filter: m.avatarFilter, flexShrink: 0
+            }
+          }, m.initials),
+          h('div', {
+            style: {
+              writingMode: 'vertical-rl',
+              textOrientation: 'mixed',
+              display: 'block',
+              textAlign: 'left',
+              paddingTop: 2
+            }
+          },
+            h('div', {
+              style: { fontWeight: 600, fontSize: 12.5, color: '#2B2D42', lineHeight: 1.35, whiteSpace: 'nowrap' }
+            }, m.name),
+            m.altName ? h('div', {
+              style: { fontSize: 10, color: '#8A6D1F', fontStyle: 'italic', lineHeight: 1.25, whiteSpace: 'nowrap' }
+            }, '(' + m.altName + ')') : null,
+            h('div', {
+              style: { fontSize: 10.5, color: '#6C757D', lineHeight: 1.25, whiteSpace: 'nowrap' }
+            }, m.verticalSub)
+          ),
+          m.badge ? h('div', {
+            style: {
+              background: '#FDF6E3', border: '1px solid #D4AF37', color: '#8A6D1F',
+              fontSize: 9, fontWeight: 700, padding: '1px 5px', borderRadius: 999,
+              marginTop: 'auto', whiteSpace: 'nowrap'
+            }
+          }, 'Admin') : null,
+          this.renderCandleBadge(m, true),
+          this.renderToggleBtn(opts)
+        );
+      }
+
+      // ===== THẺ CHỮ NGANG (ĐỜI 1, ĐỜI 2 HOẶC KHI TẮT CHẾ ĐỘ CHỮ DỌC) =====
       return h('div', {
         key: m.k,
         className: 'gp-member-card',
@@ -2792,7 +3015,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           cursor: 'pointer', width: 176, minHeight: 64, boxSizing: 'border-box',
           background: m.hit ? '#FFFDF5' : '#FFFFFF',
           border: (m.hit ? '2.5px' : '2px') + ' solid ' + m.borderColor,
-          borderRadius: 10, padding: '9px 11px', display: 'flex', alignItems: 'center', gap: 9,
+          borderRadius: 10, padding: hasChildren ? '9px 11px 16px' : '9px 11px',
+          display: 'flex', alignItems: 'center', gap: 9,
           boxShadow: m.hit ? '0 0 0 3px rgba(212,175,55,0.28)' : '0 2px 6px rgba(43,45,66,0.08)',
           position: 'relative', fontFamily: "'Be Vietnam Pro', sans-serif"
         }
@@ -2816,52 +3040,59 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             }
           }, 'Admin chi') : null
         ),
-        m.candle ? h('div', {
-          title: 'Hôm nay là ngày giỗ (theo lịch Âm)',
-          style: {
-            position: 'absolute', top: -11, right: -9, width: 26, height: 26,
-            background: '#FFF8E7', border: '1px solid #D4AF37', borderRadius: '50%',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            boxShadow: '0 1px 5px rgba(212,175,55,0.55)'
-          }
-        },
-          h('svg', { width: 12, height: 15, viewBox: '0 0 12 15' },
-            h('path', {
-              d: 'M6 0 C7.5 2.2 9 3.6 9 5.6 A3 3 0 0 1 3 5.6 C3 3.6 4.5 2.2 6 0 Z',
-              fill: '#D4AF37',
-              style: { animation: 'flicker 1.4s ease-in-out infinite', transformOrigin: '6px 8px' }
-            }),
-            h('rect', { x: 5, y: 9.5, width: 2, height: 5, rx: 1, fill: '#8B0000' })
-          )
-        ) : null
+        this.renderCandleBadge(m, false),
+        this.renderToggleBtn(opts)
       );
     }
 
-    renderTreeNode(nguoi, ms, path, branchFilter) {
+    renderTreeNode(nguoi, ms, path, branchFilter, gen, verticalFromGen3, collapsedMap, descCounts) {
       const h = React.createElement;
       const ma = nguoi.ma || path;
       const dsVoChong = this.layDanhSachVoChong(nguoi);
       let dsCon = nguoi.con || [];
 
-      // Khi lọc theo 1 nhánh Đời 2, chỉ hiển thị nhánh được chọn dưới Cụ Tổ
       if (path === 'root' && branchFilter && branchFilter !== 'ALL') {
         dsCon = dsCon.filter((c, i) => (c.ma || ('root_' + i)) === branchFilter);
       }
 
-      const coupleItems = [this.renderMemberCard(ms[ma])];
+      const isVertical = !!(verticalFromGen3 && gen >= 3);
+      const hasChildren = dsCon.length > 0;
+      const isCollapsed = !!collapsedMap[ma];
+      const countInfo = descCounts[ma] || { direct: dsCon.length, total: dsCon.length };
+      const linkWidth = isVertical ? 8 : 18;
+
+      const mainCard = this.renderMemberCard(ms[ma], {
+        isVertical,
+        hasChildren,
+        isCollapsed,
+        directCount: dsCon.length,
+        descCount: (path === 'root' && branchFilter && branchFilter !== 'ALL')
+          ? dsCon.reduce((sum, c, idx) => {
+              const cid = c.ma || ('root_' + idx);
+              return sum + 1 + ((descCounts[cid] && descCounts[cid].total) || 0);
+            }, 0)
+          : countInfo.total,
+        onToggle: () => this.toggleCollapse(ma)
+      });
+
+      const coupleItems = [mainCard];
       dsVoChong.forEach((vc, idx) => {
         const maVc = vc.ma || (path + '_vc_' + idx);
         coupleItems.push(
-          h('div', { key: 'link_' + maVc, style: { width: 18, height: 2, background: '#C9B896' } }),
-          this.renderMemberCard(ms[maVc])
+          h('div', { key: 'link_' + maVc, style: { width: linkWidth, height: 2, background: '#C9B896', alignSelf: 'center' } }),
+          this.renderMemberCard(ms[maVc], { isVertical, hasChildren: false })
         );
       });
 
       const coupleRow = dsVoChong.length > 0
-        ? h('div', { style: { display: 'flex', alignItems: 'center' } }, coupleItems)
+        ? h('div', { style: { display: 'flex', alignItems: isVertical ? 'stretch' : 'center' } }, coupleItems)
         : coupleItems[0];
 
-      if (dsCon.length === 0) return coupleRow;
+      if (!hasChildren || isCollapsed) return coupleRow;
+
+      const nextIsVertical = !!(verticalFromGen3 && (gen + 1) >= 3);
+      const childPadX = nextIsVertical ? 4 : 10;
+      const childPadTop = nextIsVertical ? 24 : 28;
 
       const childrenRow = h('div', { style: { display: 'flex', alignItems: 'flex-start' } },
         dsCon.map((con, idx) => {
@@ -2881,13 +3112,16 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           return h('div', {
             key: con.ma || childPath,
             style: {
-              position: 'relative', padding: '28px 10px 0',
-              display: 'flex', flexDirection: 'column', alignItems: 'center'
+              position: 'relative',
+              padding: childPadTop + 'px ' + childPadX + 'px 0',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center'
             }
           },
             horizontalLine,
-            h('div', { style: { position: 'absolute', top: 0, left: '50%', width: 2, height: 28, background: '#C9B896' } }),
-            this.renderTreeNode(con, ms, childPath, null)
+            h('div', { style: { position: 'absolute', top: 0, left: '50%', width: 2, height: childPadTop, background: '#C9B896' } }),
+            this.renderTreeNode(con, ms, childPath, null, gen + 1, verticalFromGen3, collapsedMap, descCounts)
           );
         })
       );
@@ -2927,7 +3161,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             approvingId: null, showSuccess: true, lastApproved: r,
             funds: Object.assign({}, s.funds, { kh: s.funds.kh - r.reward }),
             requests: s.requests.map(x => x.id === r.id ? Object.assign({}, x, { status: 'APPROVED' }) : x),
-            transactions: [{ by: 'Hệ thống (giao dịch ACID)', type: 'CHI', amount: r.reward, reason: 'Thưởng khuyến học — ' + r.name, at: '17/12/2026 16:30' }].concat(s.transactions),
+            transactions: [{ by: 'Hệ thống (giao dịch ACID)', type: 'CHI', amount: r.reward, reason: 'Thưởng khuyến học — ' + r.name, at: '17/12/2026 16:51' }].concat(s.transactions),
             posts
           };
         });
@@ -2962,6 +3196,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       };
 
       const giaPha = s.giaPha;
+      const meta = this.buildTreeMeta(giaPha.cuTo);
       const rawList = this.flattenFamily(giaPha.cuTo);
       const ms = {};
       let maxGen = 0;
@@ -3005,9 +3240,10 @@ window.createGiaPhaComponent = function (DCLogic, React) {
 
       const searchResults = searchHits.slice(0, 15).map(m => ({
         label: m.name + (m.altName ? ' (' + m.altName + ')' : '') + ' · Đời ' + m.gen,
-        open: () => this.openMember(m.k)
+        open: () => this.openFromSearch(m.k, meta)
       }));
 
+      const collapsedCount = Object.keys(s.collapsedMap).length;
       const firstKey = rawList[0] ? rawList[0].k : 'root';
       const sel = ms[s.selKey] || ms[firstKey];
       const mask = '•••••••';
@@ -3153,12 +3389,22 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         roleLabel: roleLabels[role] || role,
         headerSubtitle: 'Dòng họ ' + (giaPha.dongHo || '') + (giaPha.queQuan ? ' — ' + giaPha.queQuan : ''),
         treeStats: maxGen + ' đời · ' + directCount + ' thành viên trực hệ · ' + spouseCount + ' vợ/chồng (Tổng ' + rawList.length + ' thẻ)',
-        treeNodes: this.renderTreeNode(giaPha.cuTo, ms, 'root', s.activeBranch),
+        treeNodes: this.renderTreeNode(giaPha.cuTo, ms, 'root', s.activeBranch, 1, s.verticalFromGen3, s.collapsedMap, meta.descCounts),
         branchButtons,
         hasBranchButtons: branchChildren.length > 1,
+        toggleVertical: () => this.setState(st => ({ verticalFromGen3: !st.verticalFromGen3 })),
+        verticalBtnLabel: s.verticalFromGen3 ? 'Chữ dọc Đời 3+: Bật' : 'Chữ dọc Đời 3+: Tắt',
+        verticalBtnStyle: 'min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; font-family: \'Be Vietnam Pro\', sans-serif;' +
+          (s.verticalFromGen3
+            ? 'background: #FDF6E3; color: #8A6D1F; border: 1.5px solid #D4AF37;'
+            : 'background: #FFFFFF; color: #6C757D; border: 1.5px solid #E5DED2;'),
+        collapseGen3: () => this.collapseFromGen(3),
+        expandAll: () => this.expandAll(),
+        hasCollapsed: collapsedCount > 0,
+        expandAllLabel: collapsedCount > 0 ? 'Mở rộng tất cả (' + collapsedCount + ' nhánh đang đóng)' : 'Mở rộng tất cả',
         hasSearchQuery: !!(s.q && s.q.trim()),
         searchSummary: searchHits.length > 0
-          ? 'Tìm thấy ' + searchHits.length + ' kết quả' + (searchHits.length > 15 ? ' (hiển thị 15 kết quả đầu — bấm để xem hồ sơ)' : ' (bấm để xem hồ sơ)')
+          ? 'Tìm thấy ' + searchHits.length + ' kết quả' + (searchHits.length > 15 ? ' (hiển thị 15 kết quả đầu — bấm để mở nhánh & xem hồ sơ)' : ' (bấm để mở nhánh & xem hồ sơ)')
           : 'Không tìm thấy thành viên nào khớp từ khóa "' + s.q.trim() + '"',
         searchResults,
         tabs,

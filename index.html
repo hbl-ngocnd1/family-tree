@@ -235,6 +235,8 @@
     a:hover { color: #D4AF37; }
     .gp-member-card { transition: box-shadow 0.18s ease, transform 0.18s ease; }
     .gp-member-card:hover { box-shadow: 0 6px 16px rgba(139,0,0,0.20) !important; transform: translateY(-2px); }
+    .gp-toggle-btn { transition: transform 0.15s ease, background 0.15s ease; }
+    .gp-toggle-btn:hover { transform: translateX(-50%) scale(1.12) !important; }
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes flicker { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.82); opacity: 0.75; } }
     @keyframes confettiFall { 0% { transform: translateY(-24px) rotate(0deg); opacity: 1; } 100% { transform: translateY(420px) rotate(560deg); opacity: 0.7; } }
@@ -311,6 +313,15 @@
           </sc-for>
         </div>
       </sc-if>
+
+      <!-- Điều khiển hiển thị: Chữ dọc Đời 3+ & Thu gọn / Mở rộng nhánh -->
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center">
+        <span style="font-size: 12px; font-weight: 700; color: #6C757D">Hiển thị:</span>
+        <button onclick="{{ toggleVertical }}" style="{{ verticalBtnStyle }}">{{ verticalBtnLabel }}</button>
+        <button onclick="{{ collapseGen3 }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; background: #FFFFFF; color: #2B2D42; border: 1.5px solid #E5DED2; font-family: 'Be Vietnam Pro', sans-serif" style-hover="border-color: #8B0000; color: #8B0000">Thu gọn từ Đời 3</button>
+        <button onclick="{{ expandAll }}" style="min-height: 36px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer; background: #FFFFFF; color: #2B2D42; border: 1.5px solid #E5DED2; font-family: 'Be Vietnam Pro', sans-serif" style-hover="border-color: #8B0000; color: #8B0000">{{ expandAllLabel }}</button>
+        <span style="font-size: 11.5px; color: #6C757D; font-style: italic">Mẹo: Bấm nút «−» / «+» ở đáy mỗi thẻ để đóng hoặc mở riêng từng nhánh con.</span>
+      </div>
 
       <!-- Kết quả tìm kiếm nhanh -->
       <sc-if value="{{ hasSearchQuery }}" hint-placeholder-val="{{ false }}">
