@@ -8,6 +8,7 @@
   <script src="ma-thanh-vien.js"></script>
   <script src="cau-hinh.js"></script>
   <script src="dong-bo-sheet.js"></script>
+  <script src="am-lich.js"></script>
   <script src="app.js"></script>
   <script src="lib/dc-runtime.js"></script>
 </head>
@@ -601,7 +602,6 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes flicker { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.82); opacity: 0.75; } }
-    @keyframes confettiFall { 0% { transform: translateY(-24px) rotate(0deg); opacity: 1; } 100% { transform: translateY(420px) rotate(560deg); opacity: 0.7; } }
     @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
     @keyframes slideIn { from { transform: translateX(60px); opacity: 0; } to { transform: none; opacity: 1; } }
     @keyframes slideUpSheet { from { transform: translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -632,6 +632,24 @@
       <a href="{{ t.href }}" style="{{ t.style }}">{{ t.label }}</a>
     </sc-for>
   </nav>
+
+  <!-- Thông báo chung & cảnh báo đồng bộ Google Sheet (hiện ở mọi tab) -->
+  <div class="gp-section" style="padding-top: 0; padding-bottom: 0">
+    <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 12px; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: {{ noticeBg }}; border: 1px solid {{ noticeBorder }}; color: {{ noticeColor }}">
+        <span>{{ noticeText }}</span>
+        <button onclick="{{ dismissNotice }}" style="border: none; background: none; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; padding: 2px 6px; flex-shrink: 0">✕</button>
+      </div>
+    </sc-if>
+    <sc-if value="{{ hasSheetCanhBao }}" hint-placeholder-val="{{ false }}">
+      <div style="margin-top: 12px; border-radius: 10px; padding: 10px 14px; font-size: 13px; line-height: 1.5; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: {{ sheetStatusBg }}; color: {{ sheetStatusColor }}">
+        <span>{{ sheetStatusText }}</span>
+        <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}">
+          <button onclick="{{ nhapKhoaGhi }}" style="min-height: 34px; border-radius: 8px; border: 1px solid currentColor; background: #FFFFFF; color: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; padding: 0 12px; font-family: 'Be Vietnam Pro', sans-serif">{{ nhapKhoaGhiLabel }}</button>
+        </sc-if>
+      </div>
+    </sc-if>
+  </div>
 
 
   <!-- ============ MÀN 1: CÂY GIA PHẢ ============ -->
@@ -715,7 +733,7 @@
             <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 2px solid #7BA05B; background: #FFFFFF; display: inline-block"></span>Còn sống</span>
             <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 2px solid #6C757D; background: #F0EFED; display: inline-block"></span>Đã mất</span>
             <span style="display: inline-flex; align-items: center; gap: 5px"><span style="width: 12px; height: 12px; border-radius: 3px; border: 2px solid #C9B896; background: #FFFFFF; display: inline-block"></span>Vợ / Chồng</span>
-            <span style="display: inline-flex; align-items: center; gap: 5px"><svg width="9" height="12" viewBox="0 0 12 15"><path d="M6 0 C7.5 2.2 9 3.6 9 5.6 A3 3 0 0 1 3 5.6 C3 3.6 4.5 2.2 6 0 Z" fill="#D4AF37"></path><rect x="5" y="9.5" width="2" height="5" rx="1" fill="#8B0000"></rect></svg>Ngày giỗ Âm</span>
+            <span style="display: inline-flex; align-items: center; gap: 5px"><svg width="9" height="12" viewBox="0 0 12 15"><path d="M6 0 C7.5 2.2 9 3.6 9 5.6 A3 3 0 0 1 3 5.6 C3 3.6 4.5 2.2 6 0 Z" fill="#D4AF37"></path><rect x="5" y="9.5" width="2" height="5" rx="1" fill="#8B0000"></rect></svg>Sắp đến ngày giỗ (âm lịch, 7 ngày tới)</span>
             <span style="display: inline-flex; align-items: center; gap: 5px"><span style="background: #FDF6E3; border: 1px solid #D4AF37; color: #8A6D1F; font-size: 10px; font-weight: 600; padding: 0 6px; border-radius: 999px">Admin chi</span>Quản trị chi</span>
           </div>
         </div>
@@ -733,13 +751,6 @@
         </div>
       </sc-if>
 
-      <!-- Thông báo nhập/xuất JSON -->
-      <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 12px; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: {{ noticeBg }}; border: 1px solid {{ noticeBorder }}; color: {{ noticeColor }}">
-          <span>{{ noticeText }}</span>
-          <button onclick="{{ dismissNotice }}" style="border: none; background: none; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; padding: 2px 6px; flex-shrink: 0">✕</button>
-        </div>
-      </sc-if>
 
       <!-- ===== CHẾ ĐỘ 1: SƠ ĐỒ CÂY TRỰC QUAN ===== -->
       <sc-if value="{{ isViewTree }}" hint-placeholder-val="{{ true }}">
@@ -863,13 +874,6 @@
         </div>
       </div>
 
-      <!-- Thông báo tải xuống -->
-      <sc-if value="{{ hasNotice }}" hint-placeholder-val="{{ false }}">
-        <div style="margin-top: 12px; border-radius: 10px; padding: 10px 14px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: {{ noticeBg }}; border: 1px solid {{ noticeBorder }}; color: {{ noticeColor }}">
-          <span>{{ noticeText }}</span>
-          <button onclick="{{ dismissNotice }}" style="border: none; background: none; color: inherit; font-size: 16px; font-weight: 700; cursor: pointer; padding: 2px 6px; flex-shrink: 0">✕</button>
-        </div>
-      </sc-if>
 
       <!-- Khung xem trực tiếp Phả đồ SVG (kéo chuột / chụm 2 ngón phóng to sắc nét vô hạn) -->
       <div class="{{ svgShellClass }}">
@@ -916,7 +920,9 @@
           <div style="margin-top: 8px; display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: {{ sel.statusBg }}; color: {{ sel.statusColor }}">{{ sel.statusLabel }}</div>
         </div>
         <sc-if value="{{ selLiving }}" hint-placeholder-val="{{ false }}">
-          <button class="gp-mobile-full" onclick="{{ openEditSelected }}" style="min-height: 48px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 20px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Chỉnh sửa hồ sơ</button>
+          <sc-if value="{{ canEditTree }}" hint-placeholder-val="{{ true }}">
+            <button class="gp-mobile-full" onclick="{{ openEditSelected }}" style="min-height: 48px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 20px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Chỉnh sửa hồ sơ</button>
+          </sc-if>
         </sc-if>
       </div>
 
@@ -939,14 +945,12 @@
         <div style="margin-top: 16px; background: #FFFFFF; border: 1px solid #E5DED2; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(43,45,66,0.05)">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
             <h2 style="font-size: 16px; font-weight: 700; margin: 0; color: #8B0000; display: flex; align-items: center; gap: 8px">
-              <svg width="14" height="16" viewBox="0 0 14 16"><rect x="1" y="7" width="12" height="8" rx="2" fill="#6C757D"></rect><path d="M3 7 V5 a4 4 0 0 1 8 0 V7" fill="none" stroke="#6C757D" stroke-width="2"></path></svg>
-              Khu vực Khóa cứng (Chỉ đọc)
+              Thông tin chính
             </h2>
-            <span title="Thông tin cốt lõi đã được Hội đồng gia tộc đóng băng">
-              <button disabled="" style="min-height: 44px; background: #F0EFED; color: #A9A7A1; border: 1px solid #E5DED2; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: not-allowed; padding: 0 20px; font-family: 'Be Vietnam Pro', sans-serif">Sửa</button>
-            </span>
+            <sc-if value="{{ canEditTree }}" hint-placeholder-val="{{ true }}">
+              <button class="gp-mobile-full" onclick="{{ openEditSelected }}" style="min-height: 44px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 20px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Sửa</button>
+            </sc-if>
           </div>
-          <p style="margin: 8px 0 12px; font-size: 12px; color: #6C757D; font-style: italic">Thông tin cốt lõi đã được Hội đồng gia tộc đóng băng.</p>
           <sc-for list="{{ selCoreRows }}" as="row" hint-placeholder-count="4">
             <div class="gp-kv-row" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #F0EBE0; font-size: 14px">
               <span style="color: #6C757D; flex-shrink: 0">{{ row.label }}</span>
@@ -957,16 +961,9 @@
 
         <div style="margin-top: 16px; background: #FFFFFF; border: 1px solid #E5DED2; border-radius: 14px; padding: 20px; box-shadow: 0 2px 10px rgba(43,45,66,0.05)">
           <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-            <h2 style="font-size: 16px; font-weight: 700; margin: 0; color: #8B0000">Khu vực Mở rộng — Tiểu sử &amp; tư liệu</h2>
-            <sc-if value="{{ canEditExtended }}" hint-placeholder-val="{{ true }}">
-              <button class="gp-mobile-full" onclick="{{ openEditSelected }}" style="min-height: 46px; background: #FDF6E3; color: #8A6D1F; border: 1.5px solid #D4AF37; border-radius: 12px; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0 20px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #D4AF37; color: #FFFFFF">Cập nhật tư liệu</button>
-            </sc-if>
+            <h2 style="font-size: 16px; font-weight: 700; margin: 0; color: #8B0000">Tiểu sử</h2>
           </div>
           <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.7; color: #2B2D42; text-wrap: pretty">{{ sel.bio }}</p>
-          <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap">
-            <div style="width: 140px; height: 96px; background: #F5F1E8; border: 1px dashed #C9B896; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #A9A08A">Ảnh tư liệu cũ</div>
-            <div style="width: 140px; height: 96px; background: #F5F1E8; border: 1px dashed #C9B896; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #A9A08A">Ảnh tư liệu cũ</div>
-          </div>
           <div style="margin-top: 16px; font-size: 13px; color: #6C757D; border-top: 1px solid #F0EBE0; padding-top: 12px">Người bảo hộ nhang khói (custodian): <strong style="color: #2B2D42">{{ sel.custodian }}</strong></div>
         </div>
       </sc-if>
@@ -981,11 +978,8 @@
           <h1 class="gp-h1">Sổ Thu - Chi &amp; Quỹ Dòng họ</h1>
           <p style="margin: 4px 0 0; color: #6C757D; font-size: 13.5px">Tài chính minh bạch — mọi thành viên đều xem được lịch sử giao dịch</p>
         </div>
-        <sc-if value="{{ canManageFunds }}" hint-placeholder-val="{{ true }}">
-          <div style="display: flex; gap: 8px; flex-wrap: wrap">
-            <button style="min-height: 46px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Tạo đợt thu quỹ mới</button>
-            <button style="min-height: 46px; background: #FFFFFF; color: #8B0000; border: 1.5px solid #8B0000; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #FBF0F0">Duyệt chi tiền</button>
-          </div>
+        <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}">
+          <button class="gp-mobile-full" onclick="{{ moFormGiaoDich }}" style="min-height: 44px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">+ Thêm giao dịch</button>
         </sc-if>
       </div>
 
@@ -1001,21 +995,25 @@
 
       <div style="margin-top: 18px; background: #FFFFFF; border: 1px solid #E5DED2; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(43,45,66,0.05)">
         <div style="padding: 14px 18px; border-bottom: 1px solid #E5DED2; font-weight: 700; font-size: 15px; color: #2B2D42">Lịch sử giao dịch</div>
+        <sc-if value="{{ noTx }}" hint-placeholder-val="{{ false }}">
+          <div style="padding: 22px 18px; text-align: center; color: #A9A7A1; font-size: 13.5px">Chưa có giao dịch nào.</div>
+        </sc-if>
 
         <!-- Bảng trên Desktop -->
         <div class="gp-tx-table" style="overflow-x: auto">
           <div style="min-width: 760px">
-            <div style="display: grid; grid-template-columns: 48px 180px 90px 130px 1fr 140px; gap: 10px; padding: 10px 20px; background: #FAF6EE; font-size: 12px; font-weight: 700; color: #6C757D; text-transform: uppercase; letter-spacing: 0.5px">
-              <span>STT</span><span>Người thực hiện</span><span>Loại</span><span>Số tiền</span><span>Lý do</span><span>Ngày giờ</span>
+            <div style="display: grid; grid-template-columns: 48px 170px 70px 130px 1fr 100px 60px; gap: 10px; padding: 10px 20px; background: #FAF6EE; font-size: 12px; font-weight: 700; color: #6C757D; text-transform: uppercase; letter-spacing: 0.5px">
+              <span>STT</span><span>Người thực hiện</span><span>Loại</span><span>Số tiền</span><span>Nội dung</span><span>Ngày</span><span></span>
             </div>
             <sc-for list="{{ txRows }}" as="tx" hint-placeholder-count="5">
-              <div style="display: grid; grid-template-columns: 48px 180px 90px 130px 1fr 140px; gap: 10px; padding: 14px 20px; border-top: 1px solid #F0EBE0; font-size: 13px; align-items: center; background: {{ tx.rowBg }}">
+              <div style="display: grid; grid-template-columns: 48px 170px 70px 130px 1fr 100px 60px; gap: 10px; padding: 14px 20px; border-top: 1px solid #F0EBE0; font-size: 13px; align-items: center; background: {{ tx.rowBg }}">
                 <span style="color: #6C757D">{{ tx.no }}</span>
                 <span style="font-weight: 600">{{ tx.by }}</span>
                 <span style="font-weight: 700; color: {{ tx.typeColor }}">{{ tx.typeLabel }}</span>
                 <span style="font-weight: 700; color: {{ tx.typeColor }}">{{ tx.amountLabel }}</span>
-                <span style="color: #2B2D42">{{ tx.reason }}</span>
+                <span style="color: #2B2D42">{{ tx.reason }}<br><span style="font-size: 11.5px; color: #A9A7A1">{{ tx.quyTen }}</span></span>
                 <span style="color: #6C757D">{{ tx.at }}</span>
+                <span><sc-if value="{{ tx.canSua }}" hint-placeholder-val="{{ true }}"><button onclick="{{ tx.xoa }}" title="Xóa giao dịch" style="min-height: 32px; background: none; color: #A9A7A1; border: 1px solid #E5DED2; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; padding: 0 10px; font-family: 'Be Vietnam Pro', sans-serif">Xóa</button></sc-if></span>
               </div>
             </sc-for>
           </div>
@@ -1030,9 +1028,11 @@
                 <span style="font-size: 15px; font-weight: 700; color: {{ tx.typeColor }}">{{ tx.amountLabel }}</span>
               </div>
               <div style="font-size: 13.5px; color: #2B2D42; font-weight: 600; margin-top: 6px; line-height: 1.45">{{ tx.reason }}</div>
+              <div style="font-size: 12px; color: #A9A7A1; margin-top: 2px">{{ tx.quyTen }}</div>
               <div style="display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font-size: 12px; color: #6C757D; flex-wrap: wrap">
                 <span>{{ tx.by }}</span>
                 <span>{{ tx.at }}</span>
+                <sc-if value="{{ tx.canSua }}" hint-placeholder-val="{{ true }}"><button onclick="{{ tx.xoa }}" style="min-height: 32px; background: none; color: #A9A7A1; border: 1px solid #E5DED2; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; padding: 0 10px; font-family: 'Be Vietnam Pro', sans-serif">Xóa</button></sc-if>
               </div>
             </div>
           </sc-for>
@@ -1046,6 +1046,12 @@
     <section class="gp-section-sm" data-screen-label="Bảng tin">
       <h1 class="gp-h1">Bảng tin Dòng họ</h1>
       <p style="margin: 4px 0 16px; color: #6C757D; font-size: 13.5px">Tin buồn được ghim trang trọng ở đầu trang · Tin vinh danh đóng khung vàng</p>
+      <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}">
+        <button onclick="{{ moFormBaiDang }}" style="min-height: 44px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif; margin-bottom: 14px" style-hover="background: #6E0000">+ Đăng bài</button>
+      </sc-if>
+      <sc-if value="{{ noPosts }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 22px 18px; text-align: center; color: #A9A7A1; font-size: 13.5px; background: #FFFFFF; border: 1px solid #E5DED2; border-radius: 14px">Chưa có bài đăng nào.</div>
+      </sc-if>
 
       <div style="display: flex; flex-direction: column; gap: 14px">
         <sc-for list="{{ feedPosts }}" as="post" hint-placeholder-count="3">
@@ -1058,19 +1064,17 @@
             <sc-if value="{{ post.isJoy }}" hint-placeholder-val="{{ false }}">
               <div style="background: linear-gradient(90deg, #D4AF37, #E8C15A); color: #5C4708; padding: 8px 16px; font-size: 12px; font-weight: 700; letter-spacing: 3px; display: flex; justify-content: space-between; align-items: center">
                 <span>VINH DANH</span>
-                <sc-if value="{{ post.isNew }}" hint-placeholder-val="{{ false }}"><span style="letter-spacing: 0.5px; background: #8B0000; color: #FFFFFF; padding: 2px 10px; border-radius: 999px; font-weight: 600">Vừa đăng tự động</span></sc-if>
               </div>
             </sc-if>
             <div style="padding: 16px 18px">
               <div style="display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: #6C757D; flex-wrap: wrap">
-                <span style="font-weight: 600">{{ post.author }}</span><span>{{ post.time }}</span>
+                <span style="font-weight: 600">{{ post.author }}</span><span style="display: inline-flex; gap: 8px; align-items: center">{{ post.time }}<sc-if value="{{ post.canSua }}" hint-placeholder-val="{{ true }}"><button onclick="{{ post.xoa }}" title="Xóa bài" style="min-height: 32px; background: none; color: #A9A7A1; border: 1px solid #E5DED2; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; padding: 0 10px; font-family: 'Be Vietnam Pro', sans-serif">Xóa</button></sc-if></span>
               </div>
               <h2 style="{{ post.titleStyle }}">{{ post.title }}</h2>
               <p style="margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: #2B2D42; text-wrap: pretty">{{ post.body }}</p>
 
               <sc-if value="{{ post.isJoy }}" hint-placeholder-val="{{ false }}">
-                <div style="margin-top: 14px; width: 100%; max-width: 320px; height: 130px; background: #FDF6E3; border: 1px dashed #D4AF37; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #B0912E">Ảnh bằng khen / giấy khen</div>
-                <button onclick="{{ post.toggleLike }}" style="{{ post.likeStyle }}">♥ Chúc mừng · {{ post.likeCount }}</button>
+                <button onclick="{{ post.toggleLike }}" style="{{ post.likeStyle }}">{{ post.likeLabel }}</button>
               </sc-if>
 
               <sc-if value="{{ post.isFuneral }}" hint-placeholder-val="{{ false }}">
@@ -1081,11 +1085,9 @@
                       <strong style="color: #2B2D42">{{ c.by }}</strong><span style="color: #6C757D"> — {{ c.text }}</span>
                     </div>
                   </sc-for>
-                  <div class="gp-cond-row" style="display: flex; gap: 8px; margin-top: 12px">
-                    <input value="{{ condText }}" onchange="{{ onCondChange }}" placeholder="Kính viếng hương hồn cụ…" style="flex: 1; min-height: 46px; border: 1.5px solid #E5DED2; border-radius: 10px; padding: 0 14px; font-size: 14px; font-family: 'Be Vietnam Pro', sans-serif; background: #FFFFFF; color: #2B2D42" style-focus="border-color: #2B2D42; outline: none">
-                    <button onclick="{{ post.sendCond }}" style="min-height: 46px; background: #2B2D42; color: #FFFFFF; border: none; border-radius: 10px; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #1B1D2E">Gửi</button>
-                  </div>
-                  <div style="margin-top: 8px; font-size: 11px; color: #A9A7A1; font-style: italic">Tính năng "Thả tim" đã được tắt đối với Tin Buồn.</div>
+                  <sc-if value="{{ post.canSua }}" hint-placeholder-val="{{ true }}">
+                    <button onclick="{{ post.ghiChiaBuon }}" style="margin-top: 12px; min-height: 44px; background: #2B2D42; color: #FFFFFF; border: none; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 16px; font-family: 'Be Vietnam Pro', sans-serif">+ Ghi lời chia buồn</button>
+                  </sc-if>
                 </div>
               </sc-if>
 
@@ -1113,23 +1115,29 @@
       <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap">
         <div>
           <h1 class="gp-h1">Bảng vàng Khuyến học</h1>
-          <p style="margin: 4px 0 0; color: #6C757D; font-size: 13.5px">Duyệt hồ sơ khen thưởng — luồng liên thông tự động 3 phân hệ (ACID)</p>
+          <p style="margin: 4px 0 0; color: #6C757D; font-size: 13.5px">Đề xuất và duyệt khen thưởng con cháu học giỏi, đỗ đạt</p>
         </div>
         <div class="gp-mobile-full" style="background: #FDF6E3; border: 1px solid #D4AF37; border-radius: 12px; padding: 10px 16px">
-          <div style="font-size: 11px; color: #8A6D1F; font-weight: 700; text-transform: uppercase; letter-spacing: 1px">Quỹ Khuyến học 2026</div>
+          <div style="font-size: 11px; color: #8A6D1F; font-weight: 700; text-transform: uppercase; letter-spacing: 1px">Số dư {{ khTen }}</div>
           <div style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #8A6D1F; margin-top: 2px">{{ khBalance }}</div>
         </div>
       </div>
+      <sc-if value="{{ canEdit }}" hint-placeholder-val="{{ true }}">
+        <button onclick="{{ moFormKhenThuong }}" style="min-height: 44px; background: #8B0000; color: #FFFFFF; border: none; border-radius: 12px; font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: 'Be Vietnam Pro', sans-serif; margin-top: 14px" style-hover="background: #6E0000">+ Thêm đề xuất khen thưởng</button>
+      </sc-if>
+      <sc-if value="{{ noReqs }}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 22px 18px; text-align: center; color: #A9A7A1; font-size: 13.5px; margin-top: 14px; background: #FFFFFF; border: 1px solid #E5DED2; border-radius: 14px">Chưa có đề xuất khen thưởng nào.</div>
+      </sc-if>
 
       <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 16px">
         <sc-for list="{{ reqRows }}" as="req" hint-placeholder-count="2">
           <div style="background: #FFFFFF; border: 1px solid #E5DED2; border-radius: 14px; padding: 18px; display: flex; gap: 16px; flex-wrap: wrap; box-shadow: 0 2px 10px rgba(43,45,66,0.05)">
-            <div style="width: 120px; height: 86px; background: #F5F1E8; border: 1px dashed #C9B896; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #A9A08A; text-align: center; flex-shrink: 0">Ảnh bằng khen<br>(proof_image)</div>
             <div style="flex: 1; min-width: 200px">
               <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
                 <span style="font-weight: 700; font-size: 15.5px; color: #2B2D42">{{ req.name }}</span>
-                <span style="font-size: 12px; color: #6C757D">Đời {{ req.gen }}</span>
+                <span style="font-size: 12px; color: #6C757D">{{ req.genLabel }}</span>
                 <span style="{{ req.badgeStyle }}">{{ req.statusLabel }}</span>
+                <sc-if value="{{ req.canSua }}" hint-placeholder-val="{{ true }}"><button onclick="{{ req.xoa }}" title="Xóa đề xuất" style="min-height: 32px; background: none; color: #A9A7A1; border: 1px solid #E5DED2; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; padding: 0 10px; font-family: 'Be Vietnam Pro', sans-serif">Xóa</button></sc-if>
               </div>
               <div style="font-size: 13px; color: #6C757D; margin-top: 4px">{{ req.parent }}</div>
               <div style="font-size: 14px; color: #2B2D42; margin-top: 8px; line-height: 1.55">{{ req.achievement }}</div>
@@ -1138,9 +1146,6 @@
             <sc-if value="{{ req.showActions }}" hint-placeholder-val="{{ true }}">
               <div class="gp-gold-actions" style="display: flex; flex-direction: column; gap: 8px; justify-content: center; min-width: 200px">
                 <button onclick="{{ req.approve }}" style="{{ req.approveStyle }}">
-                  <sc-if value="{{ req.isLoading }}" hint-placeholder-val="{{ false }}">
-                    <span style="display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #FFFFFF; border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: -3px; margin-right: 8px"></span>
-                  </sc-if>
                   {{ req.approveLabel }}
                 </button>
                 <button onclick="{{ req.reject }}" style="min-height: 46px; background: #F0EFED; color: #6C757D; border: none; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 16px; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #E2E0DC">TỪ CHỐI</button>
@@ -1151,36 +1156,17 @@
       </div>
 
       <div style="margin-top: 16px; background: #FBF7EE; border: 1px solid #E5DED2; border-radius: 12px; padding: 14px 16px; font-size: 13px; color: #6C757D; line-height: 1.7">
-        Khi bấm <strong style="color: #8B0000">DUYỆT &amp; CẤP THƯỞNG</strong>, hệ thống thực hiện một giao dịch ACID: ghi danh Bảng vàng → khấu trừ Quỹ Khuyến học → tự động đăng bài vinh danh lên Bảng tin.
+        Khi bấm <strong style="color: #8B0000">DUYỆT &amp; CẤP THƯỞNG</strong>: đề xuất chuyển sang “Đã duyệt”, tự ghi một giao dịch CHI từ {{ khTen }} (nếu có mức thưởng) và tự đăng bài vinh danh lên Bảng tin.
       </div>
     </section>
 
-    <!-- Modal thành công -->
-    <sc-if value="{{ showSuccess }}" hint-placeholder-val="{{ false }}">
-      <div style="position: fixed; inset: 0; background: rgba(43,45,66,0.5); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px">
-        <div style="position: relative; background: #FFFFFF; border-radius: 18px; max-width: 480px; width: 100%; padding: 26px 22px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); overflow: hidden; animation: fadeUp 0.3s ease">
-          {{ confetti }}
-          <div style="width: 60px; height: 60px; border-radius: 50%; background: #FDF6E3; border: 2px solid #D4AF37; display: flex; align-items: center; justify-content: center; margin: 0 auto">
-            <svg width="28" height="28" viewBox="0 0 16 16"><path d="M2 8.5 L6 12.5 L14 3.5" fill="none" stroke="#D4AF37" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-          </div>
-          <h2 style="font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: #8B0000; text-align: center; margin: 14px 0 4px">Duyệt thưởng thành công!</h2>
-          <p style="text-align: center; color: #6C757D; font-size: 13px; margin: 0 0 16px">Giao dịch liên thông 3 phân hệ đã hoàn tất (ACID)</p>
-          <div style="display: flex; flex-direction: column; gap: 10px">
-            <sc-for list="{{ successLines }}" as="line" hint-placeholder-count="3">
-              <div style="display: flex; gap: 10px; align-items: flex-start; background: #F9F6EF; border-radius: 10px; padding: 11px 13px; font-size: 13px; line-height: 1.5; color: #2B2D42">
-                <svg width="16" height="16" viewBox="0 0 16 16" style="flex-shrink: 0; margin-top: 1px"><circle cx="8" cy="8" r="8" fill="#2E7D32"></circle><path d="M4.5 8.5 L7 11 L11.5 5.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-                <span>{{ line.text }}</span>
-              </div>
-            </sc-for>
-          </div>
-          <button onclick="{{ closeSuccess }}" style="margin-top: 20px; width: 100%; min-height: 48px; background: #8B0000; color: #FFFFFF; border: 2px solid #D4AF37; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Be Vietnam Pro', sans-serif" style-hover="background: #6E0000">Về Bảng tin xem bài vinh danh →</button>
-        </div>
-      </div>
-    </sc-if>
   </sc-if>
 
   <!-- Modal thêm / sửa / xóa thành viên -->
   {{ memberModal }}
+
+  <!-- Form thêm giao dịch / bài đăng / khen thưởng / lời chia buồn -->
+  {{ formModal }}
 
 </div>
 </x-dc>

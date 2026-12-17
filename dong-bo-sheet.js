@@ -8,9 +8,11 @@
 //   - Ô trống = không có trường đó. Cột lạ (thêm tay trên Sheet) vẫn được giữ.
 // Bảng "ThongTin": cột A là khóa, cột B là giá trị (dongHo, chiNhanh… và phienBan).
 //
+// Các bảng phụ (BANG_PHU): Quy, GiaoDich, BaiDang, KhenThuong — mỗi dòng 1 bản ghi, dòng đầu là tên cột.
+//
 // Giao thức với Apps Script (google-apps-script/Code.gs):
-//   GET  <url>  → { ok, phienBan, thongTin, cot, dong }
-//   POST <url>  body { khoa, phienBanGoc, thongTin, cot, dong } → { ok, phienBan } | { ok:false, loi }
+//   GET  <url>  → { ok, phienBan, thongTin, cot, dong, bang: { Quy: {cot,dong}, … } }
+//   POST <url>  body { khoa, phienBanGoc, thongTin, cot, dong, bang } → { ok, phienBan } | { ok:false, loi }
 //
 // Dùng chung cho trình duyệt (window.GiaPhaSheet) và Node (require).
 // =============================================================================
@@ -28,6 +30,14 @@
   // Trường số: ô chỉ gồm chữ số thì đổi lại thành số (ô khác giữ nguyên chữ, VD "1933?")
   const COT_SO = { thuBac: 1, namSinh: 1, 'hauSu.namMat': 1, 'lienHe.dongQuy2026': 1 };
   const THONG_TIN_BO_QUA = { cuTo: 1 };
+
+  // Bảng phụ: tên trang tính → cột (theo thứ tự) và cột kiểu số
+  const BANG_PHU = {
+    Quy: { cot: ['ma', 'ten', 'mucDich'], so: [] },
+    GiaoDich: { cot: ['id', 'ngay', 'quy', 'loai', 'soTien', 'noiDung', 'nguoi'], so: ['soTien'] },
+    BaiDang: { cot: ['id', 'ngay', 'loai', 'tieuDe', 'noiDung', 'tacGia', 'chiaBuon'], so: [] },
+    KhenThuong: { cot: ['id', 'ngay', 'ten', 'doi', 'nhanh', 'thanhTich', 'soTien', 'trangThai'], so: ['soTien', 'doi'] }
+  };
   // Khóa hệ thống do Apps Script tự ghi trong bảng ThongTin, không thuộc dữ liệu gia phả
   const THONG_TIN_HE_THONG = { phienBan: 1, capNhatLuc: 1 };
 
@@ -142,6 +152,55 @@
     return { giaPha, canhBao };
   }
 
+  // Bảng phụ: {cot, dong} → [{…}] (bỏ dòng trống; cột lạ trên Sheet vẫn giữ)
+  function bangThanhDs(bang, cotSo) {
+    const cot = ((bang && bang.cot) || []).map(c => String(c).trim());
+    const so = {};
+    (cotSo || []).forEach(k => { so[k] = 1; });
+    const ds = [];
+    ((bang && bang.dong) || []).forEach(row => {
+      const o = {};
+      let coGiaTri = false;
+      cot.forEach((k, j) => {
+        if (!k || !cotHopLe(k) || k.indexOf('.') >= 0) return;
+        const v = row[j] === undefined || row[j] === null ? '' : String(row[j]);
+        if (v.trim() === '') return;
+        coGiaTri = true;
+        o[k] = so[k] && /^-?\d+$/.test(v.trim()) ? parseInt(v.trim(), 10) : v;
+      });
+      if (coGiaTri) ds.push(o);
+    });
+    return ds;
+  }
+
+  // [{…}] → {cot, dong}: cột chuẩn trước, cột lạ (nếu có) sau
+  function dsThanhBang(ds, cotChuan) {
+    const them = [];
+    (ds || []).forEach(o => Object.keys(o).forEach(k => {
+      if (cotChuan.indexOf(k) < 0 && them.indexOf(k) < 0 && cotHopLe(k)) them.push(k);
+    }));
+    const cot = cotChuan.concat(them.sort());
+    return { cot, dong: (ds || []).map(o => cot.map(k => (o[k] === undefined || o[k] === null ? '' : String(o[k])))) };
+  }
+
+  // Trang tính chưa có trên Sheet → null (để app dùng giá trị mặc định, VD 3 quỹ ban đầu)
+  function docBangPhu(bang) {
+    const kq = {};
+    Object.keys(BANG_PHU).forEach(ten => {
+      const b = bang && bang[ten];
+      kq[ten] = b && b.cot && b.cot.length ? bangThanhDs(b, BANG_PHU[ten].so) : null;
+    });
+    return kq;
+  }
+
+  function ghiBangPhu(bangPhu) {
+    const kq = {};
+    Object.keys(BANG_PHU).forEach(ten => {
+      if (bangPhu && Array.isArray(bangPhu[ten])) kq[ten] = dsThanhBang(bangPhu[ten], BANG_PHU[ten].cot);
+    });
+    return kq;
+  }
+
   function docTuSheet(url) {
     return fetch(url, { cache: 'no-store' })
       .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
@@ -149,13 +208,13 @@
         if (!kq || !kq.ok) throw new Error((kq && kq.loi) || 'Phản hồi không hợp lệ');
         const rong = !kq.dong || !kq.dong.length;
         const chuyen = rong ? { giaPha: null, canhBao: [] } : bangThanhCay(kq);
-        return { giaPha: chuyen.giaPha, canhBao: chuyen.canhBao, phienBan: kq.phienBan || 0, rong };
+        return { giaPha: chuyen.giaPha, canhBao: chuyen.canhBao, phienBan: kq.phienBan || 0, rong, bangPhu: docBangPhu(kq.bang) };
       });
   }
 
   // Content-Type text/plain để trình duyệt không gửi preflight (Apps Script không trả lời OPTIONS)
-  function ghiLenSheet(url, khoa, phienBanGoc, giaPha) {
-    const body = Object.assign({ khoa, phienBanGoc }, cayThanhBang(giaPha));
+  function ghiLenSheet(url, khoa, phienBanGoc, giaPha, bangPhu) {
+    const body = Object.assign({ khoa, phienBanGoc }, cayThanhBang(giaPha), { bang: ghiBangPhu(bangPhu) });
     return fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -163,5 +222,5 @@
     }).then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
   }
 
-  return { cayThanhBang, bangThanhCay, docTuSheet, ghiLenSheet, COT_UU_TIEN };
+  return { cayThanhBang, bangThanhCay, docTuSheet, ghiLenSheet, bangThanhDs, dsThanhBang, docBangPhu, ghiBangPhu, BANG_PHU, COT_UU_TIEN };
 });

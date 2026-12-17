@@ -19,6 +19,21 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     { id: 'gold', label: 'Bảng vàng', duongDan: 'bang-vang' }
   ];
 
+  // ===== SỔ THU CHI / BẢNG TIN / BẢNG VÀNG: dữ liệu ở các trang tính phụ (dong-bo-sheet.js → BANG_PHU) =====
+  // Danh sách quỹ sửa trên trang tính "Quy"; khi Sheet chưa có trang này thì dùng 3 quỹ mặc định dưới đây.
+  const QUY_MAC_DINH = [
+    { ma: 'chung', ten: 'Quỹ Dòng họ chung', mucDich: 'Giỗ Tổ, tu sửa nhà thờ, mộ phần' },
+    { ma: 'khuyenHoc', ten: 'Quỹ Khuyến học', mucDich: 'Khen thưởng con cháu đỗ đạt' },
+    { ma: 'tuongTe', ten: 'Quỹ Tương tế', mucDich: 'Hiếu hỷ, giúp đỡ gia đình khó khăn' }
+  ];
+  const MA_QUY_KHUYEN_HOC = 'khuyenHoc';
+  const LOAI_BAI = { THONG_BAO: 'Thông báo', VINH_DANH: 'Vinh danh', TANG_LE: 'Tin buồn' };
+  const TRANG_THAI_KT = { CHO_DUYET: 'CHỜ DUYỆT', DA_DUYET: 'ĐÃ DUYỆT', TU_CHOI: 'ĐÃ TỪ CHỐI' };
+  const BANG_STATE = { Quy: 'quy', GiaoDich: 'giaoDich', BaiDang: 'baiDang', KhenThuong: 'khenThuong' };
+
+  // ===== NGÀY GIỖ: hiện ngọn nến khi ngày giỗ (âm lịch, hauSu.ngayGio "dd/mm") rơi vào hôm nay hoặc N ngày tới =====
+  const SO_NGAY_BAO_GIO = 7;
+
   return class Component extends DCLogic {
     constructor(props) {
       super(props);
@@ -59,6 +74,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const isMobileInit = typeof window !== 'undefined' && window.innerWidth <= 768;
       const loaded = this.loadSavedFamily();
       const route = this.docDuongDan();
+      const bangPhuMay = this.docBangPhuMay();
       this.state = {
         screen: route ? route.screen : 'tree',
         selKey: (route && route.ma) || (loaded.data && loaded.data.cuTo && loaded.data.cuTo.ma) || 'root',
@@ -84,59 +100,15 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         loadError: null,
         importNotice: null,
         memberModal: null, // { mode: 'edit'|'addChild'|'addSpouse', targetMa, targetName, targetGen, isRoot, isSpouse, confirmDelete, error, form: {...} }
-        funds: { chung: 128500000, kh: 45000000, tt: 12300000 },
-        transactions: [
-          { by: 'Ban Quản trị Chi I - Nhánh II', type: 'THU', amount: 12000000, reason: 'Thu quỹ giỗ Tổ — Nhánh 1 (Nguyễn Văn Truy)', at: '20/04/2026 10:15' },
-          { by: 'Ban Quản trị Chi I - Nhánh II', type: 'THU', amount: 8500000, reason: 'Thu quỹ giỗ Tổ — Nhánh 2 & Nhánh 3', at: '22/04/2026 14:02' },
-          { by: 'Ban Quản trị Chi I - Nhánh II', type: 'CHI', amount: 6800000, reason: 'Chi lễ vật, cỗ giỗ Tổ Chi I - Nhánh II', at: '12/05/2026 08:30' },
-          { by: 'Hệ thống (tự động)', type: 'CHI', amount: 1500000, reason: 'Thưởng khuyến học con cháu đỗ đạt', at: '15/06/2026 09:00' },
-          { by: 'Đại diện Nhánh 6', type: 'THU', amount: 5000000, reason: 'Công đức tu sửa nhà thờ & số hóa gia phả', at: '01/07/2026 16:45' }
-        ],
-        posts: [
-          {
-            id: 1,
-            type: 'ANNOUNCEMENT',
-            title: 'Hoàn thành số hóa phả đồ Dòng họ Nguyễn — Chi I - Nhánh II (V2)',
-            body: 'Ban Biên soạn Gia phả trân trọng thông báo đã nhập xong toàn bộ dữ liệu phả đồ 7 đời (198 thành viên trực hệ và 56 cụ bà/vợ) từ bản đối chiếu V2. Kính mời con cháu các nhánh 1 đến 6 kiểm tra các mục còn dấu "?" để tiếp tục hoàn thiện ngày sinh, ngày giỗ.',
-            author: 'Ban Biên soạn Gia phả Chi I - Nhánh II',
-            time: '17/12/2026'
-          },
-          {
-            id: 2,
-            type: 'ACHIEVEMENT',
-            title: 'Vinh danh con cháu các nhánh đạt thành tích học tập năm 2026',
-            body: 'Hội đồng Khuyến học Dòng họ Nguyễn (Chi I - Nhánh II) trân trọng biểu dương các cháu Đời 5, Đời 6 đạt thành tích xuất sắc trong năm học vừa qua.',
-            author: 'Hội đồng Khuyến học',
-            time: '15/06/2026',
-            likes: 12
-          }
-        ],
-        requests: [
-          {
-            id: 'r1',
-            name: 'Đại diện học sinh giỏi Đời 6 (Nhánh 1)',
-            gen: 6,
-            parent: 'Nhánh 1 - Nguyễn Văn Truy',
-            achievement: 'Đạt giải Học sinh giỏi cấp Tỉnh năm học 2025–2026',
-            reward: 2000000,
-            status: 'PENDING'
-          },
-          {
-            id: 'r2',
-            name: 'Đại diện tân sinh viên Đời 6 (Nhánh 6)',
-            gen: 6,
-            parent: 'Nhánh 6 - Nguyễn Văn Công',
-            achievement: 'Trúng tuyển Đại học chính quy đạt điểm cao 2026',
-            reward: 1500000,
-            status: 'PENDING'
-          }
-        ],
-        approvingId: null,
-        showSuccess: false,
-        lastApproved: null,
-        readIds: {},
-        likedIds: {},
-        condText: '',
+        // Sổ thu chi / Bảng tin / Bảng vàng: lấy từ Google Sheet; bản lưu trên máy dùng khi chưa tải được
+        quy: bangPhuMay.Quy || QUY_MAC_DINH,
+        giaoDich: bangPhuMay.GiaoDich || [],
+        baiDang: bangPhuMay.BaiDang || [],
+        khenThuong: bangPhuMay.KhenThuong || [],
+        formModal: null, // { loai: 'giaoDich' | 'baiDang' | 'khenThuong' | 'chiaBuon', gia: {...}, loi, idBai }
+        // Đã đọc / Đã thích chỉ lưu trên máy người xem (người xem không ghi được lên Sheet)
+        readIds: this.docDanhDau('daDoc'),
+        likedIds: this.docDanhDau('daThich'),
         sheetTrangThai: null // { loai: 'ok' | 'dang' | 'cho' | 'loi' | 'xungDot', text }
       };
     }
@@ -440,7 +412,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       this.setState({ sheetTrangThai: { loai: 'dang', text: 'Đang lưu lên Google Sheet…' } });
       this._hengioDongBo = setTimeout(() => {
         const guiDi = this._duLieuChoDongBo;
-        window.GiaPhaSheet.ghiLenSheet(this.SHEET_URL, khoa, this.docPhienBanSheet(), guiDi)
+        window.GiaPhaSheet.ghiLenSheet(this.SHEET_URL, khoa, this.docPhienBanSheet(), guiDi, this.layBangPhu())
           .then(kq => {
             if (kq && kq.ok) {
               this.luuPhienBanSheet(kq.phienBan);
@@ -509,6 +481,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       if (!this.SHEET_URL) return taiJson();
       return window.GiaPhaSheet.docTuSheet(this.SHEET_URL).then(kq => {
         this.luuPhienBanSheet(kq.phienBan);
+        this.apDungBangPhu(kq.bangPhu);
         if (kq.rong) {
           this.setState({ sheetTrangThai: { loai: 'cho', text: 'Google Sheet đang trống. Đang dùng "' + this.DATA_URL + '"; bấm "Lưu lên Google Sheet" để đẩy dữ liệu lên lần đầu.' } });
           return taiJson();
@@ -732,7 +705,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       }
 
       if (ngayGio) hs.ngayGioAmLich = ngayGio;
-      if (form.homNayLaNgayGio) hs.homNayLaNgayGio = true;
       if (noiAnTang) hs.noiAnTang = noiAnTang;
       if (nguoiThoCung) hs.nguoiThoCung = nguoiThoCung;
       if (tieuSu) hs.tieuSu = tieuSu;
@@ -784,7 +756,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
               daMat: daMat,
               ngayMat: hs.ngayMat || (hs.namMat && hs.namMat !== 'Chưa rõ' ? String(hs.namMat) : ''),
               ngayGioAmLich: hs.ngayGioAmLich || hs.ngayGio || '',
-              homNayLaNgayGio: !!hs.homNayLaNgayGio,
               noiAnTang: hs.noiAnTang || '',
               nguoiThoCung: hs.nguoiThoCung || '',
               tieuSu: hs.tieuSu || '',
@@ -821,7 +792,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
               daMat: false,
               ngayMat: '',
               ngayGioAmLich: '',
-              homNayLaNgayGio: false,
               noiAnTang: '',
               nguoiThoCung: '',
               tieuSu: '',
@@ -862,7 +832,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
               daMat: false,
               ngayMat: '',
               ngayGioAmLich: '',
-              homNayLaNgayGio: false,
               noiAnTang: '',
               nguoiThoCung: '',
               tieuSu: '',
@@ -1183,20 +1152,11 @@ window.createGiaPhaComponent = function (DCLogic, React) {
                   h('div', { style: { fontSize: 12.5, fontWeight: 700, color: '#8B0000', textTransform: 'uppercase', letterSpacing: 0.6 } }, 'Thông tin hậu sự & tiểu sử'),
                   h('div', { style: grid2 },
                     textField('Ngày / Năm mất', 'ngayMat', 'VD: 16/06/1997 hoặc 2010', false),
-                    textField('Ngày giỗ (Âm lịch)', 'ngayGioAmLich', 'VD: 22 tháng Năm (Âm lịch)', false)
+                    textField('Ngày giỗ (Âm lịch, dd/mm)', 'ngayGioAmLich', 'VD: 22/05 — để trống sẽ lấy ngày/tháng của ngày mất', false)
                   ),
                   h('div', { style: grid2 },
                     textField('Nơi an táng', 'noiAnTang', 'VD: Nghĩa trang dòng họ', false),
                     textField('Người bảo hộ nhang khói', 'nguoiThoCung', 'VD: Trưởng nam / con cháu', false)
-                  ),
-                  h('label', { style: { display: 'inline-flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, fontWeight: 600, color: '#8A6D1F' } },
-                    h('input', {
-                      type: 'checkbox',
-                      checked: !!f.homNayLaNgayGio,
-                      onChange: e => setField('homNayLaNgayGio', e.target.checked),
-                      style: { width: 17, height: 17, accentColor: '#D4AF37' }
-                    }),
-                    'Hiện biểu tượng ngọn nến (Hôm nay là ngày giỗ)'
                   ),
                   h('div', null,
                     h('label', { style: labelStyle }, 'Tiểu sử'),
@@ -1362,7 +1322,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           born: nguoi.namSinh,
           died: hauSu.namMat,
           deathDate: hauSu.ngayMat || '',
-          candle: !!hauSu.homNayLaNgayGio,
+          gioCon: this.soNgayDenGio(nguoi.hauSu),
+          candle: this.soNgayDenGio(nguoi.hauSu) >= 0,
           badge: !!nguoi.laQuanTriChi,
           chi,
           rel: nguoi.vaiVe || '',
@@ -1441,6 +1402,21 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         statusColor: deceased ? '#6C757D' : '#4C7A2E',
         gioDate: r.gio || ''
       });
+    }
+
+    // Số ngày còn tới ngày giỗ (0 = hôm nay; -1 = không trong SO_NGAY_BAO_GIO ngày tới / không rõ ngày giỗ).
+    // Lịch âm của các ngày tới được tính 1 lần mỗi ngày (am-lich.js).
+    soNgayDenGio(hauSu) {
+      const AL = typeof window !== 'undefined' && window.AmLich;
+      if (!hauSu || !AL) return -1;
+      const g = AL.docNgayGio(hauSu.ngayGio) || AL.docNgayGio(hauSu.ngayGioAmLich);
+      if (!g) return -1;
+      const homNay = new Date();
+      const khoa = homNay.toDateString();
+      if (!this._lichAm || this._lichAm.khoa !== khoa) {
+        this._lichAm = { khoa, lich: AL.lichSapToi(homNay, SO_NGAY_BAO_GIO) };
+      }
+      return AL.soNgayDenGio(g, this._lichAm.lich);
     }
 
     toggleCollapse(ma) {
@@ -1531,7 +1507,9 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const h = React.createElement;
       if (!m.candle) return null;
       return h('div', {
-        title: 'Hôm nay là ngày giỗ (theo lịch Âm)',
+        title: m.gioCon === 0
+          ? 'Hôm nay là ngày giỗ (' + m.gio + ' âm lịch)'
+          : 'Còn ' + m.gioCon + ' ngày đến ngày giỗ (' + m.gio + ' âm lịch)',
         style: {
           position: 'absolute',
           top: isVertical ? -9 : -11,
@@ -2783,42 +2761,276 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       });
     }
 
-    approve(r) {
-      if (this.state.approvingId) return;
-      this.setState({ approvingId: r.id });
-      setTimeout(() => {
-        this.setState(s => {
-          const newPost = {
-            id: Date.now(), type: 'ACHIEVEMENT', isNew: true, likes: 0,
-            title: 'Bảng vàng Khuyến học: Vinh danh ' + r.name,
-            body: 'Hội đồng Khuyến học trân trọng vinh danh ' + r.name + ' (Đời ' + r.gen + ') với thành tích: ' + r.achievement + '. Dòng họ đã trao thưởng ' + this.fmt(r.reward) + ' từ Quỹ Khuyến học 2026. Bài viết được hệ thống tạo tự động sau khi Admin phê duyệt.',
-            author: 'Hệ thống Khuyến học (tự động)', time: '17/12/2026 · vừa xong'
-          };
-          const posts = s.posts.slice();
-          posts.splice(1, 0, newPost);
-          return {
-            approvingId: null, showSuccess: true, lastApproved: r,
-            funds: Object.assign({}, s.funds, { kh: s.funds.kh - r.reward }),
-            requests: s.requests.map(x => x.id === r.id ? Object.assign({}, x, { status: 'APPROVED' }) : x),
-            transactions: [{ by: 'Hệ thống (giao dịch ACID)', type: 'CHI', amount: r.reward, reason: 'Thưởng khuyến học — ' + r.name, at: '17/12/2026 17:40' }].concat(s.transactions),
-            posts
-          };
-        });
-      }, 1800);
+    // ===== SỔ THU CHI / BẢNG TIN / BẢNG VÀNG (dữ liệu: state.quy, giaoDich, baiDang, khenThuong) =====
+    docBangPhuMay() {
+      try {
+        const raw = window.localStorage && window.localStorage.getItem(this.STORAGE_KEY + '_bangPhu');
+        const o = raw ? JSON.parse(raw) : {};
+        return o && typeof o === 'object' ? o : {};
+      } catch (e) {
+        return {};
+      }
     }
 
-    renderConfetti() {
-      const colors = ['#D4AF37', '#8B0000', '#2B2D42', '#E8C15A', '#B22222'];
-      return React.createElement('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', borderRadius: 18 } },
-        Array.from({ length: 36 }, (_, i) => React.createElement('div', {
-          key: i,
-          style: {
-            position: 'absolute', top: -24, left: ((i * 37) % 100) + '%',
-            width: 8, height: i % 2 ? 13 : 8, background: colors[i % 5],
-            borderRadius: i % 3 ? 2 : '50%',
-            animation: 'confettiFall ' + (2 + (i % 5) * 0.45) + 's linear ' + ((i % 7) * 0.28) + 's infinite'
-          }
-        }))
+    layBangPhu(st) {
+      const s = st || this.state;
+      return { Quy: s.quy, GiaoDich: s.giaoDich, BaiDang: s.baiDang, KhenThuong: s.khenThuong };
+    }
+
+    luuBangPhuMay(bp) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(this.STORAGE_KEY + '_bangPhu', JSON.stringify(bp));
+      } catch (e) {}
+    }
+
+    // Dữ liệu tải từ Sheet (Sheet là gốc). Trang tính chưa có → Quy mặc định, các bảng khác trống.
+    apDungBangPhu(bp) {
+      if (!bp) return;
+      const next = {
+        quy: bp.Quy || QUY_MAC_DINH,
+        giaoDich: bp.GiaoDich || [],
+        baiDang: bp.BaiDang || [],
+        khenThuong: bp.KhenThuong || []
+      };
+      this.setState(next);
+      this.luuBangPhuMay(this.layBangPhu(next));
+    }
+
+    // Người có quyền sửa thay đổi sổ quỹ / bài đăng / khen thưởng → lưu trên máy + đồng bộ Sheet như cây gia phả
+    capNhatBangPhu(patch, thongBao) {
+      this.setState(Object.assign({}, patch, thongBao ? { importNotice: { type: 'ok', text: thongBao } } : {}), () => {
+        this.luuBangPhuMay(this.layBangPhu());
+        if (this.state.giaPha) this.dayLenSheet(this.state.giaPha);
+      });
+    }
+
+    docDanhDau(loai) {
+      try {
+        const o = JSON.parse((window.localStorage && window.localStorage.getItem(this.STORAGE_KEY + '_' + loai)) || '{}');
+        return o && typeof o === 'object' ? o : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    datDanhDau(loai, khoaState, id, giaTri) {
+      this.setState(st => {
+        const m = Object.assign({}, st[khoaState]);
+        if (giaTri) m[id] = true; else delete m[id];
+        try {
+          if (window.localStorage) window.localStorage.setItem(this.STORAGE_KEY + '_' + loai, JSON.stringify(m));
+        } catch (e) {}
+        return { [khoaState]: m };
+      });
+    }
+
+    taoId() {
+      return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    }
+
+    homNayStr() {
+      const d = new Date();
+      return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+    }
+
+    docSoTien(v) {
+      const n = parseInt(String(v === undefined || v === null ? '' : v).replace(/[^\d]/g, ''), 10);
+      return isNaN(n) ? 0 : n;
+    }
+
+    soDuQuy(ma) {
+      return (this.state.giaoDich || []).reduce((tong, t) => {
+        if (t.quy !== ma) return tong;
+        const so = this.docSoTien(t.soTien);
+        return tong + (t.loai === 'CHI' ? -so : so);
+      }, 0);
+    }
+
+    tenQuy(ma) {
+      const q = (this.state.quy || []).find(x => x.ma === ma);
+      return q ? q.ten : (ma || 'Chưa chọn quỹ');
+    }
+
+    quyKhuyenHoc() {
+      const ds = this.state.quy || [];
+      return ds.find(q => q.ma === MA_QUY_KHUYEN_HOC) || ds.find(q => /khuyến học/i.test(String(q.ten || ''))) || null;
+    }
+
+    // Duyệt khen thưởng: đổi trạng thái + ghi giao dịch CHI từ Quỹ Khuyến học + đăng bài vinh danh (1 lần lưu)
+    duyetKhenThuong(r) {
+      const s = this.state;
+      const q = this.quyKhuyenHoc();
+      const soTien = this.docSoTien(r.soTien);
+      const ngay = this.homNayStr();
+      const patch = {
+        khenThuong: s.khenThuong.map(x => (x.id === r.id ? Object.assign({}, x, { trangThai: 'DA_DUYET' }) : x)),
+        baiDang: [{
+          id: this.taoId(), ngay, loai: 'VINH_DANH', tacGia: 'Ban Khuyến học',
+          tieuDe: 'Vinh danh ' + r.ten,
+          noiDung: r.ten + (r.doi ? ' (Đời ' + r.doi + (r.nhanh ? ', ' + r.nhanh : '') + ')' : '') + ': ' + (r.thanhTich || '') +
+            (soTien && q ? '. Dòng họ trao thưởng ' + this.fmt(soTien) + ' từ ' + q.ten + '.' : '')
+        }].concat(s.baiDang)
+      };
+      if (soTien && q) {
+        patch.giaoDich = [{
+          id: this.taoId(), ngay, quy: q.ma, loai: 'CHI', soTien,
+          noiDung: 'Thưởng khuyến học — ' + r.ten, nguoi: 'Ban Khuyến học'
+        }].concat(s.giaoDich);
+      }
+      this.capNhatBangPhu(patch, 'Đã duyệt khen thưởng cho ' + r.ten +
+        (patch.giaoDich ? ', ghi chi ' + this.fmt(soTien) + ' từ ' + q.ten : '') + ' và đăng bài vinh danh lên Bảng tin.');
+    }
+
+    tuChoiKhenThuong(r) {
+      this.capNhatBangPhu({
+        khenThuong: this.state.khenThuong.map(x => (x.id === r.id ? Object.assign({}, x, { trangThai: 'TU_CHOI' }) : x))
+      }, 'Đã từ chối đề xuất khen thưởng của ' + r.ten + '.');
+    }
+
+    xoaBanGhi(bang, id, nhan) {
+      if (typeof window !== 'undefined' && window.confirm && !window.confirm('Xóa ' + nhan + '? Thao tác này không hoàn tác được.')) return;
+      const k = BANG_STATE[bang];
+      this.capNhatBangPhu({ [k]: (this.state[k] || []).filter(x => x.id !== id) }, 'Đã xóa ' + nhan + '.');
+    }
+
+    // ----- Form thêm giao dịch / bài đăng / khen thưởng / lời chia buồn -----
+    cauHinhForm(loai) {
+      const s = this.state;
+      const chon = (o) => Object.keys(o).map(k => ({ giaTri: k, nhan: o[k] }));
+      const cfg = {
+        giaoDich: {
+          tieuDe: 'Thêm giao dịch',
+          truong: [
+            { khoa: 'quy', nhan: 'Quỹ', kieu: 'chon', luaChon: (s.quy || []).map(q => ({ giaTri: q.ma, nhan: q.ten })) },
+            { khoa: 'loai', nhan: 'Loại', kieu: 'chon', luaChon: [{ giaTri: 'THU', nhan: 'Thu (+)' }, { giaTri: 'CHI', nhan: 'Chi (−)' }] },
+            { khoa: 'soTien', nhan: 'Số tiền (VNĐ)', batBuoc: true, goiY: 'VD: 5000000' },
+            { khoa: 'noiDung', nhan: 'Nội dung', batBuoc: true, goiY: 'VD: Thu quỹ giỗ Tổ — Nhánh 1' },
+            { khoa: 'nguoi', nhan: 'Người thực hiện', goiY: 'VD: Ban Quản trị' },
+            { khoa: 'ngay', nhan: 'Ngày (dd/mm/yyyy)' }
+          ],
+          macDinh: { quy: (s.quy && s.quy[0] && s.quy[0].ma) || '', loai: 'THU', ngay: this.homNayStr() }
+        },
+        baiDang: {
+          tieuDe: 'Đăng bài lên Bảng tin',
+          truong: [
+            { khoa: 'loai', nhan: 'Loại bài', kieu: 'chon', luaChon: chon(LOAI_BAI) },
+            { khoa: 'tieuDe', nhan: 'Tiêu đề', batBuoc: true },
+            { khoa: 'noiDung', nhan: 'Nội dung', kieu: 'dai' },
+            { khoa: 'tacGia', nhan: 'Người đăng', goiY: 'VD: Ban Biên soạn Gia phả' },
+            { khoa: 'ngay', nhan: 'Ngày (dd/mm/yyyy)' }
+          ],
+          macDinh: { loai: 'THONG_BAO', ngay: this.homNayStr() }
+        },
+        khenThuong: {
+          tieuDe: 'Thêm đề xuất khen thưởng',
+          truong: [
+            { khoa: 'ten', nhan: 'Họ tên', batBuoc: true },
+            { khoa: 'doi', nhan: 'Đời', goiY: 'VD: 6' },
+            { khoa: 'nhanh', nhan: 'Nhánh / Cha mẹ', goiY: 'VD: Nhánh 1 - Nguyễn Văn Truy' },
+            { khoa: 'thanhTich', nhan: 'Thành tích', kieu: 'dai', batBuoc: true },
+            { khoa: 'soTien', nhan: 'Mức thưởng đề xuất (VNĐ)', goiY: 'VD: 2000000' }
+          ],
+          macDinh: { trangThai: 'CHO_DUYET' }
+        },
+        chiaBuon: {
+          tieuDe: 'Ghi lời chia buồn',
+          truong: [
+            { khoa: 'nguoi', nhan: 'Người gửi', batBuoc: true, goiY: 'VD: Gia đình ông Nguyễn Văn A' },
+            { khoa: 'loi', nhan: 'Lời chia buồn', kieu: 'dai', batBuoc: true }
+          ],
+          macDinh: {}
+        }
+      };
+      return cfg[loai];
+    }
+
+    moForm(loai, idBai) {
+      const cfg = this.cauHinhForm(loai);
+      if (!cfg) return;
+      this.setState({ formModal: { loai, idBai: idBai || null, gia: Object.assign({}, cfg.macDinh), loi: null } });
+    }
+
+    luuForm(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const fm = this.state.formModal;
+      if (!fm) return;
+      const cfg = this.cauHinhForm(fm.loai);
+      const g = {};
+      Object.keys(fm.gia).forEach(k => { g[k] = typeof fm.gia[k] === 'string' ? fm.gia[k].trim() : fm.gia[k]; });
+      const thieu = cfg.truong.find(t => t.batBuoc && !g[t.khoa]);
+      if (thieu) {
+        this.setState({ formModal: Object.assign({}, fm, { loi: 'Vui lòng nhập "' + thieu.nhan + '".' }) });
+        return;
+      }
+      const s = this.state;
+      if (fm.loai === 'giaoDich') {
+        const soTien = this.docSoTien(g.soTien);
+        if (!soTien) {
+          this.setState({ formModal: Object.assign({}, fm, { loi: 'Số tiền phải lớn hơn 0.' }) });
+          return;
+        }
+        const tx = { id: this.taoId(), ngay: g.ngay || this.homNayStr(), quy: g.quy, loai: g.loai === 'CHI' ? 'CHI' : 'THU', soTien, noiDung: g.noiDung, nguoi: g.nguoi || '' };
+        this.capNhatBangPhu({ giaoDich: [tx].concat(s.giaoDich), formModal: null }, 'Đã thêm giao dịch ' + (tx.loai === 'THU' ? 'thu ' : 'chi ') + this.fmt(soTien) + ' vào ' + this.tenQuy(tx.quy) + '.');
+      } else if (fm.loai === 'baiDang') {
+        const bai = { id: this.taoId(), ngay: g.ngay || this.homNayStr(), loai: LOAI_BAI[g.loai] ? g.loai : 'THONG_BAO', tieuDe: g.tieuDe, noiDung: g.noiDung || '', tacGia: g.tacGia || '' };
+        this.capNhatBangPhu({ baiDang: [bai].concat(s.baiDang), formModal: null }, 'Đã đăng bài "' + bai.tieuDe + '".');
+      } else if (fm.loai === 'khenThuong') {
+        const kt = { id: this.taoId(), ngay: this.homNayStr(), ten: g.ten, doi: this.docSoTien(g.doi) || '', nhanh: g.nhanh || '', thanhTich: g.thanhTich, soTien: this.docSoTien(g.soTien), trangThai: 'CHO_DUYET' };
+        this.capNhatBangPhu({ khenThuong: [kt].concat(s.khenThuong), formModal: null }, 'Đã thêm đề xuất khen thưởng cho ' + kt.ten + '.');
+      } else if (fm.loai === 'chiaBuon') {
+        const dong = g.nguoi.replace(/[\r\n]+/g, ' ') + ': ' + g.loi.replace(/[\r\n]+/g, ' ');
+        this.capNhatBangPhu({
+          baiDang: s.baiDang.map(b => (b.id === fm.idBai ? Object.assign({}, b, { chiaBuon: (b.chiaBuon ? b.chiaBuon + '\n' : '') + dong }) : b)),
+          formModal: null
+        }, 'Đã ghi lời chia buồn của ' + g.nguoi + '.');
+      }
+    }
+
+    renderFormModal() {
+      const fm = this.state.formModal;
+      if (!fm) return null;
+      const cfg = this.cauHinhForm(fm.loai);
+      const h = React.createElement;
+      const dong = () => this.setState({ formModal: null });
+      const datGia = (k, v) => this.setState(st => ({ formModal: Object.assign({}, st.formModal, { gia: Object.assign({}, st.formModal.gia, { [k]: v }), loi: null }) }));
+      const labelStyle = { display: 'block', fontSize: 12.5, fontWeight: 700, color: '#2B2D42', marginBottom: 6 };
+      const inputStyle = {
+        width: '100%', minHeight: 42, boxSizing: 'border-box', border: '1.5px solid #E5DED2', borderRadius: 10,
+        padding: '8px 12px', fontSize: 13.5, fontFamily: "'Be Vietnam Pro', sans-serif", background: '#FFFFFF', color: '#2B2D42'
+      };
+      const nutStyle = (chinh) => ({
+        minHeight: 46, padding: '0 20px', borderRadius: 10, fontSize: 14, fontWeight: 700, cursor: 'pointer',
+        fontFamily: "'Be Vietnam Pro', sans-serif",
+        border: chinh ? 'none' : '1.5px solid #E5DED2', background: chinh ? '#8B0000' : '#FFFFFF', color: chinh ? '#FFFFFF' : '#2B2D42'
+      });
+      return h('div', { className: 'gp-modal-overlay', onClick: dong },
+        h('div', { className: 'gp-modal-card', onClick: e => e.stopPropagation() },
+          h('div', {
+            style: { background: '#8B0000', borderBottom: '3px solid #D4AF37', padding: '16px 22px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12 }
+          },
+            h('div', { style: { fontFamily: "'Playfair Display', serif", fontSize: 20, fontWeight: 700, color: '#FFFFFF' } }, cfg.tieuDe),
+            h('button', {
+              type: 'button', onClick: dong,
+              style: { minWidth: 40, minHeight: 40, borderRadius: 10, border: '1px solid rgba(212,175,55,0.5)', background: 'rgba(255,255,255,0.12)', color: '#FFFFFF', fontSize: 18, cursor: 'pointer' }
+            }, '✕')
+          ),
+          h('form', { onSubmit: e => this.luuForm(e), style: { padding: '20px 22px', overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 14 } },
+            fm.loi ? h('div', { style: { background: '#FDECEC', border: '1px solid #E5A3A3', color: '#8B0000', borderRadius: 10, padding: '10px 14px', fontSize: 13, fontWeight: 600 } }, fm.loi) : null,
+            cfg.truong.map(t => h('div', { key: t.khoa },
+              h('label', { style: labelStyle }, t.nhan, t.batBuoc ? h('span', { style: { color: '#8B0000' } }, ' *') : null),
+              t.kieu === 'chon'
+                ? h('select', { value: fm.gia[t.khoa] || '', onChange: e => datGia(t.khoa, e.target.value), style: inputStyle },
+                    t.luaChon.map(o => h('option', { key: o.giaTri, value: o.giaTri }, o.nhan)))
+                : t.kieu === 'dai'
+                  ? h('textarea', { value: fm.gia[t.khoa] || '', placeholder: t.goiY || '', onChange: e => datGia(t.khoa, e.target.value), style: Object.assign({}, inputStyle, { minHeight: 96, resize: 'vertical', lineHeight: 1.5 }) })
+                  : h('input', { type: 'text', value: fm.gia[t.khoa] || '', placeholder: t.goiY || '', onChange: e => datGia(t.khoa, e.target.value), style: inputStyle })
+            )),
+            h('div', { style: { display: 'flex', gap: 10, justifyContent: 'flex-end', flexWrap: 'wrap', marginTop: 4 } },
+              h('button', { type: 'button', onClick: dong, style: nutStyle(false) }, 'Hủy'),
+              h('button', { type: 'submit', style: nutStyle(true) }, 'Lưu')
+            )
+          )
+        )
       );
     }
 
@@ -2826,7 +3038,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const s = this.state;
       const role = this.props.role || 'SUPER_ADMIN';
       const showCandles = this.props.showCandles !== false;
-      const isSuper = role === 'SUPER_ADMIN';
       const canSeeSensitive = role !== 'MEMBER';
       const canEditTree = role !== 'MEMBER';
       const roleLabels = {
@@ -2959,81 +3170,87 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         { label: 'An táng tại', value: sel.grave || 'Chưa cập nhật' }
       ] : [];
 
-      const fundCards = [
-        { name: 'Quỹ Dòng họ chung', amount: this.fmt(s.funds.chung), note: 'Giỗ Tổ, tu sửa nhà thờ, mộ phần', accent: '#8B0000' },
-        { name: 'Quỹ Khuyến học 2026', amount: this.fmt(s.funds.kh), note: 'Khen thưởng con cháu đỗ đạt', accent: '#D4AF37' },
-        { name: 'Quỹ Tương tế', amount: this.fmt(s.funds.tt), note: 'Hiếu hỷ, giúp đỡ gia đình khó khăn', accent: '#2B2D42' }
-      ];
-
-      const txRows = s.transactions.map((t, i) => ({
-        no: String(i + 1).padStart(2, '0'),
-        by: t.by,
-        typeLabel: t.type === 'THU' ? 'THU' : 'CHI',
-        typeColor: t.type === 'THU' ? '#1D5FA8' : '#8B0000',
-        amountLabel: (t.type === 'THU' ? '+' : '−') + this.fmt(t.amount),
-        reason: t.reason, at: t.at,
-        rowBg: i === 0 && t.by.indexOf('ACID') >= 0 ? '#FDF6E3' : '#FFFFFF'
+      // ----- Sổ thu chi: số dư mỗi quỹ = tổng THU − tổng CHI của quỹ đó -----
+      const mauQuy = ['#8B0000', '#D4AF37', '#2B2D42', '#4C7A2E', '#1D5FA8'];
+      const fundCards = (s.quy || []).map((q, i) => ({
+        name: q.ten || q.ma, amount: this.fmt(this.soDuQuy(q.ma)), note: q.mucDich || '', accent: mauQuy[i % mauQuy.length]
       }));
 
-      const feedPosts = s.posts.map(p => {
-        const isFuneral = p.type === 'FUNERAL';
-        const isJoy = p.type === 'ACHIEVEMENT';
-        const isAnnouncement = p.type === 'ANNOUNCEMENT';
+      const txRows = (s.giaoDich || []).map((t, i) => {
+        const laThu = t.loai !== 'CHI';
+        return {
+          no: String(i + 1).padStart(2, '0'),
+          by: t.nguoi || '—',
+          typeLabel: laThu ? 'THU' : 'CHI',
+          typeColor: laThu ? '#1D5FA8' : '#8B0000',
+          amountLabel: (laThu ? '+' : '−') + this.fmt(this.docSoTien(t.soTien)),
+          reason: t.noiDung || '', quyTen: this.tenQuy(t.quy), at: t.ngay || '',
+          rowBg: '#FFFFFF',
+          canSua: canEditTree,
+          xoa: () => this.xoaBanGhi('GiaoDich', t.id, 'giao dịch "' + (t.noiDung || '') + '"')
+        };
+      });
+
+      // ----- Bảng tin: tin buồn ghim đầu trang -----
+      const baiSapXep = (s.baiDang || []).slice().sort((x, y) => (y.loai === 'TANG_LE') - (x.loai === 'TANG_LE'));
+      const feedPosts = baiSapXep.map(p => {
+        const isFuneral = p.loai === 'TANG_LE';
+        const isJoy = p.loai === 'VINH_DANH';
+        const isAnnouncement = !isFuneral && !isJoy;
         const liked = !!s.likedIds[p.id];
-        return Object.assign({}, p, {
+        const condolences = String(p.chiaBuon || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => {
+          const i = x.indexOf(':');
+          return i > 0 ? { by: x.slice(0, i).trim(), text: x.slice(i + 1).trim() } : { by: '', text: x };
+        });
+        return {
+          id: p.id,
+          title: p.tieuDe || '', body: p.noiDung || '', author: p.tacGia || 'Ban Quản trị', time: p.ngay || '',
           isFuneral, isJoy, isAnnouncement,
-          isNew: !!p.isNew,
           isRead: !!s.readIds[p.id],
           notRead: !s.readIds[p.id],
-          likeCount: (p.likes || 0) + (liked ? 1 : 0),
+          likeLabel: liked ? '♥ Đã chúc mừng' : '♡ Chúc mừng',
+          condolences,
+          hasCondolences: condolences.length > 0,
           cardStyle: 'background: #FFFFFF; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 10px rgba(43,45,66,0.06);' +
             (isFuneral ? 'border: 1px solid #2B2D42;' : isJoy ? 'border: 2px solid #D4AF37;' : 'border: 1px solid #E5DED2;'),
           titleStyle: 'margin: 8px 0 0; font-size: 18px; font-weight: 700; line-height: 1.4; color: #2B2D42;' +
             (isFuneral ? "font-family: 'Playfair Display', serif;" : ''),
           likeStyle: 'margin-top: 12px; min-height: 48px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; padding: 0 18px; font-family: \'Be Vietnam Pro\', sans-serif;' +
             (liked ? 'background: #8B0000; color: #FFFFFF; border: none;' : 'background: #FFFFFF; color: #8B0000; border: 1.5px solid #8B0000;'),
-          toggleLike: () => this.setState(st => ({ likedIds: Object.assign({}, st.likedIds, { [p.id]: !st.likedIds[p.id] }) })),
-          markRead: () => this.setState(st => ({ readIds: Object.assign({}, st.readIds, { [p.id]: true }) })),
-          sendCond: () => {
-            const text = this.state.condText.trim();
-            if (!text) return;
-            this.setState(st => ({
-              condText: '',
-              posts: st.posts.map(x => x.id === p.id ? Object.assign({}, x, { condolences: (x.condolences || []).concat([{ by: 'Bạn (Quản trị tối cao)', text }]) }) : x)
-            }));
-          },
-          condolences: p.condolences || []
-        });
+          toggleLike: () => this.datDanhDau('daThich', 'likedIds', p.id, !s.likedIds[p.id]),
+          markRead: () => this.datDanhDau('daDoc', 'readIds', p.id, true),
+          canSua: canEditTree,
+          ghiChiaBuon: () => this.moForm('chiaBuon', p.id),
+          xoa: () => this.xoaBanGhi('BaiDang', p.id, 'bài "' + (p.tieuDe || '') + '"')
+        };
       });
 
-      const reqRows = s.requests.map(r => {
-        const isLoading = s.approvingId === r.id;
-        const pending = r.status === 'PENDING';
-        return Object.assign({}, r, {
-          rewardLabel: this.fmt(r.reward),
-          isLoading,
-          showActions: pending && role !== 'MEMBER',
-          statusLabel: pending ? 'CHỜ DUYỆT' : (r.status === 'APPROVED' ? 'ĐÃ DUYỆT' : 'ĐÃ TỪ CHỐI'),
+      // ----- Bảng vàng: đề xuất khen thưởng -----
+      const reqRows = (s.khenThuong || []).map(r => {
+        const tt = TRANG_THAI_KT[r.trangThai] ? r.trangThai : 'CHO_DUYET';
+        const pending = tt === 'CHO_DUYET';
+        return {
+          id: r.id,
+          name: r.ten || '', genLabel: r.doi ? 'Đời ' + r.doi : '', parent: r.nhanh || '', achievement: r.thanhTich || '',
+          rewardLabel: this.fmt(this.docSoTien(r.soTien)),
+          showActions: pending && canEditTree,
+          statusLabel: TRANG_THAI_KT[tt],
           badgeStyle: 'font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: 0.5px;' +
             (pending ? 'background: #FDF6E3; color: #8A6D1F; border: 1px solid #D4AF37;'
-              : r.status === 'APPROVED' ? 'background: #EAF3E3; color: #4C7A2E; border: 1px solid #7BA05B;'
+              : tt === 'DA_DUYET' ? 'background: #EAF3E3; color: #4C7A2E; border: 1px solid #7BA05B;'
               : 'background: #F0EFED; color: #6C757D; border: 1px solid #D5D3CE;'),
-          approveLabel: isLoading ? 'Đang xử lý liên thông…' : 'DUYỆT & CẤP THƯỞNG',
-          approveStyle: 'min-height: 52px; border-radius: 12px; font-size: 13px; font-weight: 700; padding: 0 18px; font-family: \'Be Vietnam Pro\', sans-serif; border: 2px solid #D4AF37; background: #8B0000; color: #FFFFFF;' +
-            (isLoading ? 'opacity: 0.85; cursor: wait;' : 'cursor: pointer;'),
-          approve: () => { if (!isLoading && pending) this.approve(r); },
-          reject: () => { if (pending && !isLoading) this.setState(st => ({ requests: st.requests.map(x => x.id === r.id ? Object.assign({}, x, { status: 'REJECTED' }) : x) })); }
-        });
+          approveLabel: 'DUYỆT & CẤP THƯỞNG',
+          approveStyle: 'min-height: 52px; border-radius: 12px; font-size: 13px; font-weight: 700; padding: 0 18px; font-family: \'Be Vietnam Pro\', sans-serif; border: 2px solid #D4AF37; background: #8B0000; color: #FFFFFF; cursor: pointer;',
+          approve: () => { if (pending) this.duyetKhenThuong(r); },
+          reject: () => { if (pending) this.tuChoiKhenThuong(r); },
+          canSua: canEditTree,
+          xoa: () => this.xoaBanGhi('KhenThuong', r.id, 'đề xuất khen thưởng của ' + (r.ten || ''))
+        };
       });
+      const quyKH = this.quyKhuyenHoc();
 
-      const la = s.lastApproved;
-      const successLines = la ? [
-        { text: 'Đã ghi nhận Bảng vàng Khuyến học cho ' + la.name + ' (Đời ' + la.gen + ').' },
-        { text: 'Đã tự động xuất quỹ chi: −' + this.fmt(la.reward) + ' từ Quỹ Khuyến học 2026.' },
-        { text: 'Đã tự động đăng bài vinh danh lên Bảng tin Dòng họ.' }
-      ] : [];
-
-      const bioDisplay = sel.bio || sel.note || 'Chưa có tiểu sử chi tiết. Bấm "Cập nhật tư liệu" hoặc "Sửa thông tin" để bổ sung.';
+      // Chỉ hiện tiểu sử thật; ghi chú đối chiếu phả đồ (ghiChu) là ghi chú nội bộ, không đưa vào đây
+      const bioDisplay = sel.bio || 'Chưa có tiểu sử.' + (canEditTree ? ' Bấm "Sửa" để bổ sung.' : '');
       const svgObj = (s.screen === 'svg' && hasFamily)
         ? this.buildTraditionalSvg(giaPha, {
             showOrnaments: s.svgShowOrnaments,
@@ -3198,18 +3415,20 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         sel: Object.assign({}, sel, { bio: bioDisplay, custodian: sel.custodian || 'Chưa cập nhật' }),
         selDrawerRows, selRows, selCoreRows,
         selLiving: !sel.deceased, selDeceased: sel.deceased,
-        canEditExtended: isSuper,
         maskNote: canSeeSensitive ? 'Bạn có quyền xem đầy đủ thông tin nhạy cảm (vai trò quản trị).' : 'Các trường nhạy cảm được che mờ vì bạn không thuộc cấp trực hệ có quyền xem.',
-        canManageFunds: isSuper,
         fundCards, txRows, feedPosts,
-        condText: s.condText,
-        onCondChange: e => this.setState({ condText: e.target.value }),
-        khBalance: this.fmt(s.funds.kh),
+        khBalance: quyKH ? this.fmt(this.soDuQuy(quyKH.ma)) : 'Chưa có quỹ',
+        khTen: quyKH ? quyKH.ten : 'Quỹ Khuyến học',
+        canEdit: canEditTree,
+        hasTx: txRows.length > 0, noTx: txRows.length === 0,
+        hasPosts: feedPosts.length > 0, noPosts: feedPosts.length === 0,
+        hasReqs: reqRows.length > 0, noReqs: reqRows.length === 0,
+        moFormGiaoDich: () => this.moForm('giaoDich'),
+        moFormBaiDang: () => this.moForm('baiDang'),
+        moFormKhenThuong: () => this.moForm('khenThuong'),
+        formModal: s.formModal ? this.renderFormModal() : null,
+        hasSheetCanhBao: !!(this.SHEET_URL && s.sheetTrangThai && s.sheetTrangThai.loai !== 'ok' && s.sheetTrangThai.loai !== 'dang'),
         reqRows,
-        showSuccess: s.showSuccess,
-        successLines,
-        confetti: s.showSuccess ? this.renderConfetti() : null,
-        closeSuccess: () => this.setState({ showSuccess: false, screen: 'feed' })
       };
     }
   };

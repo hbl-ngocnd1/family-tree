@@ -45,6 +45,12 @@ Mã theo **đường dẫn phả hệ**. Nguồn quy tắc duy nhất: `ma-thanh
   - `google-apps-script/Code.gs`: chạy trong Sheet.
   - `cau-hinh.js`: chứa `sheetUrl`.
 - Bảng `ThanhVien` có mỗi người (kể cả vợ/chồng) một dòng. Cây dựng lại từ cột `ma`, nên thêm hoặc sửa trên Sheet thì phải đặt mã đúng quy tắc. Trường lồng nhau đặt tên cột có dấu chấm, ví dụ `hauSu.ngayMat`.
+- Bảng phụ (danh sách trong `BANG_PHU` của `dong-bo-sheet.js` và `Code.gs`), mỗi dòng là một bản ghi:
+  - `Quy` (ma, ten, mucDich): danh sách quỹ. Sửa trực tiếp trên Sheet. Chưa có trang này thì app dùng 3 quỹ mặc định (`QUY_MAC_DINH` trong `app.js`).
+  - `GiaoDich` (id, ngay, quy, loai THU/CHI, soTien, noiDung, nguoi): số dư mỗi quỹ = tổng THU − tổng CHI, không lưu riêng.
+  - `BaiDang` (id, ngay, loai THONG_BAO/VINH_DANH/TANG_LE, tieuDe, noiDung, tacGia, chiaBuon): `chiaBuon` mỗi dòng có dạng `Người gửi: lời chia buồn`.
+  - `KhenThuong` (id, ngay, ten, doi, nhanh, thanhTich, soTien, trangThai CHO_DUYET/DA_DUYET/TU_CHOI): duyệt thì tự thêm giao dịch CHI từ quỹ `khuyenHoc` và bài VINH_DANH.
+  - Người xem chỉ đọc. "Đã đọc" và "Chúc mừng" chỉ lưu trên máy người xem (`localStorage`). Thêm/xóa cần khóa ghi.
 - Bảng `ThongTin` chứa `dongHo`, `chiNhanh`… và `phienBan` (Apps Script tự tăng sau mỗi lần ghi, kể cả khi sửa tay).
 - App đọc Sheet khi mở trang. Mỗi lần thêm/sửa/xóa (`persistGiaPha`), app lưu trên máy rồi đẩy toàn bộ lên Sheet sau 0,8 giây.
   - Nếu Sheet đã đổi phiên bản: báo xung đột, không ghi đè. Người dùng chọn "Tải lại" hoặc "Ghi đè".
@@ -64,3 +70,8 @@ Mã theo **đường dẫn phả hệ**. Nguồn quy tắc duy nhất: `ma-thanh
 ### Lưu ý
 - Ai có URL đều **đọc** được dữ liệu; chỉ người có `KHOA_GHI` mới **ghi** được. Khóa không đưa vào code. Trong app, khóa chỉ giữ ở `sessionStorage` (mất khi đóng tab), vì `hbl-ngocnd1.github.io` dùng chung origin với các trang Pages khác của tài khoản.
 - `gia-pha.json` không còn tự cập nhật; nó chỉ là dữ liệu khởi tạo khi Sheet còn trống. Bản sao dữ liệu nằm trên Google Sheet (có lịch sử phiên bản của Google).
+
+## Ngày giỗ & ngọn nến
+- `am-lich.js` đổi dương ⇄ âm (thuật toán Hồ Ngọc Đức, UTC+7).
+- Ngày giỗ lấy từ `hauSu.ngayGio` hoặc `hauSu.ngayGioAmLich` dạng `dd/mm`, coi là **âm lịch**.
+- Nến hiện khi ngày giỗ rơi vào hôm nay hoặc `SO_NGAY_BAO_GIO` (7) ngày tới. Không còn cờ đánh tay.
