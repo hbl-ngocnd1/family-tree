@@ -45,7 +45,7 @@ Dữ liệu thật chỉ nằm trên Google Sheet. Repo không còn `gia-pha.jso
 - Các file liên quan:
   - `dong-bo-sheet.js`: chuyển cây ⇄ bảng, gọi Web App.
   - `google-apps-script/Code.gs`: chạy trong Sheet.
-  - `cau-hinh.js`: chứa `sheetUrl`.
+  - `cau-hinh.js`: chứa `sheetUrl` (Web App) và `sheetEditUrl` (link mở bảng tính để sửa tay; chỉ nhận `https://docs.google.com/spreadsheets/...`, để trống thì ẩn nút "Mở Google Sheet").
 - Bảng `ThanhVien` có mỗi người (kể cả vợ/chồng) một dòng. Cây dựng lại từ cột `ma`, nên thêm hoặc sửa trên Sheet thì phải đặt mã đúng quy tắc. Trường lồng nhau đặt tên cột có dấu chấm, ví dụ `hauSu.ngayMat`.
 - Bảng phụ (danh sách trong `BANG_PHU` của `dong-bo-sheet.js` và `Code.gs`), mỗi dòng là một bản ghi:
   - `Quy` (ma, ten, mucDich): danh sách quỹ. Sửa trực tiếp trên Sheet. Chưa có trang này thì app dùng 3 quỹ mặc định (`QUY_MAC_DINH` trong `app.js`).
