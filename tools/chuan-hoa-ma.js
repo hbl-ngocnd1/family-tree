@@ -1,16 +1,21 @@
 #!/usr/bin/env node
-// Kiểm tra / đánh lại mã thành viên trong gia-pha.json theo quy tắc ở ma-thanh-vien.js
+// Kiểm tra / đánh lại mã thành viên trong một file JSON gia phả theo quy tắc ở ma-thanh-vien.js
+// (dữ liệu thật nằm trên Google Sheet; file JSON chỉ dùng để nạp ban đầu, không đưa vào git)
 //
-//   node tools/chuan-hoa-ma.js            # chỉ kiểm tra, báo mã sai (exit 1 nếu có)
-//   node tools/chuan-hoa-ma.js --ghi      # đánh lại mã và ghi đè gia-pha.json
-//   node tools/chuan-hoa-ma.js --ghi duong/dan/khac.json
+//   node tools/chuan-hoa-ma.js du-lieu.json         # chỉ kiểm tra, báo mã sai (exit 1 nếu có)
+//   node tools/chuan-hoa-ma.js --ghi du-lieu.json   # đánh lại mã và ghi đè file
 const fs = require('fs');
 const path = require('path');
 const { chuanHoaMa, kiemTraMa } = require('../ma-thanh-vien.js');
 
 const args = process.argv.slice(2);
 const ghi = args.includes('--ghi');
-const file = path.resolve(args.find(a => !a.startsWith('--')) || path.join(__dirname, '..', 'gia-pha.json'));
+const tenFile = args.find(a => !a.startsWith('--'));
+if (!tenFile) {
+  console.error('Cần đường dẫn file JSON. VD: node tools/chuan-hoa-ma.js du-lieu.json');
+  process.exit(2);
+}
+const file = path.resolve(tenFile);
 
 const data = JSON.parse(fs.readFileSync(file, 'utf8'));
 const loi = kiemTraMa(data.cuTo);

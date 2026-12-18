@@ -14,18 +14,20 @@ Mã theo **đường dẫn phả hệ**. Nguồn quy tắc duy nhất: `ma-thanh
 - `k` = vị trí trong mảng `con`. Mảng `con` luôn sắp theo `thuBac`.
 - Mã **suy ra từ vị trí trong cây**, không tự đặt tay. Thêm / xóa / đổi `thuBac` sẽ đánh lại mã cho cả nhánh liên quan.
 
-### Khi sửa dữ liệu `gia-pha.json` bằng tay
-1. Thêm/sửa/xóa người, đặt đúng vị trí trong mảng `con` (theo `thuBac`). Có thể để trống hoặc ghi tạm `ma`.
-2. Chạy `node tools/chuan-hoa-ma.js --ghi` để đánh lại mã.
-3. Kiểm tra: `node tools/chuan-hoa-ma.js` (exit 1 nếu còn mã sai).
+### Khi nhập dữ liệu hàng loạt từ file JSON
+Dữ liệu thật chỉ nằm trên Google Sheet. Repo không còn `gia-pha.json`, và **không đưa file dữ liệu vào git** (repo public).
+1. Lấy dữ liệu hiện tại (GET Web App, chuyển bằng `GiaPhaSheet.bangThanhCay`) ra một file JSON **ngoài repo**.
+2. Thêm/sửa/xóa người, đặt đúng vị trí trong mảng `con` (theo `thuBac`). Có thể để trống hoặc ghi tạm `ma`.
+3. `node tools/chuan-hoa-ma.js --ghi <file>` để đánh lại mã, rồi `node tools/chuan-hoa-ma.js <file>` để kiểm tra.
+4. `node tools/day-len-sheet.js <file>` (hỏi `KHOA_GHI`) để ghi đè bảng `ThanhVien`. Bảng phụ giữ nguyên.
 
 ### Khi viết code
 - Không tự ghép chuỗi mã trong `app.js`. Dùng `GiaPhaMa.maCon`, `maVoChong`, `doiCuaMa`, `chuanHoaMa`.
 - Mọi thao tác làm thay đổi cấu trúc cây phải gọi `this.chuanHoaMa(giaPha)`. Sau đó đổi các khóa trong state đang giữ mã (`selKey`, `collapsedMap`, `activeBranch`) bằng `this.doiKhoaTheoMa` / `this.doiMapTheoMa`. Xem `saveMemberModal` và `deleteMemberFromModal` trong `app.js`.
-- Mỗi lần nạp dữ liệu (Google Sheet, gia-pha.json, localStorage), app cũng tự chuẩn hóa mã. Vì vậy bản cũ theo kiểu `Dgg-nnn` vẫn mở được.
+- Mỗi lần nạp dữ liệu (Google Sheet, localStorage), app cũng tự chuẩn hóa mã. Vì vậy bản cũ theo kiểu `Dgg-nnn` vẫn mở được.
 
 ## Chạy thử
-`python3 -m http.server` trong thư mục dự án, rồi mở `http://localhost:8000/`. Khi mở bằng `file://`, trình duyệt chặn `fetch` gia-pha.json.
+`python3 -m http.server` trong thư mục dự án, rồi mở `http://localhost:8000/`. App đọc dữ liệu từ Google Sheet trong `cau-hinh.js`.
 
 ## Link các tab
 - Danh sách tab nằm ở hằng `TABS` đầu `app.js`: `id`, `label`, `duongDan`. Thêm tab mới thì chỉ thêm vào đây.
@@ -64,12 +66,12 @@ Mã theo **đường dẫn phả hệ**. Nguồn quy tắc duy nhất: `ma-thanh
    - Người có quyền truy cập: **Bất kỳ ai**.
    - Cấp quyền khi được hỏi, rồi sao chép URL kết thúc bằng `/exec`.
 4. Dán URL vào `sheetUrl` trong `cau-hinh.js`.
-5. Mở app. Sheet đang trống nên app dùng `gia-pha.json`. Bấm **Nhập khóa ghi** (nhập `KHOA_GHI`), dữ liệu sẽ tự đẩy lên Sheet.
+5. Nạp dữ liệu ban đầu: `node tools/day-len-sheet.js <file.json>` (nhập `KHOA_GHI`). Sheet còn trống thì app báo lỗi, không có dữ liệu dự phòng.
 6. Khi sửa `Code.gs`: **Triển khai → Quản lý các bản triển khai → Sửa → Phiên bản mới**. Làm như vậy URL không đổi.
 
 ### Lưu ý
 - Ai có URL đều **đọc** được dữ liệu; chỉ người có `KHOA_GHI` mới **ghi** được. Khóa không đưa vào code. Trong app, khóa chỉ giữ ở `sessionStorage` (mất khi đóng tab), vì `hbl-ngocnd1.github.io` dùng chung origin với các trang Pages khác của tài khoản.
-- `gia-pha.json` không còn tự cập nhật; nó chỉ là dữ liệu khởi tạo khi Sheet còn trống. Bản sao dữ liệu nằm trên Google Sheet (có lịch sử phiên bản của Google).
+- Google Sheet là nơi lưu dữ liệu duy nhất (có lịch sử phiên bản của Google). Repo không chứa dữ liệu gia phả.
 
 ## Ngày giỗ & ngọn nến
 - `am-lich.js` đổi dương ⇄ âm (thuật toán Hồ Ngọc Đức, UTC+7).
