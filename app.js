@@ -44,6 +44,9 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       // Google Sheet (cau-hinh.js) là nguồn dữ liệu duy nhất
       const cauHinh = (typeof window !== 'undefined' && window.GIA_PHA_CONFIG) || {};
       this.SHEET_URL = String(cauHinh.sheetUrl || '').trim();
+      // Chỉ nhận link docs.google.com/spreadsheets để tránh chèn javascript: hay link lạ
+      const sheetEditUrl = String(cauHinh.sheetEditUrl || '').trim();
+      this.SHEET_EDIT_URL = /^https:\/\/docs\.google\.com\/spreadsheets\//.test(sheetEditUrl) ? sheetEditUrl : '';
       this._hengioDongBo = null;
       this._duLieuChoDongBo = null;
       this._phienBanXungDot = null;
@@ -3375,6 +3378,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         memberModal: s.memberModal ? this.renderMemberModal() : null,
         isCustomData: s.isCustomData,
         hasSheet: !!this.SHEET_URL,
+        hasSheetEditUrl: !!this.SHEET_EDIT_URL,
+        sheetEditUrl: this.SHEET_EDIT_URL,
         hasSheetStatus: !!(this.SHEET_URL && s.sheetTrangThai),
         sheetStatusText: s.sheetTrangThai ? s.sheetTrangThai.text : '',
         sheetStatusColor: s.sheetTrangThai ? ({ ok: '#2E5E1E', dang: '#8A6D1F', cho: '#8A6D1F', loi: '#8B0000', xungDot: '#8B0000' })[s.sheetTrangThai.loai] : '#6C757D',
