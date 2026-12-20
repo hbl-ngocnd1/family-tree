@@ -96,6 +96,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         svgShowCouplets: true,
         svgShowWatermark: true,
         svgPrintWidthMm: 1189,
+        svgRootMa: 'ALL',
+        svgMono: false,
         giaPha: loaded.data,
         isCustomData: loaded.isCustom,
         loadingFamily: !loaded.data,
@@ -947,6 +949,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         selKey: newSelKey,
         collapsedMap: this.doiMapTheoMa(bangDoi, nextCollapsed),
         activeBranch: this.doiKhoaTheoMa(bangDoi, this.state.activeBranch),
+        svgRootMa: this.doiKhoaTheoMa(bangDoi, this.state.svgRootMa),
         memberModal: null,
         importNotice: { type: 'ok', text: noticeMsg }
       });
@@ -985,6 +988,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         drawerOpen: false,
         collapsedMap: this.doiMapTheoMa(bangDoi, this.state.collapsedMap),
         activeBranch: this.doiKhoaTheoMa(bangDoi, activeBranch),
+        svgRootMa: this.state.svgRootMa === modal.targetMa ? 'ALL' : this.doiKhoaTheoMa(bangDoi, this.state.svgRootMa),
         memberModal: null,
         importNotice: {
           type: 'ok',
@@ -1949,6 +1953,52 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       return parts.join(' ');
     }
 
+    // Tùy chọn dựng SVG lấy từ state: dùng chung cho xem, tải và in.
+    svgOpts() {
+      const s = this.state;
+      return {
+        showOrnaments: s.svgShowOrnaments,
+        showCouplets: s.svgShowCouplets,
+        showWatermark: s.svgShowWatermark,
+        printWidthMm: s.svgPrintWidthMm,
+        rootMa: s.svgRootMa,
+        mono: s.svgMono
+      };
+    }
+
+    boDauTenTep(str) {
+      return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    // Kiểu in đen trắng: đổi mọi mã màu #RRGGBB sang xám theo độ sáng; vùng sáng thành trắng để đỡ tốn mực.
+    // Chỉ đổi mã màu trong thuộc tính, không đụng dữ liệu ảnh nhúng (base64).
+    doiMauDenTrang(markup) {
+      return markup.replace(/(fill|stroke|stop-color|flood-color)="#([0-9A-Fa-f]{6})"/g, (m, attr, hex) => {
+        const r = parseInt(hex.slice(0, 2), 16), g = parseInt(hex.slice(2, 4), 16), b = parseInt(hex.slice(4, 6), 16);
+        let l = Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+        if (l >= 185) l = 255; else if (l <= 95) l = Math.round(l * 0.35);
+        const h = l.toString(16).padStart(2, '0');
+        return attr + '="#' + h + h + h + '"';
+      });
+    }
+
+    // Danh sách phạm vi in: cả dòng họ, rồi từng người có con ở đời 2–4 (thụt lề theo đời).
+    danhSachPhamViIn(giaPha) {
+      const ds = [{ ma: 'ALL', nhan: 'Cả dòng họ' }];
+      if (!giaPha || !giaPha.cuTo) return ds;
+      const di = (n, doi) => {
+        (n.con || []).forEach(c => {
+          if (!(c.con || []).length || !c.ma) return;
+          const d = doi + 1;
+          ds.push({ ma: c.ma, nhan: '\u00A0\u00A0'.repeat(d - 2) + 'Đời ' + d + ' · ' + (c.hoTen || '') + (c.chi ? ' (' + c.chi + ')' : '') });
+          if (d < 4) di(c, d);
+        });
+      };
+      di(giaPha.cuTo, 1);
+      return ds;
+    }
+
     buildTraditionalSvg(giaPha, opts) {
       if (!giaPha || !giaPha.cuTo) return null;
       const showOrnaments = opts.showOrnaments !== false;
@@ -1956,9 +2006,24 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const showWatermark = opts.showWatermark !== false;
       const physWidthMm = Number(opts.printWidthMm) || 1189;
 
-      const cacheKey = ['v15', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm].join('|');
+      const mono = !!opts.mono;
+      const rootMa = opts.rootMa && opts.rootMa !== 'ALL' ? String(opts.rootMa) : 'ALL';
+      const cacheKey = ['v16', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0].join('|');
       if (this._svgCache.giaPha === giaPha && this._svgCache.key === cacheKey && this._svgCache.result) {
         return this._svgCache.result;
+      }
+      // In riêng một nhánh: lấy người được chọn làm gốc của bản vẽ, giữ nguyên tên dòng họ.
+      const giaPhaGoc = giaPha;
+      let nhanhInfo = null;
+      if (rootMa !== 'ALL') {
+        const tim = this.findNodeInTree(giaPha.cuTo, rootMa);
+        if (tim && !tim.isSpouse && tim.node !== giaPha.cuTo) {
+          nhanhInfo = { ten: tim.node.hoTen || '', doi: window.GiaPhaMa.doiCuaMa(rootMa) || tim.doi, chi: tim.node.chi || '' };
+          giaPha = Object.assign({}, giaPha, {
+            cuTo: tim.node,
+            chiNhanh: 'Nhánh cụ ' + nhanhInfo.ten + ' · Đời ' + nhanhInfo.doi
+          });
+        }
       }
 
       const esc = s => this.escXml(s);
@@ -2094,13 +2159,15 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         if (o.cx - o.w / 2 < minX) minX = o.cx - o.w / 2;
         if (o.cx + o.w / 2 > maxX) maxX = o.cx + o.w / 2;
       });
-      const treeW = maxX - minX;
       const ix0 = BORDER_OUTER + BORDER_THICK;
-      const CANVAS_W = Math.round(ix0 * 2 + COUPLET_SIDE_W * 2 + treeW);
       const CANVAS_H = Math.round(Math.max(TOTAL_TREE_H + BOTTOM_PAD + ix0, showCouplets ? 2260 : 1360));
+      // Nhánh ít người thì cây hẹp: nới ngang để tờ in vẫn là khổ ngang (rộng ≥ cao × √2), cây nằm giữa.
+      const treeWThat = maxX - minX;
+      const treeW = Math.max(treeWThat, CANVAS_H * 1.4142 - ix0 * 2 - COUPLET_SIDE_W * 2);
+      const CANVAS_W = Math.round(ix0 * 2 + COUPLET_SIDE_W * 2 + treeW);
       const physHeightMm = +(physWidthMm * CANVAS_H / CANVAS_W).toFixed(1);
 
-      const offsetX = ix0 + COUPLET_SIDE_W - minX;
+      const offsetX = ix0 + COUPLET_SIDE_W - minX + (treeW - treeWThat) / 2;
       const placed = [];
       const posMap = {};
       Object.keys(rt.nodes).forEach(ma => {
@@ -2508,7 +2575,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       });
       inner.push('  </g>');
 
-      const bodyStr = inner.join('\n');
+      let bodyStr = inner.join('\n');
+      if (mono) bodyStr = this.doiMauDenTrang(bodyStr);
       const exportMarkup =
         '<?xml version="1.0" encoding="UTF-8"?>\n' +
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + physWidthMm + 'mm" height="' + physHeightMm + 'mm" viewBox="0 0 ' + CANVAS_W + ' ' + CANVAS_H + '">\n' +
@@ -2526,26 +2594,24 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         canvasH: CANVAS_H,
         physWidthMm,
         physHeightMm,
-        nodeCount: placed.length
+        nodeCount: placed.length,
+        spouseCount: placed.reduce((t, it) => t + this.layDanhSachVoChong(it.node).length, 0),
+        nhanh: nhanhInfo,
+        tenTep: 'pha-do-' + this.boDauTenTep((giaPha.dongHo ? 'ho-' + giaPha.dongHo : 'dong-ho') + (nhanhInfo ? '-nhanh-' + nhanhInfo.ten + '-doi-' + nhanhInfo.doi : '')) + (mono ? '-den-trang' : '') + '.svg'
       };
-      this._svgCache = { giaPha, key: cacheKey, result };
+      this._svgCache = { giaPha: giaPhaGoc, key: cacheKey, result };
       return result;
     }
 
     downloadTraditionalSvg() {
       const s = this.state;
-      const svgObj = this.buildTraditionalSvg(s.giaPha, {
-        showOrnaments: s.svgShowOrnaments,
-        showCouplets: s.svgShowCouplets,
-        showWatermark: s.svgShowWatermark,
-        printWidthMm: s.svgPrintWidthMm
-      });
+      const svgObj = this.buildTraditionalSvg(s.giaPha, this.svgOpts());
       if (!svgObj) return;
       const blob = new Blob([svgObj.exportMarkup], { type: 'image/svg+xml;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'pha-do-dong-ho-nguyen-chi1-nhanh2-v14-a0.svg';
+      a.download = svgObj.tenTep;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -2553,19 +2619,14 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       this.setState({
         importNotice: {
           type: 'ok',
-          text: 'Đã tải xuống tệp vector in ấn pha-do-dong-ho-nguyen-chi1-nhanh2-v14-a0.svg (khổ ' + Math.round(svgObj.physWidthMm / 10) + ' × ' + (svgObj.physHeightMm / 10).toFixed(1) + ' cm).'
+          text: 'Đã tải xuống tệp vector in ấn ' + svgObj.tenTep + ' (khổ ' + Math.round(svgObj.physWidthMm / 10) + ' × ' + (svgObj.physHeightMm / 10).toFixed(1) + ' cm).'
         }
       });
     }
 
     printTraditionalSvg() {
       const s = this.state;
-      const svgObj = this.buildTraditionalSvg(s.giaPha, {
-        showOrnaments: s.svgShowOrnaments,
-        showCouplets: s.svgShowCouplets,
-        showWatermark: s.svgShowWatermark,
-        printWidthMm: s.svgPrintWidthMm
-      });
+      const svgObj = this.buildTraditionalSvg(s.giaPha, this.svgOpts());
       if (!svgObj) return;
       const win = window.open('', '_blank');
       if (!win) {
@@ -2574,11 +2635,57 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       }
       win.document.open();
       win.document.write(
-        '<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>In Phả Đồ SVG</title>' +
+        '<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>' + this.escXml(svgObj.tenTep.replace(/\.svg$/, '')) + '</title>' +
         '<style>@page{size:landscape;margin:6mm}body{margin:0;background:#fff;display:flex;align-items:center;justify-content:center;min-height:100vh}svg{width:100%;height:auto;max-height:100vh}</style>' +
         '</head><body>' + svgObj.previewMarkup + '<script>setTimeout(function(){window.print();},350);</script></body></html>'
       );
       win.document.close();
+    }
+
+    // Hai ô chọn trên màn Phả đồ SVG: in nhánh nào và in kiểu nào.
+    renderSvgScopeControls(giaPha) {
+      const h = React.createElement;
+      const s = this.state;
+      const selStyle = { minHeight: 44, borderRadius: 8, border: '1.5px solid #E5DED2', padding: '0 10px', fontSize: 13, fontWeight: 600, color: '#2B2D42', background: '#FFFFFF', fontFamily: "'Be Vietnam Pro', sans-serif", maxWidth: '100%', flex: '1 1 200px', minWidth: 0 };
+      const lbStyle = { display: 'flex', alignItems: 'center', gap: 8, fontSize: 12.5, fontWeight: 700, color: '#6C757D', flex: '1 1 300px', minWidth: 0 };
+      const ds = this.danhSachPhamViIn(giaPha);
+      const coTrongDs = ds.some(o => o.ma === s.svgRootMa);
+      const kieu = s.svgMono ? 'mono'
+        : (s.svgShowOrnaments && s.svgShowCouplets && s.svgShowWatermark) ? 'full'
+        : (s.svgShowOrnaments && !s.svgShowCouplets && !s.svgShowWatermark) ? 'nha'
+        : (!s.svgShowOrnaments && !s.svgShowCouplets && !s.svgShowWatermark) ? 'gian'
+        : 'tuy';
+      const KIEU = {
+        full: { svgShowOrnaments: true, svgShowCouplets: true, svgShowWatermark: true, svgMono: false },
+        nha: { svgShowOrnaments: true, svgShowCouplets: false, svgShowWatermark: false, svgMono: false },
+        gian: { svgShowOrnaments: false, svgShowCouplets: false, svgShowWatermark: false, svgMono: false },
+        mono: { svgShowOrnaments: false, svgShowCouplets: false, svgShowWatermark: false, svgMono: true }
+      };
+      return h('div', { style: { display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginBottom: 10 } },
+        h('label', { style: lbStyle },
+          h('span', { style: { flexShrink: 0 } }, 'In nhánh:'),
+          h('select', {
+            value: s.svgRootMa, style: selStyle, 'aria-label': 'Chọn nhánh để in',
+            onChange: e => this.setState({ svgRootMa: e.target.value, svgZoom: 1 })
+          },
+            ds.map(o => h('option', { key: o.ma, value: o.ma }, o.nhan)),
+            !coTrongDs ? h('option', { key: s.svgRootMa, value: s.svgRootMa }, 'Nhánh đang chọn (' + s.svgRootMa + ')') : null
+          )
+        ),
+        h('label', { style: lbStyle },
+          h('span', { style: { flexShrink: 0 } }, 'Kiểu in:'),
+          h('select', {
+            value: kieu, style: selStyle, 'aria-label': 'Chọn kiểu in',
+            onChange: e => { if (KIEU[e.target.value]) this.setState(KIEU[e.target.value]); }
+          },
+            h('option', { value: 'full' }, 'Cổ truyền đầy đủ (rồng, câu đối, nền chìm)'),
+            h('option', { value: 'nha' }, 'Trang nhã (có rồng, bỏ câu đối và nền chìm)'),
+            h('option', { value: 'gian' }, 'Giản lược (chỉ khung và phả đồ)'),
+            h('option', { value: 'mono' }, 'Đen trắng (tiết kiệm mực, in thử)'),
+            kieu === 'tuy' ? h('option', { value: 'tuy' }, 'Tùy chỉnh (theo các nút bên dưới)') : null
+          )
+        )
+      );
     }
 
     renderTreePlaceholder(loading, errorMsg) {
@@ -3239,12 +3346,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       // Chỉ hiện tiểu sử thật; ghi chú đối chiếu phả đồ (ghiChu) là ghi chú nội bộ, không đưa vào đây
       const bioDisplay = sel.bio || 'Chưa có tiểu sử.' + (canEditTree ? ' Bấm "Sửa" để bổ sung.' : '');
       const svgObj = (s.screen === 'svg' && hasFamily)
-        ? this.buildTraditionalSvg(giaPha, {
-            showOrnaments: s.svgShowOrnaments,
-            showCouplets: s.svgShowCouplets,
-            showWatermark: s.svgShowWatermark,
-            printWidthMm: s.svgPrintWidthMm
-          })
+        ? this.buildTraditionalSvg(giaPha, this.svgOpts())
         : null;
 
       return {
@@ -3347,10 +3449,11 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             : 'background: #FFFFFF; color: #6C757D; border: 1.5px solid #E5DED2;'),
         svgPrintWidthMm: String(s.svgPrintWidthMm),
         onSvgPrintSizeChange: e => this.setState({ svgPrintWidthMm: parseInt(e.target.value, 10) || 2400 }),
+        svgScopeEl: this.renderSvgScopeControls(hasFamily ? giaPha : null),
         downloadTraditionalSvg: () => this.downloadTraditionalSvg(),
         printTraditionalSvg: () => this.printTraditionalSvg(),
         svgMetaLabel: svgObj
-          ? ('Khổ chuẩn vector ' + Math.round(svgObj.physWidthMm / 10) + ' × ' + (svgObj.physHeightMm / 10).toFixed(1) + ' cm · ' + svgObj.nodeCount + ' trực hệ · ' + spouseCount + ' vợ/chồng · Tự động đồng bộ theo Google Sheet')
+          ? ('Khổ chuẩn vector ' + Math.round(svgObj.physWidthMm / 10) + ' × ' + (svgObj.physHeightMm / 10).toFixed(1) + ' cm · ' + (svgObj.nhanh ? 'Nhánh cụ ' + svgObj.nhanh.ten + ' (Đời ' + svgObj.nhanh.doi + ') · ' : 'Cả dòng họ · ') + svgObj.nodeCount + ' trực hệ · ' + svgObj.spouseCount + ' vợ/chồng · Tự động đồng bộ theo Google Sheet')
           : 'Chưa nạp dữ liệu gia phả',
         svgCanvasEl: (s.screen === 'svg' && svgObj)
           ? React.createElement('div', {
