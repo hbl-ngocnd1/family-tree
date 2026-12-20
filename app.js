@@ -1846,13 +1846,13 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const SVG_TI_LE_DOI = 0.94;
       // Chữ hoa đậm rộng khoảng 0,72 cỡ chữ mỗi ký tự; lề mỗi đầu ô dọc để chữ không chạm viền khi in.
       const SVG_RONG_CHU = 0.72, SVG_LE_O_DOC = 20;
-      const NAME_FS = { 1: 28, 2: 21, 3: 15 };
+      const NAME_FS = { 1: 34, 2: 21, 3: 15 };
       const nameFs = +(NAME_FS[g] || NAME_FS[3] * Math.pow(SVG_TI_LE_DOI, g - 3)).toFixed(1);
       const spFs = +(nameFs * 0.9).toFixed(1);
-      const lifeFs = +(nameFs * (g <= 2 ? 0.68 : 0.86)).toFixed(1);
+      const lifeFs = +(nameFs * (g === 1 ? 0.74 : g === 2 ? 0.68 : 0.86)).toFixed(1);
       const gapY = Math.round(60 + nameFs * 8);
 
-      if (g === 1) return { w: 520, h: 178, nameFs, spFs, lifeFs, gapY };
+      if (g === 1) return { w: 660, h: 226, nameFs, spFs, lifeFs, gapY };
       if (g === 2) return { w: 360, h: 152, nameFs, spFs, lifeFs, gapY };
 
       const w0 = Math.round(nameFs * 2.15 + 12);
@@ -2012,7 +2012,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
 
       const mono = !!opts.mono;
       const rootMa = opts.rootMa && opts.rootMa !== 'ALL' ? String(opts.rootMa) : 'ALL';
-      const cacheKey = ['v18', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
+      const cacheKey = ['v19', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
       if (this._svgCache.giaPha === giaPha && this._svgCache.key === cacheKey && this._svgCache.result) {
         return this._svgCache.result;
       }
@@ -2039,10 +2039,10 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const BORDER_OUTER = 22;
       const BORDER_THICK = 36;
       const INNER_INSET = 12;
-      const COUPLET_SIDE_W = showCouplets ? 268 : 76;
+      const COUPLET_SIDE_W = showCouplets ? 344 : 76;
       const COUPLET_TARGET_H = 1240;
-      const HEADER_H = showOrnaments ? 826 : 240;
-      const BOTTOM_PAD = 114;
+      const HEADER_H = showOrnaments ? 930 : 240;
+      const BOTTOM_PAD = 210;
       const GAP_X = 6;
       const GAP_BRANCH = 24;
       const GAP_BUS = 9;
@@ -2207,16 +2207,22 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const scDispW = sbW * scScale;
       const scDispH = sbH * scScale;
       const scX = hcx - scCx * scScale;
-      const scY = 104;
+      const scY = 150;
 
-      const drDispH = 588;
+      const drDispH = 880;
       const drW = vpack ? vpack.dragonW : 1000;
       const drH = vpack ? vpack.dragonH : 1400;
       const drDispW = drDispH * drW / drH;
       const drGap = 114;
-      const ldX = scX - drGap - drDispW;
-      const rdX = scX + scDispW + drGap;
-      const drY = scY + (scDispH - drDispH) * 0.42;
+      // Rồng đầu trang đứng thẳng cột với người ngoài cùng bên trái của Đời 2 (nếu có), đối xứng hai bên,
+      // nhưng không đè lên cuốn thư và không lấn sang dải câu đối.
+      let doi2Trai = Infinity;
+      placed.forEach(o => { if (o.gen === 2 && o.x + o.w / 2 < doi2Trai) doi2Trai = o.x + o.w / 2; });
+      const ldXSat = scX - drGap - drDispW;
+      const ldXMin = ix0 + COUPLET_SIDE_W + 12;
+      const ldX = isFinite(doi2Trai) ? Math.max(ldXMin, Math.min(ldXSat, doi2Trai - drDispW / 2)) : ldXSat;
+      const rdX = CANVAS_W - ldX - drDispW;
+      const drY = 74;
 
       const inner = [];
       inner.push(
@@ -2426,8 +2432,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         const cpRatio = cpSpan / 2520;
         const fitScale = cpSpan < 2100 ? Math.max(0.42, cpSpan / 2100) : 1;
         const maxNoOverlap = (cpSpan * 0.72) / 1473.2;
-        const cpSY = +Math.min(0.98 * fitScale, maxNoOverlap).toFixed(4);
-        const cpSX = +Math.min(0.88 * fitScale, 0.88 * (cpSY / 0.98)).toFixed(4);
+        const cpSY = +Math.min(1.22 * fitScale, maxNoOverlap).toFixed(4);
+        const cpSX = +Math.min(1.12 * fitScale, 1.12 * (cpSY / 1.22)).toFixed(4);
         const yMidBreak = cpTopY + cpSpan * (1290 / 2520);
         const vgapL = Math.max(46, 196 * cpRatio);
         const vgapR = Math.max(38, 152 * cpRatio);
