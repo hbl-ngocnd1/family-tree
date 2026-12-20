@@ -1843,19 +1843,19 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     // - Ô dọc: rộng vừa đủ dòng tên + dòng năm; cao vừa tên dài nhất của đời đó (maxLen),
     //   nhưng không bao giờ cao hơn ô đời trên (cfgTren) → ô và chữ luôn nhỏ dần.
     getTraditionalGenCfg(g, maxLen, cfgTren) {
-      const SVG_TI_LE_DOI = 0.9;
+      const SVG_TI_LE_DOI = 0.94;
       // Chữ hoa đậm rộng khoảng 0,72 cỡ chữ mỗi ký tự; lề mỗi đầu ô dọc để chữ không chạm viền khi in.
       const SVG_RONG_CHU = 0.72, SVG_LE_O_DOC = 20;
       const NAME_FS = { 1: 28, 2: 21, 3: 15 };
       const nameFs = +(NAME_FS[g] || NAME_FS[3] * Math.pow(SVG_TI_LE_DOI, g - 3)).toFixed(1);
       const spFs = +(nameFs * 0.9).toFixed(1);
-      const lifeFs = +(nameFs * (g <= 2 ? 0.56 : 0.7)).toFixed(1);
+      const lifeFs = +(nameFs * (g <= 2 ? 0.68 : 0.86)).toFixed(1);
       const gapY = Math.round(60 + nameFs * 8);
 
       if (g === 1) return { w: 520, h: 178, nameFs, spFs, lifeFs, gapY };
       if (g === 2) return { w: 360, h: 152, nameFs, spFs, lifeFs, gapY };
 
-      const w0 = Math.round(nameFs * 2.0 + 12);
+      const w0 = Math.round(nameFs * 2.15 + 12);
       const hTheoTen = Math.ceil((maxLen || 18) * nameFs * SVG_RONG_CHU + SVG_LE_O_DOC * 2 + 8);
       const hToiDa = cfgTren && cfgTren.w0 ? cfgTren.h : Infinity;
       return {
@@ -2012,7 +2012,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
 
       const mono = !!opts.mono;
       const rootMa = opts.rootMa && opts.rootMa !== 'ALL' ? String(opts.rootMa) : 'ALL';
-      const cacheKey = ['v17', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
+      const cacheKey = ['v18', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
       if (this._svgCache.giaPha === giaPha && this._svgCache.key === cacheKey && this._svgCache.result) {
         return this._svgCache.result;
       }

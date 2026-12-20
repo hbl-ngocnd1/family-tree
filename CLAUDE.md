@@ -36,9 +36,10 @@ Dữ liệu thật chỉ nằm trên Google Sheet. Repo không còn `gia-pha.jso
 
 ## Cỡ chữ & ô trong phả đồ SVG
 - Một quy tắc duy nhất trong `getTraditionalGenCfg`:
-  - Cỡ chữ tên Đời 1 = 28, Đời 2 = 21, Đời 3 = 15. Từ Đời 3 trở xuống, mỗi đời bằng đời trên × `SVG_TI_LE_DOI` (0.9).
+  - Cỡ chữ tên Đời 1 = 28, Đời 2 = 21, Đời 3 = 15. Từ Đời 3 trở xuống, mỗi đời bằng đời trên × `SVG_TI_LE_DOI` (0.94).
   - Chữ vợ/chồng và chữ năm sinh–mất là tỷ lệ cố định của cỡ chữ tên.
-  - Ô dọc rộng vừa dòng tên và dòng năm, cao vừa tên dài nhất của đời đó, và không cao hơn ô đời trên.
+  - Ô dọc rộng vừa dòng tên và dòng năm, cao vừa tên dài nhất của đời đó cộng lề hai đầu (`SVG_LE_O_DOC`) để chữ không chạm viền khi in, và không cao hơn ô đời trên.
+  - Khổ đặt riêng có chiều cao cố định (`SVG_KHO_CAO_MM`, ví dụ 158 × 108 cm): thiếu cao thì nới khoảng cách giữa các đời.
 - Muốn chỉnh to/nhỏ thì sửa các hằng số trong hàm này, không sửa rải rác trong `buildTraditionalSvg`.
 
 ## Google Sheet (dữ liệu gốc khi đã cấu hình)
