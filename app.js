@@ -1844,6 +1844,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     //   nhưng không bao giờ cao hơn ô đời trên (cfgTren) → ô và chữ luôn nhỏ dần.
     getTraditionalGenCfg(g, maxLen, cfgTren) {
       const SVG_TI_LE_DOI = 0.9;
+      // Chữ hoa đậm rộng khoảng 0,72 cỡ chữ mỗi ký tự; lề mỗi đầu ô dọc để chữ không chạm viền khi in.
+      const SVG_RONG_CHU = 0.72, SVG_LE_O_DOC = 20;
       const NAME_FS = { 1: 28, 2: 21, 3: 15 };
       const nameFs = +(NAME_FS[g] || NAME_FS[3] * Math.pow(SVG_TI_LE_DOI, g - 3)).toFixed(1);
       const spFs = +(nameFs * 0.9).toFixed(1);
@@ -1853,8 +1855,8 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       if (g === 1) return { w: 520, h: 178, nameFs, spFs, lifeFs, gapY };
       if (g === 2) return { w: 360, h: 152, nameFs, spFs, lifeFs, gapY };
 
-      const w0 = Math.round(nameFs * 1.85 + 10);
-      const hTheoTen = Math.ceil((maxLen || 18) * nameFs * 0.65 + 32);
+      const w0 = Math.round(nameFs * 2.0 + 12);
+      const hTheoTen = Math.ceil((maxLen || 18) * nameFs * SVG_RONG_CHU + SVG_LE_O_DOC * 2 + 8);
       const hToiDa = cfgTren && cfgTren.w0 ? cfgTren.h : Infinity;
       return {
         w0,
@@ -1866,9 +1868,9 @@ window.createGiaPhaComponent = function (DCLogic, React) {
     }
 
     safeFitSvgFs(baseFs, textLen, availLen) {
-      const estW = textLen * baseFs * 0.65;
+      const estW = textLen * baseFs * 0.72;
       if (estW <= availLen) return baseFs;
-      return +Math.max(baseFs * 0.80, availLen / Math.max(1, textLen * 0.65)).toFixed(1);
+      return +Math.max(baseFs * 0.80, availLen / Math.max(1, textLen * 0.72)).toFixed(1);
     }
 
     computeStripTextX(colX0, colW, nameFs, lifeFs, hasLife) {
@@ -2005,10 +2007,12 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const showCouplets = opts.showCouplets !== false;
       const showWatermark = opts.showWatermark !== false;
       const physWidthMm = Number(opts.printWidthMm) || 1189;
+      // Khổ đặt riêng: chiều rộng (mm) → chiều cao (mm) phải đạt.
+      const SVG_KHO_CAO_MM = { 1580: 1080 };
 
       const mono = !!opts.mono;
       const rootMa = opts.rootMa && opts.rootMa !== 'ALL' ? String(opts.rootMa) : 'ALL';
-      const cacheKey = ['v16', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0].join('|');
+      const cacheKey = ['v17', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
       if (this._svgCache.giaPha === giaPha && this._svgCache.key === cacheKey && this._svgCache.result) {
         return this._svgCache.result;
       }
@@ -2039,7 +2043,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const COUPLET_TARGET_H = 1240;
       const HEADER_H = showOrnaments ? 826 : 240;
       const BOTTOM_PAD = 114;
-      const GAP_X = 5;
+      const GAP_X = 6;
       const GAP_BRANCH = 24;
       const GAP_BUS = 9;
 
@@ -2069,12 +2073,13 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         return GEN_CFG[g];
       };
 
+      const themMoiDoi = maxGen > 1 ? Math.round((Number(opts._themCao) || 0) / (maxGen - 1)) : 0;
       const GEN_Y = {};
       let curY = HEADER_H;
       for (let g = 1; g <= maxGen; g++) {
         const cfg = genCfg(g);
         GEN_Y[g] = curY;
-        curY += cfg.h + (g < maxGen ? cfg.gapY : 0);
+        curY += cfg.h + (g < maxGen ? cfg.gapY + themMoiDoi : 0);
       }
       const TOTAL_TREE_H = curY;
 
@@ -2165,6 +2170,16 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const treeWThat = maxX - minX;
       const treeW = Math.max(treeWThat, CANVAS_H * 1.4142 - ix0 * 2 - COUPLET_SIDE_W * 2);
       const CANVAS_W = Math.round(ix0 * 2 + COUPLET_SIDE_W * 2 + treeW);
+      // Khổ đặt riêng có chiều cao cố định: thiếu cao thì dựng lại, chia phần thiếu vào khoảng cách giữa các đời.
+      const caoDichMm = SVG_KHO_CAO_MM[physWidthMm];
+      if (caoDichMm && !opts._themCao) {
+        const thieu = Math.round(CANVAS_W * caoDichMm / physWidthMm) - CANVAS_H;
+        if (thieu > 10) {
+          const kq = this.buildTraditionalSvg(giaPhaGoc, Object.assign({}, opts, { _themCao: thieu }));
+          this._svgCache = { giaPha: giaPhaGoc, key: cacheKey, result: kq };
+          return kq;
+        }
+      }
       const physHeightMm = +(physWidthMm * CANVAS_H / CANVAS_W).toFixed(1);
 
       const offsetX = ix0 + COUPLET_SIDE_W - minX + (treeW - treeWThat) / 2;
@@ -2328,9 +2343,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         inner.push('    <ellipse cx="' + fx(420) + '" cy="' + fy(520) + '" rx="' + fx(820) + '" ry="' + fy(540) + '" fill="url(#wmMottleSepia)"/>');
         inner.push('    <ellipse cx="' + fx(4980) + '" cy="' + fy(540) + '" rx="' + fx(800) + '" ry="' + fy(540) + '" fill="url(#wmMottleSepia)"/>');
         inner.push('    <ellipse cx="' + fx(2704) + '" cy="' + fy(3480) + '" rx="' + fx(2000) + '" ry="' + fy(440) + '" fill="url(#wmMottleSepia)" opacity="0.72"/>');
-        inner.push('    <rect x="0" y="0" width="' + CANVAS_W + '" height="' + CANVAS_H + '" fill="url(#gpSilkWeave)"/>');
         inner.push('    <!-- 2. Họa tiết rồng – mây nhỏ lặp đều toàn nền -->');
-        inner.push('    <rect x="' + (ix0 + INNER_INSET) + '" y="' + (ix0 + INNER_INSET) + '" width="' + (iw - 2 * INNER_INSET) + '" height="' + (ih - 2 * INNER_INSET) + '" fill="url(#wmDragonCloudTile)" opacity="0.085"/>');
         const refTreeW = 4756;
         const innerTreeW = CANVAS_W - 2 * (ix0 + COUPLET_SIDE_W);
         const availHeroH = Math.max(840, CANVAS_H - HEADER_H - 175);
@@ -2357,7 +2370,6 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         inner.push('    </g>');
       } else {
         inner.push('    <rect x="0" y="0" width="' + CANVAS_W + '" height="' + CANVAS_H + '" fill="url(#gpParchmentBg)"/>');
-        inner.push('    <rect x="0" y="0" width="' + CANVAS_W + '" height="' + CANVAS_H + '" fill="url(#gpSilkWeave)"/>');
       }
       inner.push('    <rect x="' + ix0 + '" y="' + BORDER_OUTER + '" width="' + iw + '" height="' + BORDER_THICK + '" fill="url(#gpOrigBorderH)"/>');
       inner.push('    <rect x="' + ix0 + '" y="' + (CANVAS_H - ix0) + '" width="' + iw + '" height="' + BORDER_THICK + '" fill="url(#gpOrigBorderH)"/>');
@@ -2498,7 +2510,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         inner.push('    <g id="node-' + esc(ma) + '">');
         if (gen === 1 || gen === 2) {
           const swCard = gen === 1 ? '2.6' : '2.0';
-          const cardOpacityAttr = showWatermark ? ' fill-opacity="0.90"' : '';
+          const cardOpacityAttr = '';
           inner.push('      <path d="' + this.notchedRectPath(x, y, w, h, gen === 1 ? 10 : 9) + '" fill="#F6EED9"' + cardOpacityAttr + ' stroke="#6E532E" stroke-width="' + swCard + '"/>');
           if (gen === 1) {
             inner.push('      <path d="' + this.notchedRectPath(x + 5.5, y + 5.5, w - 11, h - 11, 7.0) + '" fill="none" stroke="#C5A254" stroke-width="1.3"/>');
@@ -2519,27 +2531,27 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             const offL = fsMain * 0.50 + gapM * 0.55;
             inner.push('      <line x1="' + f1(x + 30) + '" y1="' + f1(yDiv) + '" x2="' + f1(x + w - 30) + '" y2="' + f1(yDiv) + '" stroke="#D1BC91" stroke-width="1.1"/>');
             if (life) {
-              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(topMid - offN) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsMain + '" font-weight="700" fill="#2A1F12">' + esc(nameUp) + '</text>');
-              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(topMid + offL) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSub + '" fill="#6E5A3E">' + esc(life) + '</text>');
+              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(topMid - offN) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsMain + '" font-weight="700" fill="#000000">' + esc(nameUp) + '</text>');
+              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(topMid + offL) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSub + '" font-weight="700" fill="#2B1D0C">' + esc(life) + '</text>');
             } else {
-              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(topMid + 1.5) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsMain + '" font-weight="700" fill="#2A1F12">' + esc(nameUp) + '</text>');
+              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(topMid + 1.5) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsMain + '" font-weight="700" fill="#000000">' + esc(nameUp) + '</text>');
             }
             const offSn = fsSub * 0.50 + gapM * 0.50;
             const offSl = fsSp * 0.50 + gapM * 0.50;
             if (spLife) {
-              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(botMid - offSn) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSp + '" font-weight="700" fill="#3B2B17">' + esc(spName) + '</text>');
-              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(botMid + offSl) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSub + '" fill="#6E5A3E">' + esc(spLife) + '</text>');
+              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(botMid - offSn) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSp + '" font-weight="700" fill="#1E1408">' + esc(spName) + '</text>');
+              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(botMid + offSl) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSub + '" font-weight="700" fill="#2B1D0C">' + esc(spLife) + '</text>');
             } else {
-              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(botMid - 1.5) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSp + '" font-weight="700" fill="#3B2B17">' + esc(spName) + '</text>');
+              inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(botMid - 1.5) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsSp + '" font-weight="700" fill="#1E1408">' + esc(spName) + '</text>');
             }
           } else {
-            inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(y + h / 2) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsMain + '" font-weight="700" fill="#2A1F12">' + esc(nameUp) + '</text>');
+            inner.push('      <text x="' + f1(x + w / 2) + '" y="' + f1(y + h / 2) + '" dy="0.35em" text-anchor="middle" font-family="' + nodeFont + '" font-size="' + fsMain + '" font-weight="700" fill="#000000">' + esc(nameUp) + '</text>');
           }
         } else {
           const fillC = uncertain ? '#EFE4C6' : (dec ? '#F4EBCE' : '#F9F3E1');
           const dashAttr = uncertain ? ' stroke-dasharray="4.5,2.5"' : '';
           const swV = gen === 3 ? '1.45' : (gen <= 5 ? '1.3' : '1.15');
-          const cardOpacityAttr = showWatermark ? ' fill-opacity="0.90"' : '';
+          const cardOpacityAttr = '';
           inner.push('      <rect x="' + f1(x) + '" y="' + f1(y) + '" width="' + f1(w) + '" height="' + f1(h) + '" rx="5" fill="' + fillC + '"' + cardOpacityAttr + ' stroke="#8A7148" stroke-width="' + swV + '"' + dashAttr + '/>');
 
           const mainLabel = nameUp + (alt ? (' (' + alt.toUpperCase() + ')') : '');
@@ -2554,7 +2566,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
           const nSt = strips.length;
           const yMid = y + h / 2;
           const colW = w / nSt;
-          const availLen = h - 24;
+          const availLen = h - 40;
           strips.forEach((st, idxSt) => {
             const colX0 = x + idxSt * colW;
             if (idxSt > 0) {
@@ -2563,11 +2575,11 @@ window.createGiaPhaComponent = function (DCLogic, React) {
             const rawFs = st.isSp ? cfg.spFs : cfg.nameFs;
             const baseFs = this.safeFitSvgFs(rawFs, st.name.length, availLen);
             const subFs = st.life ? this.safeFitSvgFs(cfg.lifeFs, st.life.length, availLen) : cfg.lifeFs;
-            const colFill = st.isSp ? '#4A361C' : '#261B0E';
+            const colFill = st.isSp ? '#1E1408' : '#000000';
             const posX = this.computeStripTextX(colX0, colW, baseFs, subFs, !!st.life);
             inner.push('      <text x="' + f1(posX.nx) + '" y="' + f1(yMid) + '" dy="0.35em" text-anchor="middle" transform="rotate(-90 ' + f1(posX.nx) + ' ' + f1(yMid) + ')" font-family="' + nodeFont + '" font-size="' + baseFs + '" font-weight="700" fill="' + colFill + '">' + esc(st.name) + '</text>');
             if (st.life) {
-              inner.push('      <text x="' + f1(posX.sx) + '" y="' + f1(yMid) + '" dy="0.35em" text-anchor="middle" transform="rotate(-90 ' + f1(posX.sx) + ' ' + f1(yMid) + ')" font-family="' + nodeFont + '" font-size="' + subFs + '" fill="#6E5A3E">' + esc(st.life) + '</text>');
+              inner.push('      <text x="' + f1(posX.sx) + '" y="' + f1(yMid) + '" dy="0.35em" text-anchor="middle" transform="rotate(-90 ' + f1(posX.sx) + ' ' + f1(yMid) + ')" font-family="' + nodeFont + '" font-size="' + subFs + '" font-weight="700" fill="#2B1D0C">' + esc(st.life) + '</text>');
             }
           });
         }
