@@ -1846,14 +1846,14 @@ window.createGiaPhaComponent = function (DCLogic, React) {
       const SVG_TI_LE_DOI = 0.94;
       // Chữ hoa đậm rộng khoảng 0,72 cỡ chữ mỗi ký tự; lề mỗi đầu ô dọc để chữ không chạm viền khi in.
       const SVG_RONG_CHU = 0.72, SVG_LE_O_DOC = 20;
-      const NAME_FS = { 1: 34, 2: 21, 3: 15 };
+      const NAME_FS = { 1: 34, 2: 25, 3: 15 };
       const nameFs = +(NAME_FS[g] || NAME_FS[3] * Math.pow(SVG_TI_LE_DOI, g - 3)).toFixed(1);
       const spFs = +(nameFs * 0.9).toFixed(1);
       const lifeFs = +(nameFs * (g === 1 ? 0.74 : g === 2 ? 0.68 : 0.86)).toFixed(1);
-      const gapY = Math.round(60 + nameFs * 8);
+      const gapY = Math.round(70 + nameFs * (g === 1 ? 5 : g === 2 ? 6 : 8));
 
       if (g === 1) return { w: 660, h: 226, nameFs, spFs, lifeFs, gapY };
-      if (g === 2) return { w: 360, h: 152, nameFs, spFs, lifeFs, gapY };
+      if (g === 2) return { w: 430, h: 182, nameFs, spFs, lifeFs, gapY };
 
       const w0 = Math.round(nameFs * 2.15 + 12);
       const hTheoTen = Math.ceil((maxLen || 18) * nameFs * SVG_RONG_CHU + SVG_LE_O_DOC * 2 + 8);
@@ -2012,7 +2012,7 @@ window.createGiaPhaComponent = function (DCLogic, React) {
 
       const mono = !!opts.mono;
       const rootMa = opts.rootMa && opts.rootMa !== 'ALL' ? String(opts.rootMa) : 'ALL';
-      const cacheKey = ['v19', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
+      const cacheKey = ['v20', showOrnaments ? 1 : 0, showCouplets ? 1 : 0, showWatermark ? 1 : 0, physWidthMm, rootMa, mono ? 1 : 0, Number(opts._themCao) || 0].join('|');
       if (this._svgCache.giaPha === giaPha && this._svgCache.key === cacheKey && this._svgCache.result) {
         return this._svgCache.result;
       }
@@ -2073,13 +2073,18 @@ window.createGiaPhaComponent = function (DCLogic, React) {
         return GEN_CFG[g];
       };
 
-      const themMoiDoi = maxGen > 1 ? Math.round((Number(opts._themCao) || 0) / (maxGen - 1)) : 0;
+      // Phần cao thêm chia theo trọng số: các đời trên ít người nên nới ít, các đời dưới dày nên nới nhiều,
+      // để trên không thưa quá mà dưới không chật quá.
+      const trongSoGap = g => (g === 1 ? 0.35 : g === 2 ? 0.7 : 1.25);
+      let tongTrongSo = 0;
+      for (let g = 1; g < maxGen; g++) tongTrongSo += trongSoGap(g);
+      const themGap = g => (tongTrongSo > 0 ? Math.round((Number(opts._themCao) || 0) * trongSoGap(g) / tongTrongSo) : 0);
       const GEN_Y = {};
       let curY = HEADER_H;
       for (let g = 1; g <= maxGen; g++) {
         const cfg = genCfg(g);
         GEN_Y[g] = curY;
-        curY += cfg.h + (g < maxGen ? cfg.gapY + themMoiDoi : 0);
+        curY += cfg.h + (g < maxGen ? cfg.gapY + themGap(g) : 0);
       }
       const TOTAL_TREE_H = curY;
 
